@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kütle Ustası — 5. Sınıf Matematik</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #131d33;
+      --panel-2: #1b2846;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --good: #22c55e;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+      --border: rgba(255, 255, 255, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 18px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .app {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    header {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.55rem;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 3px;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button,
+    select,
+    input {
+      font-family: inherit;
+      font-size: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 11px 15px;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      min-height: 46px;
+    }
+
+    button:hover {
+      filter: brightness(1.1);
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #061326;
+      border: none;
+    }
+
+    button.good {
+      background: var(--good);
+      color: #052e16;
+      border: none;
+    }
+
+    button.warn {
+      background: var(--warn);
+      color: #1f1300;
+      border: none;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .grid-main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .turn-banner {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(34, 197, 94, 0.16));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 14px;
+      padding: 13px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .q-text {
+      font-size: 1.4rem;
+      font-weight: 700;
+      line-height: 1.42;
+      margin: 16px 0 18px;
+    }
+
+    .opts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .opt-btn {
+      min-height: 62px;
+      font-size: 1.15rem;
+      text-align: center;
+    }
+
+    .feedback {
+      margin-top: 16px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      font-weight: 600;
+      min-height: 48px;
+    }
+
+    .groups-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .group-card {
+      background: var(--panel-2);
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 13px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .group-card.active {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .group-members {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .ladder-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .step-box {
+      background: var(--panel-2);
+      border-radius: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>Kütle Ustası</h1>
+        <div class="sub">Ton (t) • Kilogram (kg) • Gram (g) • Miligram (mg) — Akıllı Tahta &amp; Web Oyunu</div>
+      </div>
+      <div class="row">
+        <button id="ladderToggleBtn" type="button">Dönüşüm Merdiveni</button>
+        <button id="setupToggleBtn" type="button">Grup &amp; Oyuncu Ayarı</button>
+      </div>
+    </header>
+
+    <section class="card mode-bar">
+      <div class="row">
+        <button id="soloModeBtn" class="primary" type="button">Tek Kişi Oyna</button>
+        <button id="groupModeBtn" type="button">Grup Halinde Oyna (3 Grup)</button>
+      </div>
+      <div class="row">
+        <label for="diffSelect">Zorluk:</label>
+        <select id="diffSelect">
+          <option value="normal">Orta (Dönüşüm)</option>
+          <option value="hard">Zor (Çok Adımlı &amp; Problem)</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="ladderPanel" class="card hidden">
+      <strong>Dönüşüm Merdiveni (×1.000 aşağı / ÷1.000 yukarı):</strong>
+      <div class="ladder-steps">
+        <div class="step-box"><strong>1. Ton (t)</strong><br />1 t = 1.000 kg<br /><small>Aşağı: ×1.000</small></div>
+        <div class="step-box"><strong>2. Kilogram (kg)</strong><br />1 kg = 1.000 g<br /><small>Yukarı: ÷1.000</small></div>
+        <div class="step-box"><strong>3. Gram (g)</strong><br />1 g = 1.000 mg<br /><small>Yukarı: ÷1.000</small></div>
+        <div class="step-box"><strong>4. Miligram (mg)</strong><br />En küçük birim<br /><small>1.000 mg = 1 g</small></div>
+      </div>
+    </section>
+
+    <section id="setupPanel" class="card hidden">
+      <h2 style="margin-top:0;">Grup Sayısı, Oyuncular ve Rastgele Dağıtım</h2>
+      <div class="row" style="margin-bottom:12px;">
+        <label for="groupCountInput">Grup Sayısı (1–6):</label>
+        <input id="groupCountInput" type="number" min="1" max="6" value="3" style="width:90px;" />
+        <button id="applyGroupCountBtn" type="button">Grupları Güncelle</button>
+      </div>
+      <div class="row" style="margin-bottom:12px;">
+        <input id="playerNamesInput" type="text" placeholder="Oyuncu isimlerini virgülle yaz (ör: Ali, Ayşe, Kerem, Zeynep, Mert, Ece)" style="flex:1; min-width:260px;" />
+        <button id="randomAssignBtn" class="warn" type="button">Rastgele Takımlara Yerleştir</button>
+      </div>
+      <button id="closeSetupBtn" class="good" type="button">Kaydet ve Kapat</button>
+    </section>
+
+    <div class="grid-main">
+      <main class="card">
+        <div class="turn-banner">
+          <span id="turnLabel">Sıra: Tek Oyuncu</span>
+          <span id="qCounter">Soru 1</span>
+        </div>
+
+        <div id="questionText" class="q-text"></div>
+        <div id="optionsGrid" class="opts"></div>
+        <div id="feedbackBox" class="feedback"></div>
+
+        <div class="row" style="margin-top:16px;">
+          <button id="nextBtn" class="primary" type="button" style="display:none;">Sonraki Soru</button>
+          <button id="fiftyBtn" type="button">50/50 Joker</button>
+          <button id="resetBtn" type="button">Puanları Sıfırla</button>
+        </div>
+      </main>
+
+      <aside class="card">
+        <h2 id="boardTitle" style="margin:0;">Skor ve Sıra</h2>
+        <div id="groupsCol" class="groups-col"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = {
+      normal: [
+        { q: "3 kilogram kaç gramdır?", opts: ["300 g", "3.000 g", "30.000 g", "30 g"], ans: 1, tip: "1 kg = 1.000 g → 3 × 1.000 = 3.000 g" },
+        { q: "4 ton kaç kilogramdır?", opts: ["40 kg", "400 kg", "4.000 kg", "40.000 kg"], ans: 2, tip: "1 t = 1.000 kg → 4 × 1.000 = 4.000 kg" },
+        { q: "6.000 miligram kaç gramdır?", opts: ["6 g", "60 g", "600 g", "6.000 g"], ans: 0, tip: "1.000 mg = 1 g → 6.000 ÷ 1.000 = 6 g" },
+        { q: "2 kilogram 250 gram toplam kaç gramdır?", opts: ["225 g", "2.025 g", "2.250 g", "22.500 g"], ans: 2, tip: "2.000 g + 250 g = 2.250 g" },
+        { q: "8 gram kaç miligramdır?", opts: ["80 mg", "800 mg", "8.000 mg", "80.000 mg"], ans: 2, tip: "1 g = 1.000 mg → 8 × 1.000 = 8.000 mg" }
+      ],
+      hard: [
+        { q: "2 ton 350 kilogramlık yükün 750 kilogramı indirilirse kaç kilogram kalır?", opts: ["1.600 kg", "1.500 kg", "2.100 kg", "1.350 kg"], ans: 0, tip: "2.350 kg - 750 kg = 1.600 kg" },
+        { q: "Her biri 450 gram olan 6 paket un toplam kaç kilogram ve gramdır?", opts: ["2 kg 700 g", "27 kg", "3 kg 200 g", "1 kg 700 g"], ans: 0, tip: "6 × 450 g = 2.700 g = 2 kg 700 g" },
+        { q: "5.250.000 miligram kaç kilogramdır?", opts: ["525 kg", "5,25 kg", "52,5 kg", "5.250 kg"], ans: 1, tip: "5.250.000 mg = 5.250 g = 5,25 kg" },
+        { q: "1,5 tonluk kamyonete 650 kg ve 400 kg iki yük konursa toplam kaç kg olur?", opts: ["2.550 kg", "1.550 kg", "2.050 kg", "2.450 kg"], ans: 0, tip: "1.500 + 650 + 400 = 2.550 kg" }
+      ]
+    };
+
+    let mode = "solo";
+    let soloScore = 0;
+    let groups = [
+      { name: "1. Grup", score: 0, members: [] },
+      { name: "2. Grup", score: 0, members: [] },
+      { name: "3. Grup", score: 0, members: [] }
+    ];
+    let turn = 0;
+    let qIndex = 0;
+    let answered = false;
+    let jokerUsed = false;
+
+    const diffSelect = document.getElementById("diffSelect");
+    const ladderPanel = document.getElementById("ladderPanel");
+    const setupPanel = document.getElementById("setupPanel");
+    const turnLabel = document.getElementById("turnLabel");
+    const qCounter = document.getElementById("qCounter");
+    const questionText = document.getElementById("questionText");
+    const optionsGrid = document.getElementById("optionsGrid");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const nextBtn = document.getElementById("nextBtn");
+    const groupsCol = document.getElementById("groupsCol");
+    const boardTitle = document.getElementById("boardTitle");
+
+    function getPool() {
+      return QUESTIONS[diffSelect.value] || QUESTIONS.normal;
+    }
+
+    function renderBoard() {
+      groupsCol.innerHTML = "";
+      if (mode === "solo") {
+        boardTitle.textContent = "Tek Kişi Puanı";
+        const div = document.createElement("div");
+        div.className = "group-card active";
+        div.innerHTML = `<div><strong>Tek Oyuncu</strong><div class="group-members">Bireysel mod</div></div><strong>${soloScore} puan</strong>`;
+        groupsCol.appendChild(div);
+        return;
+      }
+
+      boardTitle.textContent = `Gruplar (${groups.length})`;
+      groups.forEach((g, idx) => {
+        const div = document.createElement("div");
+        div.className = "group-card" + (idx === turn ? " active" : "");
+        const membersText = g.members.length ? `Kişiler (${g.members.length}): ${g.members.join(", ")}` : "Kişi atanmadı";
+        div.innerHTML = `
+          <div>
+            <strong>${idx === turn ? "▶ " : ""}${g.name}</strong>
+            <div class="group-members">${membersText}</div>
+          </div>
+          <strong>${g.score} puan</strong>
+        `;
+        groupsCol.appendChild(div);
+      });
+    }
+
+    function renderQuestion() {
+      answered = false;
+      jokerUsed = false;
+      nextBtn.style.display = "none";
+      feedbackBox.textContent = "Doğru seçeneği seç.";
+
+      const pool = getPool();
+      const item = pool[qIndex % pool.length];
+      turnLabel.textContent = mode === "solo" ? "Sıra: Tek Oyuncu" : `Sıra: ${groups[turn % groups.length].name}`;
+      qCounter.textContent = `Soru ${qIndex + 1}`;
+      questionText.textContent = item.q;
+
+      optionsGrid.innerHTML = "";
+      item.opts.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-btn";
+        btn.textContent = opt;
+        btn.dataset.idx = idx;
+        btn.onclick = () => {
+          if (answered) return;
+          answered = true;
+          const pts = diffSelect.value === "hard" ? 30 : 20;
+          if (idx === item.ans) {
+            if (mode === "solo") {
+              soloScore += pts;
+              feedbackBox.textContent = `Doğru! +${pts} puan. (${item.tip})`;
+            } else {
+              const g = groups[turn % groups.length];
+              g.score += pts;
+              feedbackBox.textContent = `Doğru! ${g.name} +${pts} puan aldı. (${item.tip})`;
+            }
+          } else {
+            feedbackBox.textContent = `Yanlış. Doğru cevap: ${item.opts[item.ans]} — ${item.tip}`;
+          }
+          renderBoard();
+          nextBtn.style.display = "inline-block";
+        };
+        optionsGrid.appendChild(btn);
+      });
+      renderBoard();
+    }
+
+    document.getElementById("soloModeBtn").onclick = () => {
+      mode = "solo";
+      document.getElementById("soloModeBtn").className = "primary";
+      document.getElementById("groupModeBtn").className = "";
+      renderQuestion();
+    };
+
+    document.getElementById("groupModeBtn").onclick = () => {
+      mode = "group";
+      document.getElementById("groupModeBtn").className = "primary";
+      document.getElementById("soloModeBtn").className = "";
+      renderQuestion();
+    };
+
+    document.getElementById("ladderToggleBtn").onclick = () => ladderPanel.classList.toggle("hidden");
+    document.getElementById("setupToggleBtn").onclick = () => setupPanel.classList.toggle("hidden");
+    document.getElementById("closeSetupBtn").onclick = () => setupPanel.classList.add("hidden");
+    diffSelect.onchange = () => { qIndex = 0; renderQuestion(); };
+
+    document.getElementById("applyGroupCountBtn").onclick = () => {
+      const count = Math.max(1, Math.min(6, Number(document.getElementById("groupCountInput").value) || 3));
+      const oldMembers = groups.flatMap(g => g.members);
+      groups = Array.from({ length: count }, (_, i) => ({
+        name: groups[i] ? groups[i].name : `${i + 1}. Grup`,
+        score: groups[i] ? groups[i].score : 0,
+        members: []
+      }));
+      oldMembers.forEach((m, i) => groups[i % groups.length].members.push(m));
+      turn = 0;
+      renderBoard();
+    };
+
+    document.getElementById("randomAssignBtn").onclick = () => {
+      const raw = document.getElementById("playerNamesInput").value;
+      const names = raw.split(",").map(s => s.trim()).filter(Boolean);
+      if (!names.length) return;
+      for (let i = names.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [names[i], names[j]] = [names[j], names[i]];
+      }
+      groups.forEach(g => { g.members = []; });
+      names.forEach((name, i) => groups[i % groups.length].members.push(name));
+      renderBoard();
+    };
+
+    document.getElementById("fiftyBtn").onclick = () => {
+      if (answered || jokerUsed) return;
+      jokerUsed = true;
+      const pool = getPool();
+      const item = pool[qIndex % pool.length];
+      const btns = [...optionsGrid.querySelectorAll("button")];
+      let removed = 0;
+      btns.forEach(btn => {
+        if (Number(btn.dataset.idx) !== item.ans && removed < 2) {
+          btn.disabled = true;
+          btn.style.opacity = "0.35";
+          removed++;
+        }
+      });
+    };
+
+    nextBtn.onclick = () => {
+      qIndex++;
+      if (mode === "group") turn = (turn + 1) % groups.length;
+      renderQuestion();
+    };
+
+    document.getElementById("resetBtn").onclick = () => {
+      soloScore = 0;
+      groups.forEach(g => { g.score = 0; });
+      turn = 0;
+      qIndex = 0;
+      renderQuestion();
+    };
+
+    renderQuestion();
+  </script>
+</body>
+</html>
