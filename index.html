@@ -1,735 +1,1009 @@
+```html
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" class="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kütle Ultra — Akıllı Tahta & Web Oyunu</title>
-  <style>
-    :root {
-      --bg-1: #060e1a;
-      --bg-2: #0d1f36;
-      --card: rgba(16, 31, 53, 0.92);
-      --card-hi: rgba(25, 48, 80, 0.95);
-      --text: #f8fafc;
-      --muted: #9fb3c8;
-      --cyan: #38bdf8;
-      --violet: #a855f7;
-      --amber: #f59e0b;
-      --emerald: #22c55e;
-      --rose: #ef4444;
-      --line: rgba(148, 163, 184, 0.22);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      padding: 14px;
-      min-height: 100vh;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.22), transparent 36%),
-        radial-gradient(circle at 88% 15%, rgba(168, 85, 247, 0.2), transparent 38%),
-        linear-gradient(160deg, var(--bg-1), var(--bg-2));
-      transition: background 0.35s ease;
-    }
-
-    body.flash-good {
-      background:
-        radial-gradient(circle at 50% 20%, rgba(34, 197, 94, 0.28), transparent 45%),
-        linear-gradient(160deg, #061b14, #0c2c20);
-    }
-
-    body.flash-bad {
-      background:
-        radial-gradient(circle at 50% 20%, rgba(239, 68, 68, 0.26), transparent 45%),
-        linear-gradient(160deg, #1d0910, #2e1019);
-    }
-
-    .wrap {
-      max-width: 720px;
-      margin: 0 auto;
-      display: grid;
-      gap: 14px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 18px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
-      backdrop-filter: blur(8px);
-    }
-
-    .hero-top {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .hero-badge {
-      width: 60px;
-      height: 60px;
-      border-radius: 18px;
-      display: grid;
-      place-items: center;
-      font-size: 2rem;
-      flex-shrink: 0;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.28));
-      border: 1px solid rgba(255, 255, 255, 0.18);
-    }
-
-    .title {
-      margin: 0;
-      font-size: 1.7rem;
-      font-weight: 900;
-      background: linear-gradient(90deg, #7dd3fc, #c4b5fd, #fde68a);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .subtitle {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-      line-height: 1.4;
-    }
-
-    .unit-strip {
-      margin-top: 14px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-
-    .unit-chip {
-      background: var(--card-hi);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 9px 6px;
-      text-align: center;
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    .unit-chip span {
-      display: block;
-      font-size: 1.35rem;
-      margin-bottom: 2px;
-    }
-
-    .stack {
-      display: grid;
-      gap: 10px;
-    }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    button,
-    select,
-    input {
-      font-family: inherit;
-      font-size: 1.03rem;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      background: var(--card-hi);
-      color: var(--text);
-      padding: 12px 15px;
-      width: 100%;
-    }
-
-    button {
-      cursor: pointer;
-      font-weight: 800;
-      min-height: 50px;
-      transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.2s ease;
-    }
-
-    button:hover:not(:disabled) {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-
-    button:active:not(:disabled) {
-      transform: scale(0.98);
-    }
-
-    button:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .mode-active {
-      background: linear-gradient(135deg, var(--cyan), #0284c7);
-      color: #041322;
-      border-color: transparent;
-      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.32);
-    }
-
-    .primary {
-      background: linear-gradient(135deg, #22c55e, #15803d);
-      color: #05180e;
-      border-color: transparent;
-    }
-
-    .joker-btn {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.26), rgba(168, 85, 247, 0.24));
-      border-color: rgba(245, 158, 11, 0.55);
-      color: #fef3c7;
-    }
-
-    .turn-banner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 15px;
-      border-radius: 16px;
-      background: linear-gradient(90deg, rgba(56, 189, 248, 0.22), rgba(168, 85, 247, 0.22));
-      border: 1px solid rgba(125, 211, 252, 0.35);
-      font-weight: 800;
-    }
-
-    .turn-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .turn-avatar {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-size: 1.3rem;
-      background: rgba(255, 255, 255, 0.12);
-    }
-
-    .q-visual {
-      margin: 16px 0 8px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 14px;
-    }
-
-    .q-icon {
-      font-size: 2rem;
-      line-height: 1;
-    }
-
-    .question {
-      margin: 0;
-      font-size: 1.35rem;
-      font-weight: 800;
-      line-height: 1.35;
-    }
-
-    .options {
-      margin-top: 12px;
-      display: grid;
-      gap: 10px;
-    }
-
-    .opt-btn {
-      min-height: 58px;
-      font-size: 1.12rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .opt-btn.correct {
-      background: linear-gradient(135deg, rgba(34, 197, 94, 0.35), rgba(21, 128, 61, 0.35));
-      border-color: var(--emerald);
-      color: #dcfce7;
-      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
-    }
-
-    .opt-btn.wrong {
-      background: linear-gradient(135deg, rgba(239, 68, 68, 0.35), rgba(185, 28, 28, 0.35));
-      border-color: var(--rose);
-      color: #fee2e2;
-    }
-
-    .feedback {
-      margin-top: 12px;
-      padding: 13px 15px;
-      border-radius: 14px;
-      background: var(--card-hi);
-      border: 1px solid var(--line);
-      font-weight: 700;
-      line-height: 1.4;
-    }
-
-    .feedback.good {
-      border-color: var(--emerald);
-      background: rgba(34, 197, 94, 0.16);
-      color: #bbf7d0;
-    }
-
-    .feedback.bad {
-      border-color: var(--rose);
-      background: rgba(239, 68, 68, 0.16);
-      color: #fecaca;
-    }
-
-    .score-card {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 14px 16px;
-      border-radius: 16px;
-      background: var(--card-hi);
-      border: 1.5px solid var(--line);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .score-card.active {
-      border-color: var(--cyan);
-      background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(168, 85, 247, 0.14));
-      transform: scale(1.01);
-    }
-
-    .avatar-pill {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      font-size: 1.45rem;
-      flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .pts-badge {
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.18);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      font-weight: 900;
-      white-space: nowrap;
-    }
-
-    .drawer {
-      margin-top: 12px;
-      display: none;
-      gap: 10px;
-      padding: 14px;
-      border-radius: 16px;
-      background: var(--card-hi);
-      border: 1px solid var(--line);
-    }
-
-    .drawer.open {
-      display: grid;
-    }
-
-    .step-box {
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--line);
-      font-size: 0.95rem;
-    }
-
-    .avatar-picker {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .av-choice {
-      width: 46px;
-      height: 46px;
-      min-height: 46px;
-      padding: 0;
-      font-size: 1.3rem;
-      border-radius: 12px;
-    }
-
-    .av-choice.picked {
-      border-color: var(--amber);
-      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.4);
-      background: rgba(245, 158, 11, 0.22);
-    }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <section class="card">
-      <div class="hero-top">
-        <div class="hero-badge">⚖️</div>
-        <div>
-          <h1 class="title">Kütle Ultra</h1>
-          <p class="subtitle">5. Sınıf BİLSEM &amp; Akıllı Tahta • Ton, Kilogram, Gram, Miligram</p>
-        </div>
-      </div>
-
-      <div class="unit-strip">
-        <div class="unit-chip"><span>🚛</span>Ton (t)</div>
-        <div class="unit-chip"><span>📦</span>Kilogram (kg)</div>
-        <div class="unit-chip"><span>🍎</span>Gram (g)</div>
-        <div class="unit-chip"><span>💊</span>Miligram (mg)</div>
-      </div>
-
-      <div class="row-2" style="margin-top:14px;">
-        <button id="ladderToggle" type="button">📐 Dönüşüm Merdiveni</button>
-        <button id="setupToggle" type="button">🎭 Avatar &amp; Grup</button>
-      </div>
-
-      <div id="ladderDrawer" class="drawer">
-        <div class="step-box">🚛 <strong>Ton (t) → Kilogram (kg):</strong> × 1.000 &nbsp;|&nbsp; <strong>kg → t:</strong> ÷ 1.000</div>
-        <div class="step-box">📦 <strong>Kilogram (kg) → Gram (g):</strong> × 1.000 &nbsp;|&nbsp; <strong>g → kg:</strong> ÷ 1.000</div>
-        <div class="step-box">🍎 <strong>Gram (g) → Miligram (mg):</strong> × 1.000 &nbsp;|&nbsp; <strong>mg → g:</strong> ÷ 1.000</div>
-      </div>
-
-      <div id="setupDrawer" class="drawer">
-        <div class="step-box">
-          <div style="margin-bottom:8px; font-weight:700;">Kaptan Avatarı Seç:</div>
-          <div id="avatarPicker" class="avatar-picker"></div>
-        </div>
-        <label style="font-weight:700;" for="groupCount">Grup Sayısı (1–6)</label>
-        <input id="groupCount" type="number" min="1" max="6" value="3" />
-        <label style="font-weight:700;" for="playerNames">Oyuncu İsimleri (virgülle ayır)</label>
-        <input id="playerNames" type="text" placeholder="Örn: Ela, Mert, Aras, Defne" />
-        <div class="row-2">
-          <button id="randomTeams" type="button">🎲 Rastgele Dağıt</button>
-          <button id="applySetup" class="primary" type="button">✅ Uygula</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="row-2">
-        <button id="soloModeBtn" class="mode-active" type="button">🦸 Tek Kişi</button>
-        <button id="groupModeBtn" type="button">👥 Grup Modu (3)</button>
-      </div>
-      <div style="margin-top:10px;">
-        <select id="levelSelect" aria-label="Zorluk Seviyesi">
-          <option value="normal" selected>⭐ Orta — Birim Dönüşümü</option>
-          <option value="hard">🔥 Zor — Çok Adımlı Problemler</option>
-        </select>
-      </div>
-    </section>
-
-    <main class="card">
-      <div class="turn-banner">
-        <div class="turn-left">
-          <span id="turnAvatar" class="turn-avatar">🦸</span>
-          <span id="turnLabel">Sıra: Tek Oyuncu</span>
-        </div>
-        <span id="qCounter">Soru 1</span>
-      </div>
-
-      <div class="q-visual">
-        <span id="qIcon" class="q-icon">📦</span>
-        <h2 id="qText" class="question">3 kilogram kaç gramdır?</h2>
-      </div>
-
-      <div id="optsWrap" class="options"></div>
-
-      <div id="feedbackBox" class="feedback">Bir seçenek seçerek puan kazan!</div>
-
-      <button id="nextQBtn" class="primary" type="button" style="display:none; margin-top:10px;">➡️ Sonraki Soru</button>
-
-      <div class="row-2" style="margin-top:10px;">
-        <button id="fiftyJokerBtn" class="joker-btn" type="button">✂️ 50/50 Joker</button>
-        <button id="resetScoresBtn" type="button">🔄 Sıfırla</button>
-      </div>
-    </main>
-
-    <section class="card">
-      <h3 id="scoreTitle" style="margin:0 0 12px; font-size:1.25rem;">🏆 Skor Tablosu</h3>
-      <div id="scoreWrap" class="stack"></div>
-    </section>
-  </div>
-
-  <script>
-    const AVATARS = ["🦸", "🦊", "🤖", "🦁", "🐼", "🚀"];
-    const GROUP_ICONS = ["⚡", "🌟", "🔥", "💎", "🎯", "🌈"];
-    const QUESTIONS = {
-      normal: [
-        { icon: "📦", q: "3 kilogram kaç gramdır?", opts: ["300 g", "3.000 g", "30.000 g", "30 g"], ans: 1, tip: "1 kg = 1.000 g → 3 × 1.000 = 3.000 g" },
-        { icon: "🚛", q: "5 ton kaç kilogramdır?", opts: ["50 kg", "500 kg", "5.000 kg", "50.000 kg"], ans: 2, tip: "1 t = 1.000 kg → 5 × 1.000 = 5.000 kg" },
-        { icon: "💊", q: "4.000 miligram kaç gramdır?", opts: ["4 g", "40 g", "400 g", "4.000 g"], ans: 0, tip: "1.000 mg = 1 g → 4.000 ÷ 1.000 = 4 g" },
-        { icon: "🍎", q: "2 kilogram 500 gram kaç gramdır?", opts: ["250 g", "2.050 g", "2.500 g", "25.000 g"], ans: 2, tip: "2.000 g + 500 g = 2.500 g" },
-        { icon: "🧪", q: "7 gram kaç miligramdır?", opts: ["70 mg", "700 mg", "7.000 mg", "70.000 mg"], ans: 2, tip: "1 g = 1.000 mg → 7 × 1.000 = 7.000 mg" }
-      ],
-      hard: [
-        { icon: "🚛", q: "3 ton 200 kilogram yükün 850 kilogramı indirilirse kaç kg kalır?", opts: ["2.350 kg", "2.450 kg", "1.350 kg", "2.150 kg"], ans: 0, tip: "3.200 kg - 850 kg = 2.350 kg" },
-        { icon: "📦", q: "Her biri 400 gram olan 8 paket un kaç kilogram eder?", opts: ["3,2 kg", "32 kg", "0,32 kg", "4,8 kg"], ans: 0, tip: "8 × 400 g = 3.200 g = 3,2 kg" },
-        { icon: "💊", q: "6.500.000 miligram kaç kilogramdır?", opts: ["65 kg", "6,5 kg", "650 kg", "6.500 kg"], ans: 1, tip: "6.500.000 mg = 6.500 g = 6,5 kg" },
-        { icon: "⚖️", q: "2 tonluk kamyona 750 kg ve 450 kg yük konursa toplam kaç kg olur?", opts: ["3.200 kg", "2.200 kg", "3.100 kg", "2.750 kg"], ans: 0, tip: "2.000 + 750 + 450 = 3.200 kg" }
-      ]
-    };
-
-    let selectedAvatar = AVATARS[0];
-    let gameMode = "solo";
-    let soloPts = 0;
-    let teamList = [
-      { name: "1. Grup", icon: GROUP_ICONS[0], pts: 0, members: [] },
-      { name: "2. Grup", icon: GROUP_ICONS[1], pts: 0, members: [] },
-      { name: "3. Grup", icon: GROUP_ICONS[2], pts: 0, members: [] }
-    ];
-    let turnIdx = 0;
-    let stepIdx = 0;
-    let answered = false;
-    let jokerUsed = false;
-
-    const avatarPicker = document.getElementById("avatarPicker");
-    const ladderToggle = document.getElementById("ladderToggle");
-    const setupToggle = document.getElementById("setupToggle");
-    const ladderDrawer = document.getElementById("ladderDrawer");
-    const setupDrawer = document.getElementById("setupDrawer");
-    const soloModeBtn = document.getElementById("soloModeBtn");
-    const groupModeBtn = document.getElementById("groupModeBtn");
-    const levelSelect = document.getElementById("levelSelect");
-    const turnAvatar = document.getElementById("turnAvatar");
-    const turnLabel = document.getElementById("turnLabel");
-    const qCounter = document.getElementById("qCounter");
-    const qIcon = document.getElementById("qIcon");
-    const qText = document.getElementById("qText");
-    const optsWrap = document.getElementById("optsWrap");
-    const feedbackBox = document.getElementById("feedbackBox");
-    const nextQBtn = document.getElementById("nextQBtn");
-    const fiftyJokerBtn = document.getElementById("fiftyJokerBtn");
-    const resetScoresBtn = document.getElementById("resetScoresBtn");
-    const scoreTitle = document.getElementById("scoreTitle");
-    const scoreWrap = document.getElementById("scoreWrap");
-
-    function buildAvatarPicker() {
-      avatarPicker.innerHTML = "";
-      AVATARS.forEach(av => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = `av-choice${av === selectedAvatar ? " picked" : ""}`;
-        b.textContent = av;
-        b.onclick = () => {
-          selectedAvatar = av;
-          buildAvatarPicker();
-          renderScores();
-          updateTurnHeader();
-        };
-        avatarPicker.appendChild(b);
-      });
-    }
-
-    function updateTurnHeader() {
-      if (gameMode === "solo") {
-        turnAvatar.textContent = selectedAvatar;
-        turnLabel.textContent = "Sıra: Tek Oyuncu";
-      } else {
-        const cur = teamList[turnIdx % teamList.length];
-        turnAvatar.textContent = cur.icon;
-        turnLabel.textContent = `Sıra: ${cur.name}`;
-      }
-      qCounter.textContent = `Soru ${stepIdx + 1}`;
-    }
-
-    function renderScores() {
-      scoreWrap.innerHTML = "";
-      if (gameMode === "solo") {
-        scoreTitle.textContent = "🏆 Bireysel Skor";
-        scoreWrap.innerHTML = `
-          <div class="score-card active">
-            <div style="display:flex; align-items:center; gap:12px;">
-              <div class="avatar-pill">${selectedAvatar}</div>
-              <div>
-                <div style="font-weight:800; font-size:1.08rem;">Kütle Kaşifi</div>
-                <div style="color:var(--muted); font-size:0.9rem;">Tek kişi modu</div>
-              </div>
-            </div>
-            <div class="pts-badge">${soloPts} puan</div>
-          </div>
-        `;
-        return;
-      }
-
-      scoreTitle.textContent = `🏆 Grup Skorları (${teamList.length})`;
-      teamList.forEach((t, idx) => {
-        const isCur = idx === (turnIdx % teamList.length);
-        const roster = t.members.length ? t.members.join(", ") : "Henüz oyuncu eklenmedi";
-        scoreWrap.innerHTML += `
-          <div class="score-card ${isCur ? "active" : ""}">
-            <div style="display:flex; align-items:center; gap:12px;">
-              <div class="avatar-pill">${t.icon}</div>
-              <div>
-                <div style="font-weight:800; font-size:1.08rem;">${isCur ? "▶ " : ""}${t.name}</div>
-                <div style="color:var(--muted); font-size:0.9rem;">${roster}</div>
-              </div>
-            </div>
-            <div class="pts-badge">${t.pts} puan</div>
-          </div>
-        `;
-      });
-    }
-
-    function clearFlash() {
-      document.body.classList.remove("flash-good", "flash-bad");
-    }
-
-    function renderRound() {
-      answered = false;
-      jokerUsed = false;
-      fiftyJokerBtn.disabled = false;
-      nextQBtn.style.display = "none";
-      feedbackBox.className = "feedback";
-      feedbackBox.textContent = "Bir seçenek seçerek puan kazan!";
-      clearFlash();
-
-      const bank = QUESTIONS[levelSelect.value] || QUESTIONS.normal;
-      const item = bank[stepIdx % bank.length];
-
-      updateTurnHeader();
-      qIcon.textContent = item.icon;
-      qText.textContent = item.q;
-      optsWrap.innerHTML = "";
-
-      item.opts.forEach((opt, i) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "opt-btn";
-        btn.textContent = opt;
-        btn.dataset.idx = i;
-        btn.onclick = () => {
-          if (answered) return;
-          answered = true;
-          fiftyJokerBtn.disabled = true;
-          const earn = levelSelect.value === "hard" ? 30 : 20;
-
-          if (i === item.ans) {
-            btn.classList.add("correct");
-            document.body.classList.add("flash-good");
-            feedbackBox.classList.add("good");
-            if (gameMode === "solo") {
-              soloPts += earn;
-              feedbackBox.textContent = `🎉 Harika! +${earn} puan kazandın. (${item.tip})`;
-            } else {
-              const cur = teamList[turnIdx % teamList.length];
-              cur.pts += earn;
-              feedbackBox.textContent = `🎉 Harika! ${cur.name} +${earn} puan kazandı. (${item.tip})`;
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kütle Ustası - Zorlu Sorular ve Grup Ayarlı Tahta Oyunu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script>
+        // Karanlık/Aydınlık tema geçişini sınıf tabanlı aktif et
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Fredoka', 'sans-serif']
+                    }
+                }
             }
-          } else {
-            btn.classList.add("wrong");
-            document.body.classList.add("flash-bad");
-            feedbackBox.classList.add("bad");
-            const right = optsWrap.querySelector(`[data-idx="${item.ans}"]`);
-            if (right) right.classList.add("correct");
-            feedbackBox.textContent = `💡 Doğru yanıt: ${item.opts[item.ans]} — ${item.tip}`;
-          }
-          renderScores();
-          nextQBtn.style.display = "block";
         };
-        optsWrap.appendChild(btn);
-      });
-
-      renderScores();
-    }
-
-    ladderToggle.onclick = () => ladderDrawer.classList.toggle("open");
-    setupToggle.onclick = () => setupDrawer.classList.toggle("open");
-
-    soloModeBtn.onclick = () => {
-      gameMode = "solo";
-      soloModeBtn.classList.add("mode-active");
-      groupModeBtn.classList.remove("mode-active");
-      renderRound();
-    };
-
-    groupModeBtn.onclick = () => {
-      gameMode = "group";
-      groupModeBtn.classList.add("mode-active");
-      soloModeBtn.classList.remove("mode-active");
-      renderRound();
-    };
-
-    levelSelect.onchange = () => {
-      stepIdx = 0;
-      renderRound();
-    };
-
-    function syncTeams(randomize) {
-      const cnt = Math.max(1, Math.min(6, Number(document.getElementById("groupCount").value) || 3));
-      teamList = Array.from({ length: cnt }, (_, i) => ({
-        name: `${i + 1}. Grup`,
-        icon: GROUP_ICONS[i % GROUP_ICONS.length],
-        pts: teamList[i] ? teamList[i].pts : 0,
-        members: []
-      }));
-      groupModeBtn.textContent = `👥 Grup Modu (${cnt})`;
-
-      const names = document.getElementById("playerNames").value
-        .split(",")
-        .map(s => s.trim())
-        .filter(Boolean);
-
-      if (randomize) {
-        for (let i = names.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [names[i], names[j]] = [names[j], names[i]];
+    </script>
+    <style>
+        /* Ana sayfa gradyan arka planı ve tema geçiş animasyonu */
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: linear-gradient(135deg, #4338ca 0%, #7c3aed 50%, #db2777 100%);
+            min-height: 100vh;
+            transition: background 0.35s ease;
         }
-      }
-      names.forEach((n, idx) => teamList[idx % teamList.length].members.push(n));
-      turnIdx = 0;
-      renderScores();
-      updateTurnHeader();
-    }
-
-    document.getElementById("randomTeams").onclick = () => syncTeams(true);
-    document.getElementById("applySetup").onclick = () => {
-      syncTeams(false);
-      setupDrawer.classList.remove("open");
-    };
-
-    fiftyJokerBtn.onclick = () => {
-      if (answered || jokerUsed) return;
-      jokerUsed = true;
-      fiftyJokerBtn.disabled = true;
-      const bank = QUESTIONS[levelSelect.value] || QUESTIONS.normal;
-      const item = bank[stepIdx % bank.length];
-      let removed = 0;
-      [...optsWrap.querySelectorAll("button")].forEach(b => {
-        if (Number(b.dataset.idx) !== item.ans && removed < 2) {
-          b.disabled = true;
-          removed++;
+        html.dark body {
+            background: linear-gradient(135deg, #09090b 0%, #1e1b4b 55%, #3b0764 100%);
         }
-      });
-    };
 
-    nextQBtn.onclick = () => {
-      stepIdx++;
-      if (gameMode === "group") {
-        turnIdx = (turnIdx + 1) % teamList.length;
-      }
-      renderRound();
-    };
+        /* Buzlu cam kart görünümü */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(14px);
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            border-radius: 24px;
+            box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.14), 0 8px 10px -6px rgba(15, 23, 42, 0.08);
+        }
+        html.dark .glass-card {
+            background: rgba(15, 23, 42, 0.92);
+            border: 2px solid rgba(139, 92, 246, 0.45);
+            box-shadow: 0 20px 25px -5px rgba(2, 6, 23, 0.55), 0 8px 10px -6px rgba(2, 6, 23, 0.4);
+        }
 
-    resetScoresBtn.onclick = () => {
-      soloPts = 0;
-      teamList.forEach(t => { t.pts = 0; });
-      turnIdx = 0;
-      stepIdx = 0;
-      renderRound();
-    };
+        /* Terazi kolu eğilme geçişi */
+        #scale-beam {
+            transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-origin: 160px 46px;
+        }
 
-    buildAvatarPicker();
-    renderRound();
-  </script>
+        /* Dönüşüm merdiveni basamak kartları */
+        .stair-step {
+            border-radius: 16px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .stair-step:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Dokunmatik ekranlarda rahat basılan seçenek tuşları */
+        .option-btn {
+            border-radius: 16px;
+            transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .option-btn:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+
+        /* Yeni içerik ve geri bildirim belirme animasyonu */
+        @keyframes popIn {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="p-3 sm:p-5 text-slate-800 dark:text-slate-100 select-none">
+    <div class="max-w-6xl mx-auto space-y-4">
+
+        <!-- ÜST KONTROL ÇUBUĞU -->
+        <header class="glass-card rounded-3xl shadow-xl px-4 py-3.5 sm:px-6 sm:py-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl sm:text-3xl">⚖️</span>
+                    <h1 class="text-xl sm:text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 dark:from-cyan-400 dark:via-purple-400 dark:to-pink-400">
+                        Kütle Ustası
+                    </h1>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium">
+                    5. Sınıf Matematik • Ton (t), Kilogram (kg), Gram (g), Miligram (mg) • 3 Gruplu Tahta Modu
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="returnToModeSelect()" class="min-h-[48px] px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold text-sm sm:text-base transition active:scale-95">
+                    🏠 Mod Seçimi
+                </button>
+                <button type="button" onclick="toggleLadder()" class="min-h-[48px] px-4 py-2.5 rounded-2xl bg-indigo-100 dark:bg-indigo-900/70 hover:bg-indigo-200 dark:hover:bg-indigo-800 text-indigo-900 dark:text-indigo-200 font-bold text-sm sm:text-base transition active:scale-95">
+                    🪜 Dönüşüm Merdiveni
+                </button>
+                <button type="button" id="group-edit-btn" onclick="toggleGroupEditor()" class="min-h-[48px] px-4 py-2.5 rounded-2xl bg-amber-100 dark:bg-amber-900/60 hover:bg-amber-200 dark:hover:bg-amber-800 text-amber-950 dark:text-amber-200 font-bold text-sm sm:text-base transition active:scale-95">
+                    ✏️ Grup &amp; Katılımcı Düzenle
+                </button>
+                <button type="button" onclick="toggleTheme()" id="theme-btn" class="min-h-[48px] px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold text-sm sm:text-base transition active:scale-95">
+                    🌙 Karanlık Tema
+                </button>
+            </div>
+        </header>
+
+        <!-- ANA EKRAN: TEK KİŞİ OYNA / GRUP HALİNDE OYNA SEÇİM TUŞLARI -->
+        <section id="mode-select-screen" class="glass-card rounded-3xl shadow-xl p-6 sm:p-10 text-center animate-pop">
+            <h2 class="text-2xl sm:text-4xl font-bold text-indigo-700 dark:text-cyan-400 mb-2">
+                Nasıl Oynamak İstersin?
+            </h2>
+            <p class="text-sm sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-7">
+                Bireysel pratik için <strong>Tek Kişi Oyna</strong> veya 3 alt alta grup kartıyla sınıf/tahta yarışı için <strong>Grup Halinde Oyna</strong> tuşunu seç.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
+                <button type="button" onclick="startGameMode('solo')" class="group min-h-[160px] p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white shadow-xl transition transform hover:-translate-y-0.5 active:scale-95 flex flex-col items-center justify-center gap-2 text-center">
+                    <span class="text-4xl sm:text-5xl">🧑‍🎓</span>
+                    <span class="text-2xl sm:text-3xl font-bold">Tek Kişi Oyna</span>
+                    <span class="text-xs sm:text-sm font-medium text-emerald-50">
+                        Bireysel puan, doğru serisi ve zorlu kütle dönüşüm problemleri
+                    </span>
+                </button>
+
+                <button type="button" onclick="startGameMode('group')" class="group min-h-[160px] p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-700 hover:via-purple-700 hover:to-pink-700 text-white shadow-xl transition transform hover:-translate-y-0.5 active:scale-95 flex flex-col items-center justify-center gap-2 text-center">
+                    <span class="text-4xl sm:text-5xl">👥</span>
+                    <span class="text-2xl sm:text-3xl font-bold">Grup Halinde Oyna</span>
+                    <span class="text-xs sm:text-sm font-medium text-indigo-50">
+                        Grup sayısını ve kişi sayılarını kendin belirle, alt alta kartlarla yarış
+                    </span>
+                </button>
+            </div>
+        </section>
+
+        <!-- AÇILIR KAPANIR DÖNÜŞÜM MERDİVENİ -->
+        <section id="ladder-panel" class="hidden glass-card rounded-3xl shadow-xl p-4 sm:p-6 animate-pop">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                    <h2 class="text-lg sm:text-2xl font-bold text-indigo-700 dark:text-cyan-400">
+                        🪜 Kütle Ölçüleri Dönüşüm Merdiveni
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium">
+                        Aşağı inerken (büyük → küçük) <strong>×1.000</strong> ile çarpılır • Yukarı çıkarken (küçük → büyük) <strong>÷1.000</strong> ile bölünür
+                    </p>
+                </div>
+                <button type="button" onclick="toggleLadder()" class="min-h-[42px] px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 font-bold text-sm hover:opacity-90 transition active:scale-95">
+                    Kapat ✕
+                </button>
+            </div>
+
+            <!-- Basamaklı Görsel Merdiven -->
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end mb-4">
+                <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-700 text-white shadow-lg border-b-4 border-indigo-900 flex flex-col justify-between min-h-[132px]">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-bold">1. Basamak</span>
+                        <span class="text-xl">🚚</span>
+                    </div>
+                    <div class="my-2">
+                        <div class="text-xl sm:text-2xl font-bold">TON (t)</div>
+                        <div class="text-xs sm:text-sm text-indigo-100 font-semibold">1 t = 1.000 kg</div>
+                    </div>
+                    <div class="pt-2 border-t border-white/20 flex items-center justify-between text-xs font-bold">
+                        <span>↓ İniş: ×1.000</span>
+                        <span>↑ Çıkış: ÷1.000</span>
+                    </div>
+                </div>
+
+                <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-purple-600 to-fuchsia-700 text-white shadow-lg border-b-4 border-purple-900 flex flex-col justify-between min-h-[154px]">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-bold">2. Basamak</span>
+                        <span class="text-xl">🎒</span>
+                    </div>
+                    <div class="my-2">
+                        <div class="text-xl sm:text-2xl font-bold">KİLOGRAM (kg)</div>
+                        <div class="text-xs sm:text-sm text-purple-100 font-semibold">1 kg = 1.000 g</div>
+                    </div>
+                    <div class="pt-2 border-t border-white/20 flex items-center justify-between text-xs font-bold">
+                        <span>↓ İniş: ×1.000</span>
+                        <span>↑ Çıkış: ÷1.000</span>
+                    </div>
+                </div>
+
+                <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-pink-600 to-rose-600 text-white shadow-lg border-b-4 border-rose-900 flex flex-col justify-between min-h-[176px]">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-bold">3. Basamak</span>
+                        <span class="text-xl">🍎</span>
+                    </div>
+                    <div class="my-2">
+                        <div class="text-xl sm:text-2xl font-bold">GRAM (g)</div>
+                        <div class="text-xs sm:text-sm text-pink-100 font-semibold">1 g = 1.000 mg</div>
+                    </div>
+                    <div class="pt-2 border-t border-white/20 flex items-center justify-between text-xs font-bold">
+                        <span>↓ İniş: ×1.000</span>
+                        <span>↑ Çıkış: ÷1.000</span>
+                    </div>
+                </div>
+
+                <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 shadow-lg border-b-4 border-orange-700 flex flex-col justify-between min-h-[198px]">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded-full bg-black/10 text-xs font-bold">4. Basamak</span>
+                        <span class="text-xl">💊</span>
+                    </div>
+                    <div class="my-2">
+                        <div class="text-xl sm:text-2xl font-bold">MİLİGRAM (mg)</div>
+                        <div class="text-xs sm:text-sm font-semibold text-slate-900">1.000 mg = 1 g</div>
+                    </div>
+                    <div class="pt-2 border-t border-black/15 flex items-center justify-between text-xs font-bold">
+                        <span>↓ En alt basamak</span>
+                        <span>↑ Çıkış: ÷1.000</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tahtada Anlatım İçin Hızlı Birim Dönüştürücü -->
+            <div class="p-3.5 sm:p-4 rounded-2xl bg-indigo-50/90 dark:bg-slate-800/90 border border-indigo-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-sm font-bold text-indigo-900 dark:text-cyan-300">⚡ Hızlı Dönüştür:</span>
+                    <input id="ladder-val-input" type="number" step="any" value="2.5" oninput="calculateLadderConversion()"
+                        class="w-28 min-h-[42px] px-3 py-1.5 rounded-xl border border-indigo-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-bold text-sm" />
+                    <select id="ladder-from-unit" onchange="calculateLadderConversion()"
+                        class="min-h-[42px] px-3 py-1.5 rounded-xl border border-indigo-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-bold text-sm">
+                        <option value="t">Ton (t)</option>
+                        <option value="kg" selected>Kilogram (kg)</option>
+                        <option value="g">Gram (g)</option>
+                        <option value="mg">Miligram (mg)</option>
+                    </select>
+                    <span class="font-bold text-slate-500">→</span>
+                    <select id="ladder-to-unit" onchange="calculateLadderConversion()"
+                        class="min-h-[42px] px-3 py-1.5 rounded-xl border border-indigo-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-bold text-sm">
+                        <option value="t">Ton (t)</option>
+                        <option value="kg">Kilogram (kg)</option>
+                        <option value="g" selected>Gram (g)</option>
+                        <option value="mg">Miligram (mg)</option>
+                    </select>
+                </div>
+                <div id="ladder-result-box" class="px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-indigo-200 dark:border-slate-700 font-bold text-sm sm:text-base text-emerald-700 dark:text-emerald-400">
+                    2,5 kg = 2.500 g
+                </div>
+            </div>
+        </section>
+
+        <!-- GRUP İSİMLERİ & KAÇ GRUP / KAÇ KİŞİ DÜZENLEME PANELİ -->
+        <section id="editor-panel" class="hidden glass-card rounded-3xl shadow-xl p-4 sm:p-6 animate-pop">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h2 class="text-lg sm:text-xl font-bold text-indigo-700 dark:text-cyan-400">
+                    ✏️ Grup Sayısı, Kişi Sayısı ve İsim Ayarları
+                </h2>
+                <button type="button" onclick="toggleGroupEditor()" class="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-700 font-bold text-sm">
+                    Kapat ✕
+                </button>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-3">
+                Kaç grup olacağını (1–6) seç ve her grubun adını ile kaç kişiden oluştuğunu (1–9 kişi) belirle. İstersen oyuncu isimlerini girip <strong>Rastgele Takımlara Yerleştir</strong> ile dağıtabilirsin.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 mb-4 p-3 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800">
+                <label for="group-count-select" class="font-bold text-sm text-indigo-950 dark:text-indigo-100">
+                    Grup Sayısı:
+                </label>
+                <select id="group-count-select" onchange="renderGroupEditorInputs()" class="min-h-[42px] px-3 py-1.5 rounded-xl border border-indigo-300 dark:border-indigo-700 bg-white dark:bg-slate-900 font-bold text-sm">
+                    <option value="1">1 Grup</option>
+                    <option value="2">2 Grup</option>
+                    <option value="3" selected>3 Grup</option>
+                    <option value="4">4 Grup</option>
+                    <option value="5">5 Grup</option>
+                    <option value="6">6 Grup</option>
+                </select>
+                <span id="total-people-summary" class="text-xs sm:text-sm font-bold text-emerald-700 dark:text-emerald-300">
+                    Toplam: 9 kişi
+                </span>
+            </div>
+
+            <!-- Oyuncu Havuzu ve Rastgele Takım Dağıtma Alanı -->
+            <div class="mb-4 p-3.5 rounded-2xl bg-purple-50 dark:bg-purple-950/50 border border-purple-200 dark:border-purple-800 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <label for="roster-names-input" class="font-bold text-sm text-purple-950 dark:text-purple-100">
+                        🎲 Oyuncu İsimleri (Virgül veya satır ile ayır):
+                    </label>
+                    <button type="button" onclick="randomizePlayersIntoGroups()" class="min-h-[40px] px-4 py-1.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold text-xs sm:text-sm shadow transition active:scale-95">
+                        🎲 Rastgele Takımlara Yerleştir
+                    </button>
+                </div>
+                <textarea id="roster-names-input" rows="2" placeholder="Örn: Ali, Ayşe, Kerem, Zeynep, Mert, Ece, Deniz, Can, Elif"
+                    class="w-full px-3 py-2 rounded-xl border border-purple-300 dark:border-purple-700 bg-white dark:bg-slate-900 text-xs sm:text-sm font-medium"></textarea>
+                <div id="random-assign-status" class="text-xs font-bold text-purple-800 dark:text-purple-300"></div>
+            </div>
+
+            <div id="group-editor-rows" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 mb-4"></div>
+            <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="saveGroupSettings()" class="min-h-[48px] px-6 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-base shadow transition active:scale-95">
+                    ✓ Değişiklikleri Kaydet
+                </button>
+                <button type="button" onclick="restoreDefaultGroups()" class="min-h-[48px] px-4 py-2.5 rounded-2xl bg-slate-200 dark:bg-slate-700 font-bold text-sm sm:text-base transition active:scale-95">
+                    Varsayılan 3 Gruba Dön
+                </button>
+            </div>
+        </section>
+
+        <!-- ANA OYUN ALANI: SOL SORU PANELİ + SAĞ ALT ALTA 3 GRUP KARTI / TEK KİŞİ PANELİ -->
+        <div id="game-play-screen" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-4">
+
+            <!-- SOL / ANA SORU PANELİ -->
+            <main class="lg:col-span-2 glass-card rounded-3xl shadow-xl p-4 sm:p-6 flex flex-col justify-between">
+                <div>
+                    <!-- Sıra ve Soru Bilgisi -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200 dark:border-slate-700">
+                        <div id="current-turn-banner" class="px-4 py-2 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-base sm:text-xl shadow">
+                            Sıra: 1. Grup
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span id="question-category" class="px-3 py-1.5 rounded-xl bg-indigo-100 dark:bg-indigo-900/70 text-indigo-800 dark:text-indigo-200 font-bold text-xs sm:text-sm">
+                                Birim Dönüştürme
+                            </span>
+                            <span id="question-counter" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-xs sm:text-sm">
+                                Soru 1 / 10
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Terazi & Soru Metni -->
+                    <div class="bg-slate-50 dark:bg-slate-800/80 border-2 border-indigo-100 dark:border-slate-700 rounded-2xl p-3 sm:p-5 mb-4 text-center">
+                        <svg viewBox="0 0 320 108" class="w-full max-w-[300px] h-auto mx-auto mb-2" aria-label="Denge terazisi">
+                            <polygon points="130,104 190,104 172,88 148,88" fill="#4f46e5" />
+                            <rect x="155" y="46" width="10" height="44" rx="4" fill="#6366f1" />
+                            <circle cx="160" cy="46" r="7" fill="#f59e0b" stroke="#ffffff" stroke-width="2" />
+                            <g id="scale-beam" style="transform: rotate(0deg);">
+                                <rect x="42" y="41" width="236" height="10" rx="5" fill="#4338ca" />
+                                <g transform="translate(68, 46)">
+                                    <line x1="0" y1="0" x2="-18" y2="26" stroke="#94a3b8" stroke-width="2.5" />
+                                    <line x1="0" y1="0" x2="18" y2="26" stroke="#94a3b8" stroke-width="2.5" />
+                                    <path d="M -26 26 Q 0 39 26 26 Z" fill="#22c55e" />
+                                    <rect x="-34" y="9" width="68" height="17" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" />
+                                    <text id="left-pan-text" x="0" y="21" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">3 kg</text>
+                                </g>
+                                <g transform="translate(252, 46)">
+                                    <line x1="0" y1="0" x2="-18" y2="26" stroke="#94a3b8" stroke-width="2.5" />
+                                    <line x1="0" y1="0" x2="18" y2="26" stroke="#94a3b8" stroke-width="2.5" />
+                                    <path d="M -26 26 Q 0 39 26 26 Z" fill="#ec4899" />
+                                    <rect x="-34" y="9" width="68" height="17" rx="6" fill="#f3e8ff" stroke="#a855f7" stroke-width="1.5" />
+                                    <text id="right-pan-text" x="0" y="21" text-anchor="middle" font-size="10" font-weight="700" fill="#6b21a8">? g</text>
+                                </g>
+                            </g>
+                        </svg>
+
+                        <h2 id="question-text" class="text-xl sm:text-3xl font-bold text-slate-800 dark:text-white leading-snug">
+                            Soru hazırlanıyor...
+                        </h2>
+                    </div>
+
+                    <!-- Şıklar Alanı -->
+                    <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+
+                    <!-- Geri Bildirim Bandı -->
+                    <div id="feedback-banner" class="hidden mt-4 p-4 rounded-2xl font-bold text-base sm:text-lg"></div>
+                </div>
+
+                <!-- Alt Kontrol Butonları -->
+                <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2.5">
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" id="fifty-btn" onclick="applyFiftyJoker()" class="min-h-[48px] px-4 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-500 disabled:opacity-40 text-slate-950 font-bold text-sm sm:text-base shadow transition active:scale-95">
+                            ✂️ 50/50 Joker
+                        </button>
+                        <button type="button" onclick="passTurn()" class="min-h-[48px] px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold text-sm sm:text-base transition active:scale-95">
+                            ⏭️ Sırayı Geç
+                        </button>
+                        <button type="button" onclick="resetAllScores()" class="min-h-[48px] px-4 py-2.5 rounded-2xl bg-rose-100 dark:bg-rose-950/70 hover:bg-rose-200 dark:hover:bg-rose-900 text-rose-800 dark:text-rose-200 font-bold text-sm sm:text-base transition active:scale-95">
+                            🔄 Puanları Sıfırla
+                        </button>
+                    </div>
+
+                    <button type="button" id="next-btn" onclick="goNextQuestion()" class="hidden min-h-[50px] px-6 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-base shadow-lg transition active:scale-95">
+                        Sonraki Soru →
+                    </button>
+                </div>
+            </main>
+
+            <!-- SAĞ PANEL: GRUP MODUNDA ALT ALTA GRUP KARTLARI / TEK KİŞİ MODUNDA BİREYSEL KART -->
+            <aside class="glass-card rounded-3xl shadow-xl p-4 sm:p-6 flex flex-col justify-between">
+                <div id="group-sidebar">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 id="groups-panel-title" class="text-lg sm:text-xl font-bold text-indigo-700 dark:text-cyan-400">
+                            🏆 Gruplar (3 Grup)
+                        </h2>
+                        <span id="active-groups-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200">
+                            3 Aktif Grup • 9 Kişi
+                        </span>
+                    </div>
+
+                    <!-- Alt alta dizilmiş grup kartları -->
+                    <div id="groups-stack" class="flex flex-col gap-3"></div>
+                </div>
+
+                <div id="solo-sidebar" class="hidden space-y-3">
+                    <div class="flex items-center justify-between mb-2">
+                        <h2 class="text-lg sm:text-xl font-bold text-emerald-600 dark:text-emerald-400">
+                            🏅 Bireysel Skor
+                        </h2>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 dark:bg-indigo-900/60 text-indigo-800 dark:text-indigo-200">
+                            Tek Kişi Modu
+                        </span>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border-2 border-emerald-400/70 flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-bold uppercase text-emerald-800 dark:text-emerald-300">Toplam Puan</div>
+                            <div class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Her doğru cevap +20 puan</div>
+                        </div>
+                        <div id="solo-score-value" class="text-3xl font-bold text-emerald-600 dark:text-emerald-400">0</div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-700 flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-bold uppercase text-amber-800 dark:text-amber-300">Doğru Serisi</div>
+                            <div id="solo-best-streak" class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">En yüksek seri: 0</div>
+                        </div>
+                        <div id="solo-streak-value" class="text-2xl font-bold text-amber-600 dark:text-amber-400">🔥 0</div>
+                    </div>
+                </div>
+
+                <div id="mode-helper-note" class="mt-4 p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-xs sm:text-sm font-medium text-amber-950 dark:text-amber-200">
+                    💡 Her doğru cevap <strong>+20 puan</strong> kazandırır. Sıra her soruda sıradaki aktif gruba geçer.
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script>
+        const DEFAULT_GROUPS = [
+            { name: "1. Grup", peopleCount: 3, membersNote: "", score: 0, active: true },
+            { name: "2. Grup", peopleCount: 3, membersNote: "", score: 0, active: true },
+            { name: "3. Grup", peopleCount: 3, membersNote: "", score: 0, active: true }
+        ];
+
+        const QUESTION_BANK = [
+            {
+                category: "Çoklu Dönüşüm • Zor",
+                q: "0,75 ton kütleli bir yük kaç gramdır?",
+                left: "0,75 t",
+                right: "? g",
+                opts: ["75.000 g", "750.000 g", "7.500 g", "7.500.000 g"],
+                ans: 1,
+                tilt: 8,
+                tip: "0,75 t = 750 kg; 750 kg × 1.000 = 750.000 g."
+            },
+            {
+                category: "Problem • Zor",
+                q: "Her biri 450 gram olan 6 paket un ile 2,3 kilogram şekerin toplam kütlesi kaç gramdır?",
+                left: "6×450g + 2,3kg",
+                right: "? g",
+                opts: ["4.550 g", "5.000 g", "2.750 g", "5.200 g"],
+                ans: 1,
+                tilt: 7,
+                tip: "6 × 450 g = 2.700 g ve 2,3 kg = 2.300 g → 2.700 + 2.300 = 5.000 g."
+            },
+            {
+                category: "Miligram Dönüşümü • Zor",
+                q: "12.500 miligram kütle kaç gramdır?",
+                left: "12.500 mg",
+                right: "? g",
+                opts: ["125 g", "1,25 g", "12,5 g", "1.250 g"],
+                ans: 2,
+                tilt: -7,
+                tip: "12.500 ÷ 1.000 = 12,5 g."
+            },
+            {
+                category: "Sıralama / Karşılaştırma • Zor",
+                q: "Hangisi en ağırdır?",
+                left: "0,04 t / 38 kg",
+                right: "En ağır",
+                opts: ["0,04 ton", "38 kilogram", "39.500 gram", "42.000.000 mg"],
+                ans: 3,
+                tilt: 8,
+                tip: "42.000.000 mg = 42.000 g = 42 kg; diğerleri 40 kg, 38 kg ve 39,5 kg'dır."
+            },
+            {
+                category: "Artık / Kalan • Zor",
+                q: "3 tonluk bir kamyona 1.850 kg kum yüklendi. Kamyonun taşıma sınırına ulaşması için en fazla kaç kilogram daha kum yüklenebilir?",
+                left: "3 t - 1.850 kg",
+                right: "? kg",
+                opts: ["1.250 kg", "1.150 kg", "2.150 kg", "850 kg"],
+                ans: 1,
+                tilt: -6,
+                tip: "3 t = 3.000 kg → 3.000 - 1.850 = 1.150 kg."
+            },
+            {
+                category: "Paylaştırma Problemi • Zor",
+                q: "4,8 kilogram zeytinyağı 600 gramlık şişelere doldurulursa kaç şişe gerekir?",
+                left: "4,8 kg ÷ 600 g",
+                right: "? şişe",
+                opts: ["6 şişe", "80 şişe", "8 şişe", "12 şişe"],
+                ans: 2,
+                tilt: 6,
+                tip: "4,8 kg = 4.800 g → 4.800 ÷ 600 = 8 şişe."
+            },
+            {
+                category: "İki Adımlı Dönüşüm • Zor",
+                q: "250.000 miligram kaç kilogramdır?",
+                left: "250.000 mg",
+                right: "? kg",
+                opts: ["2,5 kg", "0,25 kg", "25 kg", "0,025 kg"],
+                ans: 1,
+                tilt: -8,
+                tip: "250.000 mg = 250 g → 250 ÷ 1.000 = 0,25 kg."
+            },
+            {
+                category: "Denge / Eşitlik • Zor",
+                q: "Terazinin sol kefesinde 1,4 kg ağırlık vardır. Sağ kefede 900 g ağırlık varsa denge için sağ kefeye kaç gram daha eklenmelidir?",
+                left: "1,4 kg = 900g + ?",
+                right: "? g",
+                opts: ["50 g", "500 g", "1.500 g", "400 g"],
+                ans: 1,
+                tilt: 5,
+                tip: "1,4 kg = 1.400 g → 1.400 - 900 = 500 g."
+            },
+            {
+                category: "Ton & Kilogram • Zor",
+                q: "1,25 ton buğdayın 3/5'i satılırsa geriye kaç kilogram buğday kalır?",
+                left: "1,25 t (2/5 kalan)",
+                right: "? kg",
+                opts: ["750 kg", "500 kg", "250 kg", "625 kg"],
+                ans: 1,
+                tilt: -7,
+                tip: "1,25 t = 1.250 kg; 3/5'i (750 kg) satılırsa 2/5'i olan 500 kg kalır."
+            },
+            {
+                category: "Analitik Düşünme • Zor",
+                q: "Bir kutunun boş kütlesi 350 g, içi dolu haldeyse 2,15 kg gelmektedir. Kutudaki ürünün kütlesi kaç gramdır?",
+                left: "2,15 kg - 350 g",
+                right: "? g",
+                opts: ["1.800 g", "1.750 g", "2.500 g", "1.900 g"],
+                ans: 0,
+                tilt: 6,
+                tip: "2,15 kg = 2.150 g → 2.150 - 350 = 1.800 g."
+            }
+        ];
+
+        let gameMode = "group"; // "solo" | "group"
+        let soloScore = 0;
+        let soloStreak = 0;
+        let soloBestStreak = 0;
+
+        let groups = DEFAULT_GROUPS.map((g) => ({ ...g }));
+        let turnIndex = 0;
+        let questionIndex = 0;
+        let answered = false;
+        let fiftyUsed = false;
+
+        function startGameMode(mode) {
+            gameMode = mode;
+            document.getElementById("mode-select-screen").classList.add("hidden");
+            document.getElementById("game-play-screen").classList.remove("hidden");
+
+            const isGroup = gameMode === "group";
+            document.getElementById("group-edit-btn").classList.toggle("hidden", !isGroup);
+            document.getElementById("group-sidebar").classList.toggle("hidden", !isGroup);
+            document.getElementById("solo-sidebar").classList.toggle("hidden", isGroup);
+            document.getElementById("mode-helper-note").innerHTML = isGroup
+                ? "💡 Her doğru cevap <strong>+20 puan</strong> kazandırır. Sıra her soruda sıradaki aktif gruba geçer."
+                : "💡 Tek kişi modunda doğru cevaplar puanını ve serini artırır; takılırsan <strong>Dönüşüm Merdiveni</strong> veya <strong>50/50 Joker</strong> kullanabilirsin.";
+
+            if (!isGroup) {
+                document.getElementById("editor-panel").classList.add("hidden");
+            }
+            renderQuestion();
+        }
+
+        function returnToModeSelect() {
+            document.getElementById("game-play-screen").classList.add("hidden");
+            document.getElementById("editor-panel").classList.add("hidden");
+            document.getElementById("mode-select-screen").classList.remove("hidden");
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, (ch) => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+            }[ch]));
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle("dark");
+            document.getElementById("theme-btn").textContent = isDark ? "☀️ Aydınlık Tema" : "🌙 Karanlık Tema";
+        }
+
+        function toggleLadder() {
+            const panel = document.getElementById("ladder-panel");
+            panel.classList.toggle("hidden");
+            if (!panel.classList.contains("hidden")) {
+                calculateLadderConversion();
+            }
+        }
+
+        // Seçilen iki kütle birimi arasında adım sayısına göre dönüştürme yapar
+        function calculateLadderConversion() {
+            const rawVal = Number(document.getElementById("ladder-val-input").value);
+            const fromUnit = document.getElementById("ladder-from-unit").value;
+            const toUnit = document.getElementById("ladder-to-unit").value;
+            const outEl = document.getElementById("ladder-result-box");
+
+            if (Number.isNaN(rawVal)) {
+                outEl.textContent = "Geçerli bir sayı gir";
+                return;
+            }
+
+            // Basamak sırası: t (0), kg (1), g (2), mg (3) -> her adımda 10^3 çarpanı
+            const order = ["t", "kg", "g", "mg"];
+            const fromIdx = order.indexOf(fromUnit);
+            const toIdx = order.indexOf(toUnit);
+            const stepDiff = toIdx - fromIdx; // pozitifse aşağı iniş (çarpma), negatifse yukarı çıkış (bölme)
+            const factor = Math.pow(1000, stepDiff);
+            const result = rawVal * factor;
+
+            const fmtNum = (n) => Number(n.toPrecision(10)).toLocaleString("tr-TR", { maximumFractionDigits: 6 });
+            outEl.textContent = `${fmtNum(rawVal)} ${fromUnit} = ${fmtNum(result)} ${toUnit}`;
+        }
+
+        function toggleGroupEditor() {
+            const panel = document.getElementById("editor-panel");
+            panel.classList.toggle("hidden");
+            if (!panel.classList.contains("hidden")) {
+                document.getElementById("group-count-select").value = String(groups.length);
+                renderGroupEditorInputs();
+            }
+        }
+
+        function updateTotalPeopleSummary() {
+            const rows = Array.from(document.querySelectorAll("[data-group-editor-card]"));
+            let totalPeople = 0;
+            let activeGroups = 0;
+            rows.forEach((row, i) => {
+                const isActive = document.getElementById(`edit-active-${i}`).checked;
+                const count = Math.max(1, Math.min(9, Number(document.getElementById(`edit-people-${i}`).value) || 1));
+                if (isActive) {
+                    activeGroups += 1;
+                    totalPeople += count;
+                }
+            });
+            document.getElementById("total-people-summary").textContent =
+                `Aktif: ${activeGroups} grup • Toplam: ${totalPeople} kişi`;
+        }
+
+        // Oyuncu listesini karıştırıp aktif gruplara dengeli yerleştir
+        function randomizePlayersIntoGroups() {
+            const rawText = document.getElementById("roster-names-input").value || "";
+            let players = rawText
+                .split(/[\n,]+/)
+                .map((s) => s.trim())
+                .filter(Boolean);
+
+            const rows = Array.from(document.querySelectorAll("[data-group-editor-card]"));
+            const activeIndices = [];
+            rows.forEach((_, i) => {
+                if (document.getElementById(`edit-active-${i}`).checked) {
+                    activeIndices.push(i);
+                }
+            });
+
+            if (!activeIndices.length) {
+                document.getElementById("random-assign-status").textContent =
+                    "Önce en az bir grubu 'Bugün Katılıyor' olarak işaretle.";
+                return;
+            }
+
+            // İsim girilmediyse aktif grupların toplam kişi sayısı kadar otomatik oyuncu üret
+            if (!players.length) {
+                const targetTotal = activeIndices.reduce((sum, idx) => {
+                    const val = Math.max(1, Math.min(9, Number(document.getElementById(`edit-people-${idx}`).value) || 1));
+                    return sum + val;
+                }, 0);
+                players = Array.from({ length: targetTotal }, (_, n) => `Oyuncu ${n + 1}`);
+            }
+
+            // Fisher-Yates karıştırma algoritması
+            for (let i = players.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = players[i];
+                players[i] = players[j];
+                players[j] = tmp;
+            }
+
+            const buckets = activeIndices.map(() => []);
+            players.forEach((player, idx) => {
+                buckets[idx % activeIndices.length].push(player);
+            });
+
+            activeIndices.forEach((groupIdx, bucketIdx) => {
+                const assigned = buckets[bucketIdx];
+                document.getElementById(`edit-people-${groupIdx}`).value = String(Math.max(1, Math.min(9, assigned.length)));
+                document.getElementById(`edit-note-${groupIdx}`).value = assigned.join(", ");
+            });
+
+            updateTotalPeopleSummary();
+            document.getElementById("random-assign-status").textContent =
+                `✓ ${players.length} oyuncu ${activeIndices.length} aktif gruba rastgele dağıtıldı. Kaydetmek için "Değişiklikleri Kaydet"e bas.`;
+        }
+
+        function renderGroupEditorInputs() {
+            const desiredCount = Math.max(1, Math.min(6, Number(document.getElementById("group-count-select").value) || 3));
+            const wrap = document.getElementById("group-editor-rows");
+            wrap.innerHTML = "";
+
+            for (let i = 0; i < desiredCount; i++) {
+                const existing = groups[i] || {
+                    name: `${i + 1}. Grup`,
+                    peopleCount: 2,
+                    membersNote: "",
+                    score: 0,
+                    active: true
+                };
+                const box = document.createElement("div");
+                box.setAttribute("data-group-editor-card", "1");
+                box.className = "p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 space-y-2.5";
+                box.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-sm text-indigo-700 dark:text-cyan-400">${i + 1}. Grup</span>
+                        <label class="inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer">
+                            <input type="checkbox" id="edit-active-${i}" ${existing.active ? "checked" : ""} onchange="updateTotalPeopleSummary()" class="w-4 h-4 accent-emerald-500" />
+                            <span>Bugün Katılıyor</span>
+                        </label>
+                    </div>
+                    <input type="text" id="edit-name-${i}" value="${escapeHtml(existing.name)}" maxlength="24" placeholder="Grup adı"
+                        class="w-full min-h-[42px] px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-bold text-sm" />
+                    <div class="flex items-center justify-between gap-2">
+                        <label for="edit-people-${i}" class="text-xs font-bold text-slate-700 dark:text-slate-200">
+                            Kişi Sayısı (1–9):
+                        </label>
+                        <input type="number" id="edit-people-${i}" value="${existing.peopleCount || 1}" min="1" max="9" oninput="updateTotalPeopleSummary()"
+                            class="w-20 min-h-[38px] px-2.5 py-1 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-bold text-sm text-center" />
+                    </div>
+                    <input type="text" id="edit-note-${i}" value="${escapeHtml(existing.membersNote || "")}" maxlength="28" placeholder="İsteğe bağlı kişi adları / not"
+                        class="w-full min-h-[38px] px-3 py-1 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs font-medium" />
+                `;
+                wrap.appendChild(box);
+            }
+            updateTotalPeopleSummary();
+        }
+
+        function saveGroupSettings() {
+            const desiredCount = Math.max(1, Math.min(6, Number(document.getElementById("group-count-select").value) || 3));
+            const updated = [];
+
+            for (let i = 0; i < desiredCount; i++) {
+                const prev = groups[i] || { score: 0 };
+                const nameVal = document.getElementById(`edit-name-${i}`).value.trim();
+                const peopleVal = Math.max(1, Math.min(9, Number(document.getElementById(`edit-people-${i}`).value) || 1));
+                const noteVal = document.getElementById(`edit-note-${i}`).value.trim();
+                const activeVal = document.getElementById(`edit-active-${i}`).checked;
+
+                updated.push({
+                    name: nameVal || `${i + 1}. Grup`,
+                    peopleCount: peopleVal,
+                    membersNote: noteVal,
+                    score: prev.score || 0,
+                    active: activeVal
+                });
+            }
+
+            groups = updated;
+            if (!groups.some((g) => g.active)) {
+                groups[0].active = true;
+            }
+            if (!groups[turnIndex] || !groups[turnIndex].active) {
+                turnIndex = groups.findIndex((g) => g.active);
+            }
+
+            document.getElementById("editor-panel").classList.add("hidden");
+            renderQuestion();
+        }
+
+        function restoreDefaultGroups() {
+            groups = DEFAULT_GROUPS.map((g) => ({ ...g }));
+            document.getElementById("group-count-select").value = "3";
+            turnIndex = 0;
+            renderGroupEditorInputs();
+            renderQuestion();
+        }
+
+        function getNextActiveIndex(fromIdx) {
+            if (!groups.length) return 0;
+            const total = groups.length;
+            for (let step = 1; step <= total; step++) {
+                const candidate = (fromIdx + step) % total;
+                if (groups[candidate] && groups[candidate].active) {
+                    return candidate;
+                }
+            }
+            return 0;
+        }
+
+        function setScaleAngle(deg) {
+            const beam = document.getElementById("scale-beam");
+            if (beam) {
+                const clamped = Math.max(-14, Math.min(14, Number(deg) || 0));
+                beam.style.transform = `rotate(${clamped}deg)`;
+            }
+        }
+
+        // Sağ panelde alt alta dizilmiş grup kartlarını çiz
+        function renderGroupsStack() {
+            if (gameMode !== "group") return;
+            const stack = document.getElementById("groups-stack");
+            const activeGroupsList = groups.filter((g) => g.active);
+            const totalPeople = activeGroupsList.reduce((acc, g) => acc + (g.peopleCount || 1), 0);
+
+            document.getElementById("groups-panel-title").textContent = `🏆 Gruplar (${groups.length} Grup)`;
+            document.getElementById("active-groups-badge").textContent =
+                `${activeGroupsList.length} Aktif • ${totalPeople} Kişi`;
+
+            const colors = [
+                "from-indigo-500 to-blue-600",
+                "from-purple-500 to-fuchsia-600",
+                "from-pink-500 to-rose-600",
+                "from-amber-500 to-orange-600",
+                "from-teal-500 to-emerald-600",
+                "from-cyan-500 to-sky-600"
+            ];
+
+            stack.innerHTML = "";
+            groups.forEach((g, idx) => {
+                const isTurn = g.active && idx === turnIndex;
+                const detailText = g.membersNote
+                    ? `${g.peopleCount} kişi • ${g.membersNote}`
+                    : `${g.peopleCount} kişi`;
+
+                const card = document.createElement("div");
+                card.className = `rounded-2xl p-4 border-2 transition-all flex items-center justify-between gap-3 ${
+                    !g.active
+                        ? "opacity-45 bg-slate-100 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700"
+                        : isTurn
+                            ? "bg-indigo-50 dark:bg-indigo-950/80 border-indigo-500 shadow-md scale-[1.01]"
+                            : "bg-slate-50 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700"
+                }`;
+
+                card.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-11 h-11 shrink-0 rounded-2xl bg-gradient-to-br ${colors[idx % colors.length]} text-white font-bold text-lg flex items-center justify-center shadow">
+                            ${idx + 1}
+                        </div>
+                        <div class="truncate">
+                            <div class="font-bold text-base sm:text-lg truncate">
+                                ${isTurn ? "▶ " : ""}${escapeHtml(g.name)}
+                            </div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400 font-medium truncate">
+                                ${g.active ? escapeHtml(detailText) : "Bugün katılmıyor"}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <div class="text-xl sm:text-2xl font-bold text-emerald-600 dark:text-emerald-400">${g.score}</div>
+                        <div class="text-xs font-bold text-slate-500 dark:text-slate-400">PUAN</div>
+                    </div>
+                `;
+                stack.appendChild(card);
+            });
+        }
+
+        function renderSoloStats() {
+            document.getElementById("solo-score-value").textContent = String(soloScore);
+            document.getElementById("solo-streak-value").textContent = `🔥 ${soloStreak}`;
+            document.getElementById("solo-best-streak").textContent = `En yüksek seri: ${soloBestStreak}`;
+        }
+
+        function renderQuestion() {
+            answered = false;
+            fiftyUsed = false;
+            document.getElementById("fifty-btn").disabled = false;
+            document.getElementById("next-btn").classList.add("hidden");
+
+            const fb = document.getElementById("feedback-banner");
+            fb.classList.add("hidden");
+            fb.textContent = "";
+
+            if (!groups[turnIndex] || !groups[turnIndex].active) {
+                turnIndex = groups.findIndex((g) => g.active);
+                if (turnIndex === -1) turnIndex = 0;
+            }
+
+            const activeGroup = groups[turnIndex];
+            const item = QUESTION_BANK[questionIndex % QUESTION_BANK.length];
+
+            document.getElementById("current-turn-banner").textContent = gameMode === "group"
+                ? `Sıra: ${activeGroup.name}`
+                : "Mod: Tek Kişi";
+            document.getElementById("question-category").textContent = item.category;
+            document.getElementById("question-counter").textContent = `Soru ${(questionIndex % QUESTION_BANK.length) + 1} / ${QUESTION_BANK.length}`;
+            document.getElementById("question-text").textContent = item.q;
+            document.getElementById("left-pan-text").textContent = item.left;
+            document.getElementById("right-pan-text").textContent = item.right;
+            setScaleAngle(0);
+
+            const optsBox = document.getElementById("options-container");
+            optsBox.innerHTML = "";
+            item.opts.forEach((optText, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.dataset.idx = String(idx);
+                btn.className = "option-btn min-h-[66px] px-4 py-3.5 rounded-2xl bg-white dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-slate-700 border-2 border-indigo-200 dark:border-slate-600 font-bold text-lg sm:text-xl shadow-sm transition active:scale-95";
+                btn.textContent = optText;
+                btn.onclick = () => handleAnswer(idx, btn, item, activeGroup);
+                optsBox.appendChild(btn);
+            });
+
+            if (gameMode === "group") {
+                renderGroupsStack();
+            } else {
+                renderSoloStats();
+            }
+        }
+
+        function handleAnswer(selectedIdx, btn, item, activeGroup) {
+            if (answered) return;
+            answered = true;
+
+            const allBtns = Array.from(document.querySelectorAll(".option-btn"));
+            allBtns.forEach((b) => { b.disabled = true; });
+
+            const fb = document.getElementById("feedback-banner");
+            fb.classList.remove("hidden");
+
+            if (selectedIdx === item.ans) {
+                if (gameMode === "group") {
+                    activeGroup.score += 20;
+                } else {
+                    soloScore += 20;
+                    soloStreak += 1;
+                    if (soloStreak > soloBestStreak) soloBestStreak = soloStreak;
+                }
+                btn.className = "option-btn min-h-[66px] px-4 py-3.5 rounded-2xl bg-emerald-500 border-2 border-emerald-600 text-white font-bold text-lg sm:text-xl shadow";
+                setScaleAngle(0);
+                fb.className = "mt-4 p-4 rounded-2xl font-bold text-base sm:text-lg bg-emerald-100 dark:bg-emerald-950/80 text-emerald-900 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-700 animate-pop";
+                fb.textContent = gameMode === "group"
+                    ? `✓ Doğru! ${activeGroup.name} +20 puan kazandı — ${item.tip}`
+                    : `✓ Doğru! +20 puan ve ${soloStreak}. seri — ${item.tip}`;
+            } else {
+                if (gameMode === "solo") {
+                    soloStreak = 0;
+                }
+                btn.className = "option-btn min-h-[66px] px-4 py-3.5 rounded-2xl bg-rose-500 border-2 border-rose-600 text-white font-bold text-lg sm:text-xl shadow";
+                const rightBtn = allBtns.find((b) => Number(b.dataset.idx) === item.ans);
+                if (rightBtn) {
+                    rightBtn.className = "option-btn min-h-[66px] px-4 py-3.5 rounded-2xl bg-emerald-500 border-2 border-emerald-600 text-white font-bold text-lg sm:text-xl shadow";
+                }
+                setScaleAngle(item.tilt);
+                fb.className = "mt-4 p-4 rounded-2xl font-bold text-base sm:text-lg bg-rose-100 dark:bg-rose-950/80 text-rose-900 dark:text-rose-200 border border-rose-300 dark:border-rose-700 animate-pop";
+                fb.textContent = `✕ Yanlış oldu. Doğru cevap: ${item.opts[item.ans]} — ${item.tip}`;
+            }
+
+            if (gameMode === "group") {
+                renderGroupsStack();
+            } else {
+                renderSoloStats();
+            }
+            document.getElementById("next-btn").classList.remove("hidden");
+        }
+
+        function applyFiftyJoker() {
+            if (answered || fiftyUsed) return;
+            fiftyUsed = true;
+            document.getElementById("fifty-btn").disabled = true;
+
+            const item = QUESTION_BANK[questionIndex % QUESTION_BANK.length];
+            const wrongBtns = Array.from(document.querySelectorAll(".option-btn")).filter((b) => Number(b.dataset.idx) !== item.ans);
+            wrongBtns.slice(0, 2).forEach((b) => {
+                b.disabled = true;
+                b.classList.add("opacity-30", "line-through");
+            });
+        }
+
+        function goNextQuestion() {
+            questionIndex++;
+            if (gameMode === "group") {
+                turnIndex = getNextActiveIndex(turnIndex);
+            }
+            renderQuestion();
+        }
+
+        function passTurn() {
+            if (gameMode === "group") {
+                turnIndex = getNextActiveIndex(turnIndex);
+            } else {
+                questionIndex++;
+                soloStreak = 0;
+            }
+            renderQuestion();
+        }
+
+        function resetAllScores() {
+            groups.forEach((g) => { g.score = 0; });
+            soloScore = 0;
+            soloStreak = 0;
+            soloBestStreak = 0;
+            turnIndex = groups.findIndex((g) => g.active);
+            if (turnIndex === -1) turnIndex = 0;
+            questionIndex = 0;
+            renderQuestion();
+        }
+
+        renderQuestion();
+    </script>
 </body>
 </html>
+```
