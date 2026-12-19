@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kütle Ustası — Akıllı Tahta & Web Oyunu</title>
+  <title>Kütle Ultra — Akıllı Tahta & Web Oyunu</title>
   <style>
     :root {
-      --bg: #07111e;
-      --card: #0e1a2b;
-      --card-2: #15253c;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-dark: #0369a1;
-      --good: #22c55e;
-      --warn: #f59e0b;
-      --bad: #ef4444;
-      --border: rgba(148, 163, 184, 0.22);
+      --bg-1: #060e1a;
+      --bg-2: #0d1f36;
+      --card: rgba(16, 31, 53, 0.92);
+      --card-hi: rgba(25, 48, 80, 0.95);
+      --text: #f8fafc;
+      --muted: #9fb3c8;
+      --cyan: #38bdf8;
+      --violet: #a855f7;
+      --amber: #f59e0b;
+      --emerald: #22c55e;
+      --rose: #ef4444;
+      --line: rgba(148, 163, 184, 0.22);
     }
 
     * {
@@ -26,14 +27,30 @@
     body {
       margin: 0;
       padding: 14px;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
       min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.22), transparent 36%),
+        radial-gradient(circle at 88% 15%, rgba(168, 85, 247, 0.2), transparent 38%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2));
+      transition: background 0.35s ease;
+    }
+
+    body.flash-good {
+      background:
+        radial-gradient(circle at 50% 20%, rgba(34, 197, 94, 0.28), transparent 45%),
+        linear-gradient(160deg, #061b14, #0c2c20);
+    }
+
+    body.flash-bad {
+      background:
+        radial-gradient(circle at 50% 20%, rgba(239, 68, 68, 0.26), transparent 45%),
+        linear-gradient(160deg, #1d0910, #2e1019);
     }
 
     .wrap {
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto;
       display: grid;
       gap: 14px;
@@ -41,23 +58,68 @@
 
     .card {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
       padding: 18px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-badge {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.28));
+      border: 1px solid rgba(255, 255, 255, 0.18);
     }
 
     .title {
       margin: 0;
-      font-size: 1.65rem;
-      font-weight: 800;
-      letter-spacing: -0.01em;
+      font-size: 1.7rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, #7dd3fc, #c4b5fd, #fde68a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .subtitle {
-      margin: 6px 0 14px;
+      margin: 4px 0 0;
       color: var(--muted);
-      font-size: 0.98rem;
-      line-height: 1.45;
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    .unit-strip {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .unit-chip {
+      background: var(--card-hi);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 9px 6px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .unit-chip span {
+      display: block;
+      font-size: 1.35rem;
+      margin-bottom: 2px;
     }
 
     .stack {
@@ -65,478 +127,609 @@
       gap: 10px;
     }
 
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
     button,
     select,
     input {
       font-family: inherit;
-      font-size: 1.05rem;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
+      font-size: 1.03rem;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--card-hi);
       color: var(--text);
-      padding: 13px 16px;
+      padding: 12px 15px;
       width: 100%;
     }
 
     button {
       cursor: pointer;
-      font-weight: 700;
+      font-weight: 800;
       min-height: 50px;
-      transition: filter 0.15s ease, transform 0.08s ease;
+      transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.2s ease;
     }
 
     button:hover:not(:disabled) {
       filter: brightness(1.08);
+      transform: translateY(-1px);
     }
 
     button:active:not(:disabled) {
-      transform: scale(0.99);
+      transform: scale(0.98);
     }
 
     button:disabled {
-      opacity: 0.4;
+      opacity: 0.35;
       cursor: not-allowed;
+      transform: none;
     }
 
-    button.active-mode {
-      background: var(--accent);
-      color: #041220;
-      border-color: var(--accent);
+    .mode-active {
+      background: linear-gradient(135deg, var(--cyan), #0284c7);
+      color: #041322;
+      border-color: transparent;
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.32);
     }
 
-    button.primary {
-      background: var(--accent);
-      color: #041220;
-      border-color: var(--accent);
+    .primary {
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      color: #05180e;
+      border-color: transparent;
     }
 
-    .label {
-      display: block;
-      margin: 12px 0 6px;
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: var(--text);
+    .joker-btn {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.26), rgba(168, 85, 247, 0.24));
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #fef3c7;
     }
 
-    .turn-bar {
-      background: linear-gradient(90deg, rgba(14, 116, 144, 0.35), rgba(15, 118, 110, 0.28));
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      border-radius: 14px;
-      padding: 13px 16px;
+    .turn-banner {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-weight: 700;
-      font-size: 1.08rem;
+      gap: 10px;
+      padding: 12px 15px;
+      border-radius: 16px;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.22), rgba(168, 85, 247, 0.22));
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      font-weight: 800;
+    }
+
+    .turn-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .turn-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .q-visual {
+      margin: 16px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .q-icon {
+      font-size: 2rem;
+      line-height: 1;
     }
 
     .question {
-      margin: 18px 0 14px;
-      font-size: 1.45rem;
+      margin: 0;
+      font-size: 1.35rem;
       font-weight: 800;
       line-height: 1.35;
     }
 
     .options {
+      margin-top: 12px;
       display: grid;
       gap: 10px;
     }
 
     .opt-btn {
       min-height: 58px;
-      font-size: 1.15rem;
-      font-weight: 700;
-      text-align: center;
+      font-size: 1.12rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
     .opt-btn.correct {
-      background: rgba(34, 197, 94, 0.22);
-      border-color: var(--good);
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.35), rgba(21, 128, 61, 0.35));
+      border-color: var(--emerald);
       color: #dcfce7;
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
     }
 
     .opt-btn.wrong {
-      background: rgba(239, 68, 68, 0.22);
-      border-color: var(--bad);
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.35), rgba(185, 28, 28, 0.35));
+      border-color: var(--rose);
       color: #fee2e2;
     }
 
-    .status-box {
+    .feedback {
       margin-top: 12px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
       padding: 13px 15px;
-      color: var(--text);
-      font-size: 1rem;
-      font-weight: 600;
+      border-radius: 14px;
+      background: var(--card-hi);
+      border: 1px solid var(--line);
+      font-weight: 700;
       line-height: 1.4;
     }
 
-    .action-row {
-      margin-top: 12px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    .feedback.good {
+      border-color: var(--emerald);
+      background: rgba(34, 197, 94, 0.16);
+      color: #bbf7d0;
     }
 
-    .score-title {
-      margin: 0 0 12px;
-      font-size: 1.35rem;
-      font-weight: 800;
+    .feedback.bad {
+      border-color: var(--rose);
+      background: rgba(239, 68, 68, 0.16);
+      color: #fecaca;
     }
 
-    .score-box {
-      border: 2px solid var(--accent);
-      background: rgba(56, 189, 248, 0.08);
-      border-radius: 14px;
-      padding: 14px 16px;
+    .score-card {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--card-hi);
+      border: 1.5px solid var(--line);
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .score-name {
-      font-size: 1.12rem;
-      font-weight: 800;
+    .score-card.active {
+      border-color: var(--cyan);
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(168, 85, 247, 0.14));
+      transform: scale(1.01);
     }
 
-    .score-sub {
-      color: var(--muted);
-      font-size: 0.94rem;
-      margin-top: 3px;
+    .avatar-pill {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.08);
     }
 
-    .score-pts {
-      font-size: 1.12rem;
-      font-weight: 800;
+    .pts-badge {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      font-weight: 900;
       white-space: nowrap;
     }
 
-    .panel {
+    .drawer {
       margin-top: 12px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
       display: none;
       gap: 10px;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--card-hi);
+      border: 1px solid var(--line);
     }
 
-    .panel.open {
+    .drawer.open {
       display: grid;
     }
 
-    .ladder-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+    .step-box {
       padding: 10px 12px;
-      font-size: 0.96rem;
-      line-height: 1.35;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      font-size: 0.95rem;
+    }
+
+    .avatar-picker {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .av-choice {
+      width: 46px;
+      height: 46px;
+      min-height: 46px;
+      padding: 0;
+      font-size: 1.3rem;
+      border-radius: 12px;
+    }
+
+    .av-choice.picked {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.4);
+      background: rgba(245, 158, 11, 0.22);
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <!-- Üst Başlık ve Hızlı Butonlar -->
     <section class="card">
-      <h1 class="title">Kütle Ustası</h1>
-      <div class="subtitle">Ton (t) • Kilogram (kg) • Gram (g) • Miligram (mg) — Akıllı Tahta &amp; Web Oyunu</div>
-      <div class="stack">
-        <button id="ladderBtn" type="button">Dönüşüm Merdiveni</button>
-        <button id="setupBtn" type="button">Grup &amp; Oyuncu Ayarı</button>
+      <div class="hero-top">
+        <div class="hero-badge">⚖️</div>
+        <div>
+          <h1 class="title">Kütle Ultra</h1>
+          <p class="subtitle">5. Sınıf BİLSEM &amp; Akıllı Tahta • Ton, Kilogram, Gram, Miligram</p>
+        </div>
       </div>
 
-      <div id="ladderPanel" class="panel">
-        <div class="ladder-item"><strong>Ton (t) → Kilogram (kg):</strong> × 1.000 &nbsp;|&nbsp; <strong>kg → t:</strong> ÷ 1.000</div>
-        <div class="ladder-item"><strong>Kilogram (kg) → Gram (g):</strong> × 1.000 &nbsp;|&nbsp; <strong>g → kg:</strong> ÷ 1.000</div>
-        <div class="ladder-item"><strong>Gram (g) → Miligram (mg):</strong> × 1.000 &nbsp;|&nbsp; <strong>mg → g:</strong> ÷ 1.000</div>
+      <div class="unit-strip">
+        <div class="unit-chip"><span>🚛</span>Ton (t)</div>
+        <div class="unit-chip"><span>📦</span>Kilogram (kg)</div>
+        <div class="unit-chip"><span>🍎</span>Gram (g)</div>
+        <div class="unit-chip"><span>💊</span>Miligram (mg)</div>
       </div>
 
-      <div id="setupPanel" class="panel">
-        <label class="label" style="margin-top:0;" for="groupCountInput">Grup Sayısı (1–6)</label>
-        <input id="groupCountInput" type="number" min="1" max="6" value="3" />
-        <label class="label" for="namesInput">Oyuncu İsimleri (virgülle ayır)</label>
-        <input id="namesInput" type="text" placeholder="Örn: Ali, Ayşe, Kerem, Zeynep" />
-        <button id="shuffleBtn" type="button">Rastgele Gruplara Dağıt</button>
-        <button id="saveSetupBtn" class="primary" type="button">Kaydet</button>
+      <div class="row-2" style="margin-top:14px;">
+        <button id="ladderToggle" type="button">📐 Dönüşüm Merdiveni</button>
+        <button id="setupToggle" type="button">🎭 Avatar &amp; Grup</button>
+      </div>
+
+      <div id="ladderDrawer" class="drawer">
+        <div class="step-box">🚛 <strong>Ton (t) → Kilogram (kg):</strong> × 1.000 &nbsp;|&nbsp; <strong>kg → t:</strong> ÷ 1.000</div>
+        <div class="step-box">📦 <strong>Kilogram (kg) → Gram (g):</strong> × 1.000 &nbsp;|&nbsp; <strong>g → kg:</strong> ÷ 1.000</div>
+        <div class="step-box">🍎 <strong>Gram (g) → Miligram (mg):</strong> × 1.000 &nbsp;|&nbsp; <strong>mg → g:</strong> ÷ 1.000</div>
+      </div>
+
+      <div id="setupDrawer" class="drawer">
+        <div class="step-box">
+          <div style="margin-bottom:8px; font-weight:700;">Kaptan Avatarı Seç:</div>
+          <div id="avatarPicker" class="avatar-picker"></div>
+        </div>
+        <label style="font-weight:700;" for="groupCount">Grup Sayısı (1–6)</label>
+        <input id="groupCount" type="number" min="1" max="6" value="3" />
+        <label style="font-weight:700;" for="playerNames">Oyuncu İsimleri (virgülle ayır)</label>
+        <input id="playerNames" type="text" placeholder="Örn: Ela, Mert, Aras, Defne" />
+        <div class="row-2">
+          <button id="randomTeams" type="button">🎲 Rastgele Dağıt</button>
+          <button id="applySetup" class="primary" type="button">✅ Uygula</button>
+        </div>
       </div>
     </section>
 
-    <!-- Mod ve Zorluk Seçimi -->
     <section class="card">
-      <div class="stack">
-        <button id="soloBtn" class="active-mode" type="button">Tek Kişi Oyna</button>
-        <button id="groupBtn" type="button">Grup Halinde Oyna (3 Grup)</button>
+      <div class="row-2">
+        <button id="soloModeBtn" class="mode-active" type="button">🦸 Tek Kişi</button>
+        <button id="groupModeBtn" type="button">👥 Grup Modu (3)</button>
       </div>
-
-      <label class="label" for="diffSelect">Zorluk:</label>
-      <select id="diffSelect">
-        <option value="normal" selected>Orta (Dönüşüm)</option>
-        <option value="hard">Zor (Çok Adımlı &amp; Problem)</option>
-      </select>
+      <div style="margin-top:10px;">
+        <select id="levelSelect" aria-label="Zorluk Seviyesi">
+          <option value="normal" selected>⭐ Orta — Birim Dönüşümü</option>
+          <option value="hard">🔥 Zor — Çok Adımlı Problemler</option>
+        </select>
+      </div>
     </section>
 
-    <!-- Soru Kartı -->
     <main class="card">
-      <div class="turn-bar">
-        <span id="turnText">Sıra: Tek Oyuncu</span>
-        <span id="qNumText">Soru 1</span>
+      <div class="turn-banner">
+        <div class="turn-left">
+          <span id="turnAvatar" class="turn-avatar">🦸</span>
+          <span id="turnLabel">Sıra: Tek Oyuncu</span>
+        </div>
+        <span id="qCounter">Soru 1</span>
       </div>
 
-      <div id="questionText" class="question">3 kilogram kaç gramdır?</div>
+      <div class="q-visual">
+        <span id="qIcon" class="q-icon">📦</span>
+        <h2 id="qText" class="question">3 kilogram kaç gramdır?</h2>
+      </div>
 
-      <div id="optionsList" class="options"></div>
+      <div id="optsWrap" class="options"></div>
 
-      <div id="statusBox" class="status-box">Doğru seçeneği seç.</div>
+      <div id="feedbackBox" class="feedback">Bir seçenek seçerek puan kazan!</div>
 
-      <button id="nextBtn" class="primary" type="button" style="display:none; margin-top:10px;">Sonraki Soru</button>
+      <button id="nextQBtn" class="primary" type="button" style="display:none; margin-top:10px;">➡️ Sonraki Soru</button>
 
-      <div class="action-row">
-        <button id="fiftyBtn" type="button">50/50 Joker</button>
-        <button id="resetBtn" type="button">Puanları Sıfırla</button>
+      <div class="row-2" style="margin-top:10px;">
+        <button id="fiftyJokerBtn" class="joker-btn" type="button">✂️ 50/50 Joker</button>
+        <button id="resetScoresBtn" type="button">🔄 Sıfırla</button>
       </div>
     </main>
 
-    <!-- Puan Kartı -->
     <section class="card">
-      <h2 id="scoreHeading" class="score-title">Tek Kişi Puanı</h2>
-      <div id="scoreList" class="stack"></div>
+      <h3 id="scoreTitle" style="margin:0 0 12px; font-size:1.25rem;">🏆 Skor Tablosu</h3>
+      <div id="scoreWrap" class="stack"></div>
     </section>
   </div>
 
   <script>
-    const BANK = {
+    const AVATARS = ["🦸", "🦊", "🤖", "🦁", "🐼", "🚀"];
+    const GROUP_ICONS = ["⚡", "🌟", "🔥", "💎", "🎯", "🌈"];
+    const QUESTIONS = {
       normal: [
-        { q: "3 kilogram kaç gramdır?", opts: ["300 g", "3.000 g", "30.000 g", "30 g"], ans: 1, tip: "1 kg = 1.000 g → 3 × 1.000 = 3.000 g" },
-        { q: "5 ton kaç kilogramdır?", opts: ["50 kg", "500 kg", "5.000 kg", "50.000 kg"], ans: 2, tip: "1 t = 1.000 kg → 5 × 1.000 = 5.000 kg" },
-        { q: "4.000 miligram kaç gramdır?", opts: ["4 g", "40 g", "400 g", "4.000 g"], ans: 0, tip: "1.000 mg = 1 g → 4.000 ÷ 1.000 = 4 g" },
-        { q: "2 kilogram 500 gram kaç gramdır?", opts: ["250 g", "2.050 g", "2.500 g", "25.000 g"], ans: 2, tip: "2.000 g + 500 g = 2.500 g" },
-        { q: "7 gram kaç miligramdır?", opts: ["70 mg", "700 mg", "7.000 mg", "70.000 mg"], ans: 2, tip: "1 g = 1.000 mg → 7 × 1.000 = 7.000 mg" }
+        { icon: "📦", q: "3 kilogram kaç gramdır?", opts: ["300 g", "3.000 g", "30.000 g", "30 g"], ans: 1, tip: "1 kg = 1.000 g → 3 × 1.000 = 3.000 g" },
+        { icon: "🚛", q: "5 ton kaç kilogramdır?", opts: ["50 kg", "500 kg", "5.000 kg", "50.000 kg"], ans: 2, tip: "1 t = 1.000 kg → 5 × 1.000 = 5.000 kg" },
+        { icon: "💊", q: "4.000 miligram kaç gramdır?", opts: ["4 g", "40 g", "400 g", "4.000 g"], ans: 0, tip: "1.000 mg = 1 g → 4.000 ÷ 1.000 = 4 g" },
+        { icon: "🍎", q: "2 kilogram 500 gram kaç gramdır?", opts: ["250 g", "2.050 g", "2.500 g", "25.000 g"], ans: 2, tip: "2.000 g + 500 g = 2.500 g" },
+        { icon: "🧪", q: "7 gram kaç miligramdır?", opts: ["70 mg", "700 mg", "7.000 mg", "70.000 mg"], ans: 2, tip: "1 g = 1.000 mg → 7 × 1.000 = 7.000 mg" }
       ],
       hard: [
-        { q: "3 ton 200 kilogram yükün 850 kilogramı indirilirse kaç kg kalır?", opts: ["2.350 kg", "2.450 kg", "1.350 kg", "2.150 kg"], ans: 0, tip: "3.200 kg - 850 kg = 2.350 kg" },
-        { q: "Her biri 400 gram olan 8 paket un kaç kilogram eder?", opts: ["3,2 kg", "32 kg", "0,32 kg", "4,8 kg"], ans: 0, tip: "8 × 400 g = 3.200 g = 3,2 kg" },
-        { q: "6.500.000 miligram kaç kilogramdır?", opts: ["65 kg", "6,5 kg", "650 kg", "6.500 kg"], ans: 1, tip: "6.500.000 mg = 6.500 g = 6,5 kg" },
-        { q: "2 tonluk kamyona 750 kg ve 450 kg yük konursa toplam kaç kg olur?", opts: ["3.200 kg", "2.200 kg", "3.100 kg", "2.750 kg"], ans: 0, tip: "2.000 + 750 + 450 = 3.200 kg" }
+        { icon: "🚛", q: "3 ton 200 kilogram yükün 850 kilogramı indirilirse kaç kg kalır?", opts: ["2.350 kg", "2.450 kg", "1.350 kg", "2.150 kg"], ans: 0, tip: "3.200 kg - 850 kg = 2.350 kg" },
+        { icon: "📦", q: "Her biri 400 gram olan 8 paket un kaç kilogram eder?", opts: ["3,2 kg", "32 kg", "0,32 kg", "4,8 kg"], ans: 0, tip: "8 × 400 g = 3.200 g = 3,2 kg" },
+        { icon: "💊", q: "6.500.000 miligram kaç kilogramdır?", opts: ["65 kg", "6,5 kg", "650 kg", "6.500 kg"], ans: 1, tip: "6.500.000 mg = 6.500 g = 6,5 kg" },
+        { icon: "⚖️", q: "2 tonluk kamyona 750 kg ve 450 kg yük konursa toplam kaç kg olur?", opts: ["3.200 kg", "2.200 kg", "3.100 kg", "2.750 kg"], ans: 0, tip: "2.000 + 750 + 450 = 3.200 kg" }
       ]
     };
 
-    let mode = "solo";
-    let soloScore = 0;
-    let groups = [
-      { name: "1. Grup", score: 0, members: [] },
-      { name: "2. Grup", score: 0, members: [] },
-      { name: "3. Grup", score: 0, members: [] }
+    let selectedAvatar = AVATARS[0];
+    let gameMode = "solo";
+    let soloPts = 0;
+    let teamList = [
+      { name: "1. Grup", icon: GROUP_ICONS[0], pts: 0, members: [] },
+      { name: "2. Grup", icon: GROUP_ICONS[1], pts: 0, members: [] },
+      { name: "3. Grup", icon: GROUP_ICONS[2], pts: 0, members: [] }
     ];
-    let turn = 0;
-    let qIndex = 0;
-    let locked = false;
-    let usedFifty = false;
+    let turnIdx = 0;
+    let stepIdx = 0;
+    let answered = false;
+    let jokerUsed = false;
 
-    const soloBtn = document.getElementById("soloBtn");
-    const groupBtn = document.getElementById("groupBtn");
-    const diffSelect = document.getElementById("diffSelect");
-    const ladderBtn = document.getElementById("ladderBtn");
-    const setupBtn = document.getElementById("setupBtn");
-    const ladderPanel = document.getElementById("ladderPanel");
-    const setupPanel = document.getElementById("setupPanel");
-    const turnText = document.getElementById("turnText");
-    const qNumText = document.getElementById("qNumText");
-    const questionText = document.getElementById("questionText");
-    const optionsList = document.getElementById("optionsList");
-    const statusBox = document.getElementById("statusBox");
-    const nextBtn = document.getElementById("nextBtn");
-    const fiftyBtn = document.getElementById("fiftyBtn");
-    const resetBtn = document.getElementById("resetBtn");
-    const scoreHeading = document.getElementById("scoreHeading");
-    const scoreList = document.getElementById("scoreList");
+    const avatarPicker = document.getElementById("avatarPicker");
+    const ladderToggle = document.getElementById("ladderToggle");
+    const setupToggle = document.getElementById("setupToggle");
+    const ladderDrawer = document.getElementById("ladderDrawer");
+    const setupDrawer = document.getElementById("setupDrawer");
+    const soloModeBtn = document.getElementById("soloModeBtn");
+    const groupModeBtn = document.getElementById("groupModeBtn");
+    const levelSelect = document.getElementById("levelSelect");
+    const turnAvatar = document.getElementById("turnAvatar");
+    const turnLabel = document.getElementById("turnLabel");
+    const qCounter = document.getElementById("qCounter");
+    const qIcon = document.getElementById("qIcon");
+    const qText = document.getElementById("qText");
+    const optsWrap = document.getElementById("optsWrap");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const nextQBtn = document.getElementById("nextQBtn");
+    const fiftyJokerBtn = document.getElementById("fiftyJokerBtn");
+    const resetScoresBtn = document.getElementById("resetScoresBtn");
+    const scoreTitle = document.getElementById("scoreTitle");
+    const scoreWrap = document.getElementById("scoreWrap");
 
-    function pool() {
-      return BANK[diffSelect.value] || BANK.normal;
+    function buildAvatarPicker() {
+      avatarPicker.innerHTML = "";
+      AVATARS.forEach(av => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `av-choice${av === selectedAvatar ? " picked" : ""}`;
+        b.textContent = av;
+        b.onclick = () => {
+          selectedAvatar = av;
+          buildAvatarPicker();
+          renderScores();
+          updateTurnHeader();
+        };
+        avatarPicker.appendChild(b);
+      });
+    }
+
+    function updateTurnHeader() {
+      if (gameMode === "solo") {
+        turnAvatar.textContent = selectedAvatar;
+        turnLabel.textContent = "Sıra: Tek Oyuncu";
+      } else {
+        const cur = teamList[turnIdx % teamList.length];
+        turnAvatar.textContent = cur.icon;
+        turnLabel.textContent = `Sıra: ${cur.name}`;
+      }
+      qCounter.textContent = `Soru ${stepIdx + 1}`;
     }
 
     function renderScores() {
-      scoreList.innerHTML = "";
-      if (mode === "solo") {
-        scoreHeading.textContent = "Tek Kişi Puanı";
-        scoreList.innerHTML = `
-          <div class="score-box">
-            <div>
-              <div class="score-name">Tek Oyuncu</div>
-              <div class="score-sub">Bireysel mod</div>
+      scoreWrap.innerHTML = "";
+      if (gameMode === "solo") {
+        scoreTitle.textContent = "🏆 Bireysel Skor";
+        scoreWrap.innerHTML = `
+          <div class="score-card active">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div class="avatar-pill">${selectedAvatar}</div>
+              <div>
+                <div style="font-weight:800; font-size:1.08rem;">Kütle Kaşifi</div>
+                <div style="color:var(--muted); font-size:0.9rem;">Tek kişi modu</div>
+              </div>
             </div>
-            <div class="score-pts">${soloScore} puan</div>
+            <div class="pts-badge">${soloPts} puan</div>
           </div>
         `;
         return;
       }
 
-      scoreHeading.textContent = `Grup Puanları (${groups.length})`;
-      groups.forEach((g, i) => {
-        const active = i === (turn % groups.length);
-        const members = g.members.length ? g.members.join(", ") : "Henüz kişi eklenmedi";
-        scoreList.innerHTML += `
-          <div class="score-box" style="border-color:${active ? "var(--accent)" : "var(--border)"}; background:${active ? "rgba(56,189,248,0.08)" : "var(--card-2)"}">
-            <div>
-              <div class="score-name">${active ? "▶ " : ""}${g.name}</div>
-              <div class="score-sub">${members}</div>
+      scoreTitle.textContent = `🏆 Grup Skorları (${teamList.length})`;
+      teamList.forEach((t, idx) => {
+        const isCur = idx === (turnIdx % teamList.length);
+        const roster = t.members.length ? t.members.join(", ") : "Henüz oyuncu eklenmedi";
+        scoreWrap.innerHTML += `
+          <div class="score-card ${isCur ? "active" : ""}">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div class="avatar-pill">${t.icon}</div>
+              <div>
+                <div style="font-weight:800; font-size:1.08rem;">${isCur ? "▶ " : ""}${t.name}</div>
+                <div style="color:var(--muted); font-size:0.9rem;">${roster}</div>
+              </div>
             </div>
-            <div class="score-pts">${g.score} puan</div>
+            <div class="pts-badge">${t.pts} puan</div>
           </div>
         `;
       });
     }
 
-    function renderQuestion() {
-      locked = false;
-      usedFifty = false;
-      fiftyBtn.disabled = false;
-      nextBtn.style.display = "none";
-      statusBox.textContent = "Doğru seçeneği seç.";
+    function clearFlash() {
+      document.body.classList.remove("flash-good", "flash-bad");
+    }
 
-      const list = pool();
-      const item = list[qIndex % list.length];
+    function renderRound() {
+      answered = false;
+      jokerUsed = false;
+      fiftyJokerBtn.disabled = false;
+      nextQBtn.style.display = "none";
+      feedbackBox.className = "feedback";
+      feedbackBox.textContent = "Bir seçenek seçerek puan kazan!";
+      clearFlash();
 
-      turnText.textContent = mode === "solo"
-        ? "Sıra: Tek Oyuncu"
-        : `Sıra: ${groups[turn % groups.length].name}`;
-      qNumText.textContent = `Soru ${qIndex + 1}`;
-      questionText.textContent = item.q;
+      const bank = QUESTIONS[levelSelect.value] || QUESTIONS.normal;
+      const item = bank[stepIdx % bank.length];
 
-      optionsList.innerHTML = "";
-      item.opts.forEach((opt, idx) => {
+      updateTurnHeader();
+      qIcon.textContent = item.icon;
+      qText.textContent = item.q;
+      optsWrap.innerHTML = "";
+
+      item.opts.forEach((opt, i) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "opt-btn";
         btn.textContent = opt;
-        btn.dataset.idx = idx;
+        btn.dataset.idx = i;
         btn.onclick = () => {
-          if (locked) return;
-          locked = true;
-          fiftyBtn.disabled = true;
+          if (answered) return;
+          answered = true;
+          fiftyJokerBtn.disabled = true;
+          const earn = levelSelect.value === "hard" ? 30 : 20;
 
-          const pts = diffSelect.value === "hard" ? 30 : 20;
-          if (idx === item.ans) {
+          if (i === item.ans) {
             btn.classList.add("correct");
-            if (mode === "solo") {
-              soloScore += pts;
-              statusBox.textContent = `Doğru! +${pts} puan kazandın. (${item.tip})`;
+            document.body.classList.add("flash-good");
+            feedbackBox.classList.add("good");
+            if (gameMode === "solo") {
+              soloPts += earn;
+              feedbackBox.textContent = `🎉 Harika! +${earn} puan kazandın. (${item.tip})`;
             } else {
-              const g = groups[turn % groups.length];
-              g.score += pts;
-              statusBox.textContent = `Doğru! ${g.name} +${pts} puan kazandı. (${item.tip})`;
+              const cur = teamList[turnIdx % teamList.length];
+              cur.pts += earn;
+              feedbackBox.textContent = `🎉 Harika! ${cur.name} +${earn} puan kazandı. (${item.tip})`;
             }
           } else {
             btn.classList.add("wrong");
-            const rightBtn = optionsList.querySelector(`[data-idx="${item.ans}"]`);
-            if (rightBtn) rightBtn.classList.add("correct");
-            statusBox.textContent = `Yanlış. Doğru cevap: ${item.opts[item.ans]} — ${item.tip}`;
+            document.body.classList.add("flash-bad");
+            feedbackBox.classList.add("bad");
+            const right = optsWrap.querySelector(`[data-idx="${item.ans}"]`);
+            if (right) right.classList.add("correct");
+            feedbackBox.textContent = `💡 Doğru yanıt: ${item.opts[item.ans]} — ${item.tip}`;
           }
           renderScores();
-          nextBtn.style.display = "block";
+          nextQBtn.style.display = "block";
         };
-        optionsList.appendChild(btn);
+        optsWrap.appendChild(btn);
       });
 
       renderScores();
     }
 
-    soloBtn.onclick = () => {
-      mode = "solo";
-      soloBtn.classList.add("active-mode");
-      groupBtn.classList.remove("active-mode");
-      renderQuestion();
+    ladderToggle.onclick = () => ladderDrawer.classList.toggle("open");
+    setupToggle.onclick = () => setupDrawer.classList.toggle("open");
+
+    soloModeBtn.onclick = () => {
+      gameMode = "solo";
+      soloModeBtn.classList.add("mode-active");
+      groupModeBtn.classList.remove("mode-active");
+      renderRound();
     };
 
-    groupBtn.onclick = () => {
-      mode = "group";
-      groupBtn.classList.add("active-mode");
-      soloBtn.classList.remove("active-mode");
-      renderQuestion();
+    groupModeBtn.onclick = () => {
+      gameMode = "group";
+      groupModeBtn.classList.add("mode-active");
+      soloModeBtn.classList.remove("mode-active");
+      renderRound();
     };
 
-    diffSelect.onchange = () => {
-      qIndex = 0;
-      renderQuestion();
+    levelSelect.onchange = () => {
+      stepIdx = 0;
+      renderRound();
     };
 
-    ladderBtn.onclick = () => {
-      ladderPanel.classList.toggle("open");
-    };
-
-    setupBtn.onclick = () => {
-      setupPanel.classList.toggle("open");
-    };
-
-    document.getElementById("shuffleBtn").onclick = () => {
-      const count = Math.max(1, Math.min(6, Number(document.getElementById("groupCountInput").value) || 3));
-      groups = Array.from({ length: count }, (_, i) => ({
+    function syncTeams(randomize) {
+      const cnt = Math.max(1, Math.min(6, Number(document.getElementById("groupCount").value) || 3));
+      teamList = Array.from({ length: cnt }, (_, i) => ({
         name: `${i + 1}. Grup`,
-        score: groups[i] ? groups[i].score : 0,
+        icon: GROUP_ICONS[i % GROUP_ICONS.length],
+        pts: teamList[i] ? teamList[i].pts : 0,
         members: []
       }));
-      groupBtn.textContent = `Grup Halinde Oyna (${count} Grup)`;
+      groupModeBtn.textContent = `👥 Grup Modu (${cnt})`;
 
-      const raw = document.getElementById("namesInput").value;
-      const names = raw.split(",").map(s => s.trim()).filter(Boolean);
-      for (let i = names.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [names[i], names[j]] = [names[j], names[i]];
+      const names = document.getElementById("playerNames").value
+        .split(",")
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      if (randomize) {
+        for (let i = names.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [names[i], names[j]] = [names[j], names[i]];
+        }
       }
-      names.forEach((name, idx) => {
-        groups[idx % groups.length].members.push(name);
-      });
-      turn = 0;
+      names.forEach((n, idx) => teamList[idx % teamList.length].members.push(n));
+      turnIdx = 0;
       renderScores();
+      updateTurnHeader();
+    }
+
+    document.getElementById("randomTeams").onclick = () => syncTeams(true);
+    document.getElementById("applySetup").onclick = () => {
+      syncTeams(false);
+      setupDrawer.classList.remove("open");
     };
 
-    document.getElementById("saveSetupBtn").onclick = () => {
-      const count = Math.max(1, Math.min(6, Number(document.getElementById("groupCountInput").value) || 3));
-      groups = Array.from({ length: count }, (_, i) => ({
-        name: `${i + 1}. Grup`,
-        score: groups[i] ? groups[i].score : 0,
-        members: groups[i] ? groups[i].members : []
-      }));
-      groupBtn.textContent = `Grup Halinde Oyna (${count} Grup)`;
-      setupPanel.classList.remove("open");
-      renderQuestion();
-    };
-
-    fiftyBtn.onclick = () => {
-      if (locked || usedFifty) return;
-      usedFifty = true;
-      fiftyBtn.disabled = true;
-      const list = pool();
-      const item = list[qIndex % list.length];
+    fiftyJokerBtn.onclick = () => {
+      if (answered || jokerUsed) return;
+      jokerUsed = true;
+      fiftyJokerBtn.disabled = true;
+      const bank = QUESTIONS[levelSelect.value] || QUESTIONS.normal;
+      const item = bank[stepIdx % bank.length];
       let removed = 0;
-      [...optionsList.querySelectorAll("button")].forEach(btn => {
-        if (Number(btn.dataset.idx) !== item.ans && removed < 2) {
-          btn.disabled = true;
+      [...optsWrap.querySelectorAll("button")].forEach(b => {
+        if (Number(b.dataset.idx) !== item.ans && removed < 2) {
+          b.disabled = true;
           removed++;
         }
       });
     };
 
-    nextBtn.onclick = () => {
-      qIndex++;
-      if (mode === "group") {
-        turn = (turn + 1) % groups.length;
+    nextQBtn.onclick = () => {
+      stepIdx++;
+      if (gameMode === "group") {
+        turnIdx = (turnIdx + 1) % teamList.length;
       }
-      renderQuestion();
+      renderRound();
     };
 
-    resetBtn.onclick = () => {
-      soloScore = 0;
-      groups.forEach(g => { g.score = 0; });
-      turn = 0;
-      qIndex = 0;
-      renderQuestion();
+    resetScoresBtn.onclick = () => {
+      soloPts = 0;
+      teamList.forEach(t => { t.pts = 0; });
+      turnIdx = 0;
+      stepIdx = 0;
+      renderRound();
     };
 
-    renderQuestion();
+    buildAvatarPicker();
+    renderRound();
   </script>
 </body>
 </html>
