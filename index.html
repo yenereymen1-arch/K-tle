@@ -458,7 +458,7 @@
                 </div>
 
                 <div id="mode-helper-note" class="mt-4 p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-xs sm:text-sm font-medium text-amber-950 dark:text-amber-200">
-                    💡 Her doğru cevap <strong>+20 puan</strong> kazandırır. Sorular her oyunda karışık oluşturulur.
+                    💡 Her doğru cevap <strong>+20 puan</strong> kazandırır. Sıra yeni gruba geçtiğinde o gruptaki oyuncu bir adım ilerler.
                 </div>
             </aside>
         </div>
@@ -466,9 +466,9 @@
 
     <script>
         const DEFAULT_GROUPS = [
-            { name: "1. Grup", peopleCount: 3, membersNote: "", score: 0, active: true },
-            { name: "2. Grup", peopleCount: 3, membersNote: "", score: 0, active: true },
-            { name: "3. Grup", peopleCount: 3, membersNote: "", score: 0, active: true }
+            { name: "1. Grup", peopleCount: 3, membersNote: "", playerTurns: 0, score: 0, active: true },
+            { name: "2. Grup", peopleCount: 3, membersNote: "", playerTurns: 0, score: 0, active: true },
+            { name: "3. Grup", peopleCount: 3, membersNote: "", playerTurns: 0, score: 0, active: true }
         ];
 
         const QUESTION_BANKS = {
@@ -795,6 +795,31 @@
         let answered = false;
         let fiftyUsed = false;
 
+        function getGroupMembersList(group) {
+            if (group.membersNote) {
+                const parsed = group.membersNote
+                    .split(/[,/]+/)
+                    .map((s) => s.trim())
+                    .filter(Boolean);
+                if (parsed.length > 0) {
+                    return parsed;
+                }
+            }
+            const count = Math.max(1, Number(group.peopleCount) || 1);
+            return Array.from({ length: count }, (_, idx) => `${idx + 1}. Oyuncu`);
+        }
+
+        function getCurrentPlayerName(group) {
+            const members = getGroupMembersList(group);
+            const turnCounter = Number(group.playerTurns) || 0;
+            return members[turnCounter % members.length];
+        }
+
+        function advanceGroupPlayerTurn(group) {
+            const members = getGroupMembersList(group);
+            group.playerTurns = ((Number(group.playerTurns) || 0) + 1) % members.length;
+        }
+
         function shuffleArray(arr) {
             const copy = arr.slice();
             for (let i = copy.length - 1; i > 0; i--) {
@@ -923,7 +948,7 @@
             document.getElementById("group-sidebar").classList.toggle("hidden", !isGroup);
             document.getElementById("solo-sidebar").classList.toggle("hidden", isGroup);
             document.getElementById("mode-helper-note").innerHTML = isGroup
-                ? "💡 Her doğru cevap <strong>+20 puan</strong> kazandırır. Sorular her oyunda karışık oluşturulur."
+                ? "💡 Her doğru cevap <strong>+20 puan</strong> kazandırır. Sıra yeni gruba geçtiğinde o gruptaki oyuncu bir adım ilerler."
                 : "💡 Tek kişi modunda doğru cevaplar puanını ve serini artırır; takılırsan <strong>Dönüşüm Merdiveni</strong> veya <strong>50/50 Joker</strong> kullanabilirsin.";
 
             if (!isGroup) {
@@ -1064,6 +1089,7 @@
                     name: `${i + 1}. Grup`,
                     peopleCount: 2,
                     membersNote: "",
+                    playerTurns: 0,
                     score: 0,
                     active: true
                 };
@@ -1087,7 +1113,7 @@
                         <input type="number" id="edit-people-${i}" value="${existing.peopleCount || 1}" min="1" max="9" oninput="updateTotalPeopleSummary()"
                             class="w-20 min-h-[38px] px-2.5 py-1 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-bold text-sm text-center" />
                     </div>
-                    <input type="text" id="edit-note-${i}" value="${escapeHtml(existing.membersNote || "")}" maxlength="28" placeholder="İsteğe bağlı kişi adları / not"
+                    <input type="text" id="edit-note-${i}" value="${escapeHtml(existing.membersNote || "")}" maxlength="60" placeholder="Oyuncu adları (örn: Ali, Ece, Can)"
                         class="w-full min-h-[38px] px-3 py-1 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs font-medium" />
                 `;
                 wrap.appendChild(box);
@@ -1100,7 +1126,7 @@
             const updated = [];
 
             for (let i = 0; i < desiredCount; i++) {
-                const prev = groups[i] || { score: 0 };
+                const prev = groups[i] || { score: 0, playerTurns: 0 };
                 const nameVal = document.getElementById(`edit-name-${i}`).value.trim();
                 const peopleVal = Math.max(1, Math.min(9, Number(document.getElementById(`edit-people-${i}`).value) || 1));
                 const noteVal = document.getElementById(`edit-note-${i}`).value.trim();
@@ -1110,6 +1136,7 @@
                     name: nameVal || `${i + 1}. Grup`,
                     peopleCount: peopleVal,
                     membersNote: noteVal,
+                    playerTurns: Number(prev.playerTurns) || 0,
                     score: prev.score || 0,
                     active: activeVal
                 });
@@ -1177,12 +1204,14 @@
             stack.innerHTML = "";
             groups.forEach((g, idx) => {
                 const isTurn = g.active && idx === turnIndex;
-                const detailText = g.membersNote
-                    ? `${g.peopleCount} kişi • ${g.membersNote}`
-                    : `${g.peopleCount} kişi`;
+                const members = getGroupMembersList(g);
+                const nextPlayer = getCurrentPlayerName(g);
+                const rosterText = g.membersNote
+                    ? `Kadrosundakiler: ${g.membersNote}`
+                    : `${g.peopleCount} kişilik grup`;
 
                 const card = document.createElement("div");
-                card.className = `rounded-2xl p-4 border-2 transition-all flex items-center justify-between gap-3 ${
+                card.className = `rounded-2xl p-4 border-2 transition-all flex flex-col gap-2.5 ${
                     !g.active
                         ? "opacity-45 bg-slate-100 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700"
                         : isTurn
@@ -1190,24 +1219,59 @@
                             : "bg-slate-50 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700"
                 }`;
 
+                const memberChips = members
+                    .map((m, mIdx) => {
+                        const isNextMember = g.active && m === nextPlayer;
+                        return `<span class="px-2 py-0.5 rounded-lg text-[11px] font-bold ${
+                            isNextMember && isTurn
+                                ? "bg-indigo-600 text-white shadow-sm"
+                                : isNextMember
+                                    ? "bg-amber-200 dark:bg-amber-800/80 text-amber-950 dark:text-amber-100"
+                                    : "bg-slate-200/80 dark:bg-slate-700/80 text-slate-700 dark:text-slate-200"
+                        }">${mIdx + 1}. ${escapeHtml(m)}</span>`;
+                    })
+                    .join("");
+
                 card.innerHTML = `
-                    <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-11 h-11 shrink-0 rounded-2xl bg-gradient-to-br ${colors[idx % colors.length]} text-white font-bold text-lg flex items-center justify-center shadow">
-                            ${idx + 1}
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-11 h-11 shrink-0 rounded-2xl bg-gradient-to-br ${colors[idx % colors.length]} text-white font-bold text-lg flex items-center justify-center shadow">
+                                ${idx + 1}
+                            </div>
+                            <div class="truncate">
+                                <div class="font-bold text-base sm:text-lg truncate">
+                                    ${isTurn ? "▶ " : ""}${escapeHtml(g.name)}
+                                </div>
+                                <div class="text-xs text-slate-500 dark:text-slate-400 font-medium truncate">
+                                    ${g.active ? escapeHtml(rosterText) : "Bugün katılmıyor"}
+                                </div>
+                            </div>
                         </div>
-                        <div class="truncate">
-                            <div class="font-bold text-base sm:text-lg truncate">
-                                ${isTurn ? "▶ " : ""}${escapeHtml(g.name)}
-                            </div>
-                            <div class="text-xs text-slate-500 dark:text-slate-400 font-medium truncate">
-                                ${g.active ? escapeHtml(detailText) : "Bugün katılmıyor"}
-                            </div>
+                        <div class="text-right shrink-0">
+                            <div class="text-xl sm:text-2xl font-bold text-emerald-600 dark:text-emerald-400">${g.score}</div>
+                            <div class="text-xs font-bold text-slate-500 dark:text-slate-400">PUAN</div>
                         </div>
                     </div>
-                    <div class="text-right shrink-0">
-                        <div class="text-xl sm:text-2xl font-bold text-emerald-600 dark:text-emerald-400">${g.score}</div>
-                        <div class="text-xs font-bold text-slate-500 dark:text-slate-400">PUAN</div>
-                    </div>
+
+                    ${g.active ? `
+                        <div class="pt-2 border-t border-slate-200/90 dark:border-slate-700/90 flex flex-col gap-1.5">
+                            <div class="flex items-center justify-between gap-2 text-xs">
+                                <span class="font-bold ${
+                                    isTurn
+                                        ? "text-indigo-700 dark:text-cyan-300"
+                                        : "text-slate-600 dark:text-slate-300"
+                                }">
+                                    ${isTurn ? "🎯 Şu An Sıra:" : "⏳ Gruptaki Sıra:"} <strong>${escapeHtml(nextPlayer)}</strong>
+                                </span>
+                                <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                                    ${((Number(g.playerTurns) || 0) % members.length) + 1}/${members.length}. kişi
+                                </span>
+                            </div>
+                            <div class="flex flex-wrap gap-1">
+                                ${memberChips}
+                            </div>
+                        </div>
+                    ` : ""}
                 `;
                 stack.appendChild(card);
             });
@@ -1239,11 +1303,12 @@
             }
 
             const activeGroup = groups[turnIndex];
+            const currentPlayer = getCurrentPlayerName(activeGroup);
             const item = activeDeck[questionIndex % activeDeck.length];
             const displayNum = (questionIndex % activeDeck.length) + 1;
 
             document.getElementById("current-turn-banner").textContent = gameMode === "group"
-                ? `Sıra: ${activeGroup.name}`
+                ? `Sıra: ${activeGroup.name} • ${currentPlayer}`
                 : "Mod: Tek Kişi";
             document.getElementById("question-category").textContent = item.category;
             document.getElementById("question-counter").textContent = `Soru ${displayNum} / ${activeDeck.length}`;
@@ -1260,7 +1325,7 @@
                 btn.dataset.idx = String(idx);
                 btn.className = "option-btn min-h-[66px] px-4 py-3.5 rounded-2xl bg-white dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-slate-700 border-2 border-indigo-200 dark:border-slate-600 font-bold text-lg sm:text-xl shadow-sm transition active:scale-95";
                 btn.textContent = optText;
-                btn.onclick = () => handleAnswer(idx, btn, item, activeGroup);
+                btn.onclick = () => handleAnswer(idx, btn, item, activeGroup, currentPlayer);
                 optsBox.appendChild(btn);
             });
 
@@ -1271,7 +1336,7 @@
             }
         }
 
-        function handleAnswer(selectedIdx, btn, item, activeGroup) {
+        function handleAnswer(selectedIdx, btn, item, activeGroup, currentPlayer) {
             if (answered) return;
             answered = true;
 
@@ -1295,7 +1360,7 @@
                 setScaleAngle(0);
                 fb.className = "mt-4 p-4 rounded-2xl font-bold text-base sm:text-lg bg-emerald-100 dark:bg-emerald-950/80 text-emerald-900 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-700 animate-pop";
                 fb.textContent = gameMode === "group"
-                    ? `✓ Doğru! ${activeGroup.name} +20 puan kazandı — ${item.tip}`
+                    ? `✓ Doğru! ${currentPlayer} (${activeGroup.name}) +20 puan kazandı — ${item.tip}`
                     : `✓ Doğru! +20 puan ve ${soloStreak}. seri — ${item.tip}`;
             } else {
                 if (gameMode === "solo") {
@@ -1343,14 +1408,22 @@
                 questionIndex++;
             }
             if (gameMode === "group") {
-                turnIndex = getNextActiveIndex(turnIndex);
+                const nextIdx = getNextActiveIndex(turnIndex);
+                if (nextIdx !== turnIndex && groups[nextIdx]) {
+                    advanceGroupPlayerTurn(groups[nextIdx]);
+                }
+                turnIndex = nextIdx;
             }
             renderQuestion();
         }
 
         function passTurn() {
             if (gameMode === "group") {
-                turnIndex = getNextActiveIndex(turnIndex);
+                const nextIdx = getNextActiveIndex(turnIndex);
+                if (nextIdx !== turnIndex && groups[nextIdx]) {
+                    advanceGroupPlayerTurn(groups[nextIdx]);
+                }
+                turnIndex = nextIdx;
             } else {
                 questionIndex = (questionIndex + 1) % activeDeck.length;
                 soloStreak = 0;
@@ -1359,7 +1432,10 @@
         }
 
         function resetAllScores() {
-            groups.forEach((g) => { g.score = 0; });
+            groups.forEach((g) => {
+                g.score = 0;
+                g.playerTurns = 0;
+            });
             soloScore = 0;
             soloStreak = 0;
             soloBestStreak = 0;
