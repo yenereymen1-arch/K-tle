@@ -423,13 +423,13 @@
                 <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2.5">
                     <div class="flex flex-wrap gap-2">
                         <button type="button" id="fifty-btn" onclick="applyFiftyJoker()" class="min-h-[48px] px-3.5 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-500 disabled:opacity-40 text-slate-950 font-bold text-xs sm:text-sm shadow transition active:scale-95">
-                            ✂️ 50/50
+                            ✂️ 50/50 (1 Hak)
                         </button>
                         <button type="button" id="hint-btn" onclick="applyHintJoker()" class="min-h-[48px] px-3.5 py-2.5 rounded-2xl bg-cyan-200 hover:bg-cyan-300 disabled:opacity-40 text-cyan-950 font-bold text-xs sm:text-sm shadow transition active:scale-95">
-                            💡 İpucu
+                            💡 İpucu (1 Hak)
                         </button>
                         <button type="button" id="shield-btn" onclick="toggleShieldJoker()" class="min-h-[48px] px-3.5 py-2.5 rounded-2xl bg-emerald-200 hover:bg-emerald-300 disabled:opacity-40 text-emerald-950 font-bold text-xs sm:text-sm shadow transition active:scale-95">
-                            🛡️ Kalkan
+                            🛡️ Kalkan (1 Hak)
                         </button>
                         <button type="button" onclick="passTurn()" class="min-h-[48px] px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold text-xs sm:text-sm transition active:scale-95">
                             ⏭️ Sırayı Geç
@@ -491,7 +491,7 @@
                 </div>
 
                 <div id="mode-helper-note" class="mt-4 p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-xs sm:text-sm font-medium text-amber-950 dark:text-amber-200">
-                    💡 Önce tüm grupların <strong>1. oyuncuları</strong> sırayla yarışır; tur bitince <strong>2. oyunculara</strong> geçilir.
+                    💡 Önce tüm grupların <strong>1. oyuncuları</strong> sırayla yarışır; tur bitince <strong>2. oyunculara</strong> geçilir. 50/50, İpucu ve Kalkan oyun boyunca birer kez kullanılır.
                 </div>
             </aside>
         </div>
@@ -561,8 +561,11 @@
         let turnIndex = 0;
         let questionIndex = 0;
         let answered = false;
-        let fiftyUsed = false;
-        let hintUsed = false;
+
+        // Oyun boyunca her biri yalnızca 1 kez kullanılabilen joker hakları
+        let fiftyEverUsed = false;
+        let hintEverUsed = false;
+        let shieldEverUsed = false;
         let shieldActive = false;
 
         function clampQuestionCount(val) {
@@ -575,6 +578,27 @@
             const n = Number(val);
             if (!Number.isFinite(n) || n < 1) return 1;
             return Math.min(60, Math.round(n));
+        }
+
+        function syncJokerButtonsUI() {
+            const fiftyBtn = document.getElementById("fifty-btn");
+            const hintBtn = document.getElementById("hint-btn");
+            const shieldBtn = document.getElementById("shield-btn");
+
+            if (fiftyBtn) {
+                fiftyBtn.disabled = answered || fiftyEverUsed;
+                fiftyBtn.textContent = fiftyEverUsed ? "✂️ 50/50 (Kullanıldı)" : "✂️ 50/50 (1 Hak)";
+            }
+            if (hintBtn) {
+                hintBtn.disabled = answered || hintEverUsed;
+                hintBtn.textContent = hintEverUsed ? "💡 İpucu (Kullanıldı)" : "💡 İpucu (1 Hak)";
+            }
+            if (shieldBtn) {
+                shieldBtn.disabled = answered || shieldEverUsed || shieldActive;
+                shieldBtn.textContent = shieldActive
+                    ? "🛡️ Kalkan Aktif"
+                    : (shieldEverUsed ? "🛡️ Kalkan (Kullanıldı)" : "🛡️ Kalkan (1 Hak)");
+            }
         }
 
         function clearQuestionTimer() {
@@ -625,6 +649,7 @@
         function handleTimeExpired() {
             if (answered) return;
             answered = true;
+            syncJokerButtonsUI();
 
             const allBtns = Array.from(document.querySelectorAll(".option-btn"));
             allBtns.forEach((b) => { b.disabled = true; });
@@ -875,8 +900,8 @@
             document.getElementById("group-sidebar").classList.toggle("hidden", !isGroup);
             document.getElementById("solo-sidebar").classList.toggle("hidden", isGroup);
             document.getElementById("mode-helper-note").innerHTML = isGroup
-                ? "💡 Önce tüm grupların <strong>1. oyuncuları</strong> sırayla yarışır; tur bitince <strong>2. oyunculara</strong> geçilir."
-                : "💡 Her doğru cevap <strong>+20 puan</strong> ve seri bonusu kazandırır. Takılırsan <strong>50/50</strong>, <strong>İpucu</strong> veya <strong>Kalkan</strong> kullan.";
+                ? "💡 Önce tüm grupların <strong>1. oyuncuları</strong> sırayla yarışır; tur bitince <strong>2. oyunculara</strong> geçilir. 50/50, İpucu ve Kalkan oyun boyunca birer kez kullanılır."
+                : "💡 Her doğru cevap <strong>+20 puan</strong> ve seri bonusu kazandırır. 50/50, İpucu ve Kalkan oyun boyunca birer kez kullanılır.";
 
             if (!isGroup) document.getElementById("editor-panel").classList.add("hidden");
             syncDifficultyUI();
@@ -1159,17 +1184,12 @@
             if (!activeDeck.length) buildShuffledDeck();
 
             answered = false;
-            fiftyUsed = false;
-            hintUsed = false;
             shieldActive = false;
 
-            document.getElementById("fifty-btn").disabled = false;
-            document.getElementById("hint-btn").disabled = false;
-            document.getElementById("shield-btn").disabled = false;
-            document.getElementById("shield-btn").textContent = "🛡️ Kalkan";
             document.getElementById("hint-box").classList.add("hidden");
             document.getElementById("hint-box").textContent = "";
             document.getElementById("next-btn").classList.add("hidden");
+            syncJokerButtonsUI();
 
             const fb = document.getElementById("feedback-banner");
             fb.classList.add("hidden");
@@ -1267,6 +1287,8 @@
                 fb.textContent = `✕ Yanlış oldu.${shieldedText} Doğru cevap: ${item.opts[item.ans]} — ${item.tip}`;
             }
 
+            syncJokerButtonsUI();
+
             const nextBtn = document.getElementById("next-btn");
             nextBtn.textContent = isLastInSet ? "Yeni Karışık Sorularla Başla 🔀" : "Sonraki Soru →";
             nextBtn.classList.remove("hidden");
@@ -1276,9 +1298,9 @@
         }
 
         function applyFiftyJoker() {
-            if (answered || fiftyUsed) return;
-            fiftyUsed = true;
-            document.getElementById("fifty-btn").disabled = true;
+            if (answered || fiftyEverUsed) return;
+            fiftyEverUsed = true;
+            syncJokerButtonsUI();
             const item = activeDeck[questionIndex % activeDeck.length];
             const wrongBtns = Array.from(document.querySelectorAll(".option-btn")).filter((b) => Number(b.dataset.idx) !== item.ans);
             wrongBtns.slice(0, 2).forEach((b) => {
@@ -1288,9 +1310,9 @@
         }
 
         function applyHintJoker() {
-            if (answered || hintUsed) return;
-            hintUsed = true;
-            document.getElementById("hint-btn").disabled = true;
+            if (answered || hintEverUsed) return;
+            hintEverUsed = true;
+            syncJokerButtonsUI();
             const item = activeDeck[questionIndex % activeDeck.length];
             const box = document.getElementById("hint-box");
             box.textContent = `💡 İpucu: ${item.hint}`;
@@ -1298,11 +1320,10 @@
         }
 
         function toggleShieldJoker() {
-            if (answered || shieldActive) return;
+            if (answered || shieldEverUsed || shieldActive) return;
+            shieldEverUsed = true;
             shieldActive = true;
-            const btn = document.getElementById("shield-btn");
-            btn.disabled = true;
-            btn.textContent = "🛡️ Kalkan Aktif";
+            syncJokerButtonsUI();
         }
 
         function goNextQuestion() {
@@ -1337,6 +1358,10 @@
             soloScore = 0;
             soloStreak = 0;
             soloBestStreak = 0;
+            fiftyEverUsed = false;
+            hintEverUsed = false;
+            shieldEverUsed = false;
+            shieldActive = false;
             turnIndex = groups.findIndex((g) => g.active);
             if (turnIndex === -1) turnIndex = 0;
             buildShuffledDeck();
