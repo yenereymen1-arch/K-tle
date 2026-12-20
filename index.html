@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kütle Ustası - 30+ Dakika Maraton &amp; Grup Tahta Oyunu</title>
+    <title>Kütle Ustası - Zorlu Sorular ve Grup Ayarlı Tahta Oyunu</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <script>
@@ -21,7 +21,7 @@
     <style>
         body {
             font-family: 'Fredoka', sans-serif;
-            background: linear-gradient(135deg, #3730a3 0%, #6d28d9 48%, #be185d 100%);
+            background: linear-gradient(135deg, #4338ca 0%, #7c3aed 50%, #db2777 100%);
             min-height: 100vh;
             transition: background 0.35s ease;
         }
@@ -70,17 +70,14 @@
         <!-- ÜST KONTROL ÇUBUĞU -->
         <header class="glass-card rounded-3xl shadow-xl px-4 py-3.5 sm:px-6 sm:py-4 flex flex-wrap items-center justify-between gap-3">
             <div>
-                <div class="flex flex-wrap items-center gap-2">
+                <div class="flex items-center gap-2">
                     <span class="text-2xl sm:text-3xl">⚖️</span>
                     <h1 class="text-xl sm:text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 dark:from-cyan-400 dark:via-purple-400 dark:to-pink-400">
                         Kütle Ustası
                     </h1>
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-300/90 text-slate-950">
-                        30+ DK MARATON
-                    </span>
                 </div>
                 <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium">
-                    5. Sınıf Matematik • Ton (t), Kilogram (kg), Gram (g), Miligram (mg) • 4 Aşamalı Uzun Macera
+                    5. Sınıf Matematik • Ton (t), Kilogram (kg), Gram (g), Miligram (mg) • Kolay / Orta / Zor Tahta Modu
                 </p>
             </div>
 
@@ -100,21 +97,22 @@
             </div>
         </header>
 
-        <!-- ANA EKRAN: UZUN MARATON, SORU SAYISI, SÜRE VE MOD SEÇİMİ -->
+        <!-- ANA EKRAN: ZORLUK, SORU SAYISI, SÜRE VE MOD SEÇİMİ -->
         <section id="mode-select-screen" class="glass-card rounded-3xl shadow-xl p-6 sm:p-10 text-center animate-pop">
             <h2 class="text-2xl sm:text-4xl font-bold text-indigo-700 dark:text-cyan-400 mb-2">
-                30+ Dakikalık Kütle Macerasına Hazır Mısın?
+                Nasıl Oynamak İstersin?
             </h2>
-            <p class="text-sm sm:text-lg text-slate-600 dark:text-slate-300 max-w-3xl mx-auto mb-6">
-                4 aşamalı <strong>Büyük Maraton</strong> varsayılan olarak <strong>40 karışık soru</strong> (~30–40 dakika) sunar; istersen soru sayısını (1–50), zorluğu ve soru başı süreyi (1–60 sn veya Süresiz) dilediğin gibi ayarla!
+            <p class="text-sm sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-6">
+                <strong>Kolay</strong>, <strong>Orta</strong> veya <strong>Zor</strong> seviyeyi, soru sayısını (1–50) ve <strong>Süreli / Süresiz</strong> seçeneğini belirle; sorular her oyunda karışık gelsin!
             </p>
 
+            <!-- Zorluk, Soru Sayısı ve Süre Seçim Kutusu -->
             <div class="max-w-5xl mx-auto mb-7 p-4 sm:p-5 rounded-3xl bg-indigo-50/90 dark:bg-slate-800/80 border-2 border-indigo-200 dark:border-slate-700 grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
                 <div>
                     <div class="text-xs sm:text-sm font-bold uppercase tracking-wide text-indigo-700 dark:text-cyan-300 mb-2">
-                        🎯 Başlangıç Zorluğu
+                        🎯 Zorluk Seviyesi
                     </div>
-                    <div class="grid grid-cols-3 gap-2">
+                    <div class="grid grid-cols-3 gap-2" id="start-diff-buttons">
                         <button type="button" data-diff="easy" onclick="selectDifficulty('easy')" class="diff-choice min-h-[48px] px-3 py-2 rounded-2xl font-bold text-sm border-2 transition active:scale-95">
                             🌱 Kolay
                         </button>
@@ -129,21 +127,22 @@
 
                 <div>
                     <label for="question-count-input" class="block text-xs sm:text-sm font-bold uppercase tracking-wide text-indigo-700 dark:text-cyan-300 mb-2">
-                        🔢 Maraton Soru Sayısı (1–50)
+                        🔢 Soru Sayısı (1–50)
                     </label>
                     <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" onclick="setQuestionCount(10)" class="qcount-preset min-h-[44px] px-2.5 py-1.5 rounded-2xl font-bold text-xs sm:text-sm border-2 transition active:scale-95">10</button>
                         <button type="button" onclick="setQuestionCount(20)" class="qcount-preset min-h-[44px] px-2.5 py-1.5 rounded-2xl font-bold text-xs sm:text-sm border-2 transition active:scale-95">20</button>
                         <button type="button" onclick="setQuestionCount(30)" class="qcount-preset min-h-[44px] px-2.5 py-1.5 rounded-2xl font-bold text-xs sm:text-sm border-2 transition active:scale-95">30</button>
                         <button type="button" onclick="setQuestionCount(40)" class="qcount-preset min-h-[44px] px-2.5 py-1.5 rounded-2xl font-bold text-xs sm:text-sm border-2 transition active:scale-95">40</button>
                         <button type="button" onclick="setQuestionCount(50)" class="qcount-preset min-h-[44px] px-2.5 py-1.5 rounded-2xl font-bold text-xs sm:text-sm border-2 transition active:scale-95">50</button>
-                        <input id="question-count-input" type="number" min="1" max="50" value="40" onchange="onCustomQuestionCountChange()"
+                        <input id="question-count-input" type="number" min="1" max="50" value="10" onchange="onCustomQuestionCountChange()"
                             class="w-16 min-h-[44px] px-2 py-1.5 rounded-2xl border-2 border-indigo-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-bold text-center text-sm" />
                     </div>
                 </div>
 
                 <div>
                     <div class="text-xs sm:text-sm font-bold uppercase tracking-wide text-indigo-700 dark:text-cyan-300 mb-2">
-                        ⏱️ Soru Başı Süre (En Fazla 60 sn)
+                        ⏱️ Süre Ayarı (En Fazla 60 sn)
                     </div>
                     <div class="grid grid-cols-2 gap-2 mb-2">
                         <button type="button" id="timer-off-btn" onclick="setTimerEnabled(false)" class="min-h-[40px] px-3 py-1.5 rounded-2xl font-bold text-xs sm:text-sm border-2 transition active:scale-95">
@@ -158,7 +157,7 @@
                         <button type="button" onclick="setTimerSeconds(30)" class="tsec-preset min-h-[38px] px-2 py-1 rounded-xl font-bold text-xs border-2 transition active:scale-95">30 sn</button>
                         <button type="button" onclick="setTimerSeconds(45)" class="tsec-preset min-h-[38px] px-2 py-1 rounded-xl font-bold text-xs border-2 transition active:scale-95">45 sn</button>
                         <button type="button" onclick="setTimerSeconds(60)" class="tsec-preset min-h-[38px] px-2 py-1 rounded-xl font-bold text-xs border-2 transition active:scale-95">60 sn</button>
-                        <input id="timer-seconds-input" type="number" min="1" max="60" value="45" onchange="onCustomTimerSecondsChange()" aria-label="Süre Saniye (1-60)"
+                        <input id="timer-seconds-input" type="number" min="1" max="60" value="30" onchange="onCustomTimerSecondsChange()" aria-label="Süre Saniye (1-60)"
                             class="w-16 min-h-[38px] px-2 py-1 rounded-xl border-2 border-indigo-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-bold text-center text-xs" />
                     </div>
                 </div>
@@ -167,17 +166,17 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
                 <button type="button" onclick="startGameMode('solo')" class="group min-h-[160px] p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white shadow-xl transition transform hover:-translate-y-0.5 active:scale-95 flex flex-col items-center justify-center gap-2 text-center">
                     <span class="text-4xl sm:text-5xl">🧑‍🎓</span>
-                    <span class="text-2xl sm:text-3xl font-bold">Tek Kişi Maraton</span>
+                    <span class="text-2xl sm:text-3xl font-bold">Tek Kişi Oyna</span>
                     <span class="text-xs sm:text-sm font-medium text-emerald-50">
-                        Kombo serisi, aşama ödülleri ve 4 aşamalı uzun soru yolculuğu
+                        Bireysel puan, doğru serisi ve seçilen seviyede karışık sorular
                     </span>
                 </button>
 
                 <button type="button" onclick="startGameMode('group')" class="group min-h-[160px] p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-700 hover:via-purple-700 hover:to-pink-700 text-white shadow-xl transition transform hover:-translate-y-0.5 active:scale-95 flex flex-col items-center justify-center gap-2 text-center">
                     <span class="text-4xl sm:text-5xl">👥</span>
-                    <span class="text-2xl sm:text-3xl font-bold">Grup Maratonu Başlat</span>
+                    <span class="text-2xl sm:text-3xl font-bold">Grup Halinde Oyna</span>
                     <span class="text-xs sm:text-sm font-medium text-indigo-50">
-                        Gruplar arası geçişte sıradaki oyuncu ilerler, finalde çifte puan heyecanı!
+                        Grup sayısını ve kişi sayılarını kendin belirle, alt alta kartlarla yarış
                     </span>
                 </button>
             </div>
@@ -349,21 +348,6 @@
             <!-- SOL / ANA SORU PANELİ -->
             <main class="lg:col-span-2 glass-card rounded-3xl shadow-xl p-4 sm:p-6 flex flex-col justify-between">
                 <div>
-                    <!-- Aşama & Maraton Süresi Çubuğu -->
-                    <div class="mb-4 p-3 rounded-2xl bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 dark:from-slate-800/90 dark:via-indigo-950/70 dark:to-purple-950/70 border border-indigo-200/80 dark:border-slate-700">
-                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold mb-1.5">
-                            <span id="stage-label" class="text-indigo-800 dark:text-cyan-300">
-                                🚀 1. Aşama: Birim Çarşısı (1x Puan)
-                            </span>
-                            <span id="marathon-clock" class="px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
-                                🕰️ Geçen Süre: 00:00
-                            </span>
-                        </div>
-                        <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
-                            <div id="stage-progress-bar" class="h-full rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 transition-all duration-300" style="width: 5%;"></div>
-                        </div>
-                    </div>
-
                     <!-- Sıra, Zorluk, Süre ve Soru Bilgisi -->
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200 dark:border-slate-700">
                         <div id="current-turn-banner" class="px-4 py-2 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-base sm:text-xl shadow">
@@ -381,8 +365,8 @@
                             <select id="play-timer-sec-select" onchange="onPlayTimerChanged()" aria-label="Oyun İçi Süre Saniyesi"
                                 class="min-h-[38px] px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold text-xs sm:text-sm">
                                 <option value="15">15 sn</option>
-                                <option value="30">30 sn</option>
-                                <option value="45" selected>45 sn</option>
+                                <option value="30" selected>30 sn</option>
+                                <option value="45">45 sn</option>
                                 <option value="60">60 sn</option>
                             </select>
                             <select id="play-diff-select" onchange="onPlaySettingsChanged()" aria-label="Oyun İçi Zorluk"
@@ -393,22 +377,20 @@
                             </select>
                             <select id="play-count-select" onchange="onPlaySettingsChanged()" aria-label="Oyun İçi Soru Sayısı"
                                 class="min-h-[38px] px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold text-xs sm:text-sm">
+                                <option value="10" selected>10 Soru</option>
                                 <option value="20">20 Soru</option>
                                 <option value="30">30 Soru</option>
-                                <option value="40" selected>40 Soru</option>
+                                <option value="40">40 Soru</option>
                                 <option value="50">50 Soru</option>
                             </select>
                             <span id="question-category" class="px-3 py-1.5 rounded-xl bg-indigo-100 dark:bg-indigo-900/70 text-indigo-800 dark:text-indigo-200 font-bold text-xs sm:text-sm">
                                 Birim Dönüştürme
                             </span>
                             <span id="question-counter" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-xs sm:text-sm">
-                                Soru 1 / 40
+                                Soru 1 / 10
                             </span>
                         </div>
                     </div>
-
-                    <!-- İpucu Kutusu -->
-                    <div id="hint-box" class="hidden mb-3 px-4 py-2.5 rounded-2xl bg-cyan-50 dark:bg-cyan-950/60 border border-cyan-300 dark:border-cyan-700 text-xs sm:text-sm font-bold text-cyan-950 dark:text-cyan-200 animate-pop"></div>
 
                     <!-- Terazi & Soru Metni -->
                     <div class="bg-slate-50 dark:bg-slate-800/80 border-2 border-indigo-100 dark:border-slate-700 rounded-2xl p-3 sm:p-5 mb-4 text-center">
@@ -450,23 +432,17 @@
                 <!-- Alt Kontrol Butonları -->
                 <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2.5">
                     <div class="flex flex-wrap gap-2">
-                        <button type="button" id="fifty-btn" onclick="applyFiftyJoker()" class="min-h-[48px] px-3.5 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-500 disabled:opacity-40 text-slate-950 font-bold text-xs sm:text-sm shadow transition active:scale-95">
-                            ✂️ 50/50
+                        <button type="button" id="fifty-btn" onclick="applyFiftyJoker()" class="min-h-[48px] px-4 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-500 disabled:opacity-40 text-slate-950 font-bold text-sm sm:text-base shadow transition active:scale-95">
+                            ✂️ 50/50 Joker
                         </button>
-                        <button type="button" id="hint-btn" onclick="applyHintJoker()" class="min-h-[48px] px-3.5 py-2.5 rounded-2xl bg-cyan-200 hover:bg-cyan-300 disabled:opacity-40 text-cyan-950 font-bold text-xs sm:text-sm shadow transition active:scale-95">
-                            💡 İpucu
-                        </button>
-                        <button type="button" id="shield-btn" onclick="toggleShieldJoker()" class="min-h-[48px] px-3.5 py-2.5 rounded-2xl bg-emerald-200 hover:bg-emerald-300 disabled:opacity-40 text-emerald-950 font-bold text-xs sm:text-sm shadow transition active:scale-95">
-                            🛡️ Kalkan
-                        </button>
-                        <button type="button" onclick="passTurn()" class="min-h-[48px] px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold text-xs sm:text-sm transition active:scale-95">
+                        <button type="button" onclick="passTurn()" class="min-h-[48px] px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold text-sm sm:text-base transition active:scale-95">
                             ⏭️ Sırayı Geç
                         </button>
-                        <button type="button" onclick="reshuffleCurrentDeck()" class="min-h-[48px] px-3.5 py-2.5 rounded-2xl bg-purple-100 dark:bg-purple-900/60 hover:bg-purple-200 dark:hover:bg-purple-800 text-purple-900 dark:text-purple-200 font-bold text-xs sm:text-sm transition active:scale-95">
+                        <button type="button" onclick="reshuffleCurrentDeck()" class="min-h-[48px] px-4 py-2.5 rounded-2xl bg-purple-100 dark:bg-purple-900/60 hover:bg-purple-200 dark:hover:bg-purple-800 text-purple-900 dark:text-purple-200 font-bold text-sm sm:text-base transition active:scale-95">
                             🔀 Yeni Karışık Sorular
                         </button>
-                        <button type="button" onclick="resetAllScores()" class="min-h-[48px] px-3.5 py-2.5 rounded-2xl bg-rose-100 dark:bg-rose-950/70 hover:bg-rose-200 dark:hover:bg-rose-900 text-rose-800 dark:text-rose-200 font-bold text-xs sm:text-sm transition active:scale-95">
-                            🔄 Sıfırla
+                        <button type="button" onclick="resetAllScores()" class="min-h-[48px] px-4 py-2.5 rounded-2xl bg-rose-100 dark:bg-rose-950/70 hover:bg-rose-200 dark:hover:bg-rose-900 text-rose-800 dark:text-rose-200 font-bold text-sm sm:text-base transition active:scale-95">
+                            🔄 Puanları Sıfırla
                         </button>
                     </div>
 
@@ -497,14 +473,14 @@
                             🏅 Bireysel Skor
                         </h2>
                         <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 dark:bg-indigo-900/60 text-indigo-800 dark:text-indigo-200">
-                            Maraton Modu
+                            Tek Kişi Modu
                         </span>
                     </div>
 
                     <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border-2 border-emerald-400/70 flex items-center justify-between">
                         <div>
                             <div class="text-xs font-bold uppercase text-emerald-800 dark:text-emerald-300">Toplam Puan</div>
-                            <div class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Seri bonusu + Aşama çarpanı</div>
+                            <div class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Her doğru cevap +20 puan</div>
                         </div>
                         <div id="solo-score-value" class="text-3xl font-bold text-emerald-600 dark:text-emerald-400">0</div>
                     </div>
@@ -519,7 +495,7 @@
                 </div>
 
                 <div id="mode-helper-note" class="mt-4 p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-xs sm:text-sm font-medium text-amber-950 dark:text-amber-200">
-                    💡 Her doğru cevap <strong>+20 puan</strong> ve seri bonusu kazandırır. Sıra yeni gruba geçtiğinde o gruptaki oyuncu bir adım ilerler.
+                    💡 Her doğru cevap <strong>+20 puan</strong> kazandırır. Sıra yeni gruba geçtiğinde o gruptaki oyuncu bir adım ilerler.
                 </div>
             </aside>
         </div>
@@ -527,60 +503,327 @@
 
     <script>
         const DEFAULT_GROUPS = [
-            { name: "1. Grup", peopleCount: 3, membersNote: "", playerTurns: 0, score: 0, streak: 0, active: true },
-            { name: "2. Grup", peopleCount: 3, membersNote: "", playerTurns: 0, score: 0, streak: 0, active: true },
-            { name: "3. Grup", peopleCount: 3, membersNote: "", playerTurns: 0, score: 0, streak: 0, active: true }
+            { name: "1. Grup", peopleCount: 3, membersNote: "", playerTurns: 0, score: 0, active: true },
+            { name: "2. Grup", peopleCount: 3, membersNote: "", playerTurns: 0, score: 0, active: true },
+            { name: "3. Grup", peopleCount: 3, membersNote: "", playerTurns: 0, score: 0, active: true }
         ];
 
         const QUESTION_BANKS = {
             easy: [
-                { category: "Birim Dönüşümü • Kolay", q: "3 kilogram kaç gramdır?", left: "3 kg", right: "? g", opts: ["300 g", "3.000 g", "30.000 g", "30 g"], ans: 1, tilt: 6, hint: "1 kg = 1.000 g olduğu için sayıyı 1.000 ile çarp.", tip: "1 kg = 1.000 g → 3 × 1.000 = 3.000 g." },
-                { category: "Ton → Kilogram • Kolay", q: "4 ton kaç kilogram eder?", left: "4 t", right: "? kg", opts: ["40 kg", "400 kg", "4.000 kg", "40.000 kg"], ans: 2, tilt: 6, hint: "Merdivende tondan kilograma inerken ×1.000 yapılır.", tip: "1 t = 1.000 kg → 4 × 1.000 = 4.000 kg." },
-                { category: "Gram → Miligram • Kolay", q: "6 gram kaç miligramdır?", left: "6 g", right: "? mg", opts: ["60 mg", "600 mg", "6.000 mg", "60.000 mg"], ans: 2, tilt: 5, hint: "1 gram içinde 1.000 miligram vardır.", tip: "1 g = 1.000 mg → 6 × 1.000 = 6.000 mg." },
-                { category: "Miligram → Gram • Kolay", q: "5.000 miligram kaç gram yapar?", left: "5.000 mg", right: "? g", opts: ["5 g", "50 g", "500 g", "5.000 g"], ans: 0, tilt: -5, hint: "Miligramdan grama çıkarken ÷1.000 yapılır.", tip: "1.000 mg = 1 g → 5.000 ÷ 1.000 = 5 g." },
-                { category: "Gram → Kilogram • Kolay", q: "8.000 gram kaç kilogramdır?", left: "8.000 g", right: "? kg", opts: ["80 kg", "8 kg", "800 kg", "0,8 kg"], ans: 1, tilt: -5, hint: "8.000 gramdaki üç sıfırı silmek ÷1.000 demektir.", tip: "1.000 g = 1 kg → 8.000 ÷ 1.000 = 8 kg." },
-                { category: "Kilogram → Ton • Kolay", q: "9.000 kilogram kaç tondur?", left: "9.000 kg", right: "? t", opts: ["90 t", "0,9 t", "9 t", "900 t"], ans: 2, tilt: -6, hint: "1.000 kg = 1 t eşitliğini kullan.", tip: "1.000 kg = 1 t → 9.000 ÷ 1.000 = 9 t." },
-                { category: "Toplama • Kolay", q: "2 kilogram ile 700 gramın toplamı kaç gramdır?", left: "2 kg + 700 g", right: "? g", opts: ["2.070 g", "2.700 g", "900 g", "27.000 g"], ans: 1, tilt: 5, hint: "Önce 2 kilogramı grama çevir, sonra 700 gram ekle.", tip: "2 kg = 2.000 g → 2.000 + 700 = 2.700 g." },
-                { category: "Karşılaştırma • Kolay", q: "Hangisi 2 kilograma eşittir?", left: "2 kg", right: "Eşit olan", opts: ["200 g", "2.000 mg", "2.000 g", "20.000 g"], ans: 2, tilt: 0, hint: "2 × 1.000 işlemini düşün.", tip: "2 kg = 2 × 1.000 g = 2.000 g." },
-                { category: "Çıkarma • Kolay", q: "5 kilogram elmanın 2 kilogramı yenirse kaç gram elma kalır?", left: "5 kg - 2 kg", right: "? g", opts: ["3.000 g", "300 g", "7.000 g", "30.000 g"], ans: 0, tilt: -4, hint: "Önce kalan kilogramı bul, sonra grama dönüştür.", tip: "5 kg - 2 kg = 3 kg = 3.000 g." },
-                { category: "Birim Tanıma • Kolay", q: "Aşağıdaki kütle birimlerinden hangisi en küçüktür?", left: "t • kg • g • mg", right: "En küçük", opts: ["Ton (t)", "Kilogram (kg)", "Gram (g)", "Miligram (mg)"], ans: 3, tilt: -6, hint: "Dönüşüm merdiveninin en alt basamağını hatırla.", tip: "Büyükten küçüğe sıralama: Ton > Kilogram > Gram > Miligram." }
+                {
+                    category: "Birim Dönüşümü • Kolay",
+                    q: "3 kilogram kaç gramdır?",
+                    left: "3 kg",
+                    right: "? g",
+                    opts: ["300 g", "3.000 g", "30.000 g", "30 g"],
+                    ans: 1,
+                    tilt: 6,
+                    tip: "1 kg = 1.000 g → 3 × 1.000 = 3.000 g."
+                },
+                {
+                    category: "Ton → Kilogram • Kolay",
+                    q: "4 ton kaç kilogram eder?",
+                    left: "4 t",
+                    right: "? kg",
+                    opts: ["40 kg", "400 kg", "4.000 kg", "40.000 kg"],
+                    ans: 2,
+                    tilt: 6,
+                    tip: "1 t = 1.000 kg → 4 × 1.000 = 4.000 kg."
+                },
+                {
+                    category: "Gram → Miligram • Kolay",
+                    q: "6 gram kaç miligramdır?",
+                    left: "6 g",
+                    right: "? mg",
+                    opts: ["60 mg", "600 mg", "6.000 mg", "60.000 mg"],
+                    ans: 2,
+                    tilt: 5,
+                    tip: "1 g = 1.000 mg → 6 × 1.000 = 6.000 mg."
+                },
+                {
+                    category: "Miligram → Gram • Kolay",
+                    q: "5.000 miligram kaç gram yapar?",
+                    left: "5.000 mg",
+                    right: "? g",
+                    opts: ["5 g", "50 g", "500 g", "5.000 g"],
+                    ans: 0,
+                    tilt: -5,
+                    tip: "1.000 mg = 1 g → 5.000 ÷ 1.000 = 5 g."
+                },
+                {
+                    category: "Gram → Kilogram • Kolay",
+                    q: "8.000 gram kaç kilogramdır?",
+                    left: "8.000 g",
+                    right: "? kg",
+                    opts: ["80 kg", "8 kg", "800 kg", "0,8 kg"],
+                    ans: 1,
+                    tilt: -5,
+                    tip: "1.000 g = 1 kg → 8.000 ÷ 1.000 = 8 kg."
+                },
+                {
+                    category: "Kilogram → Ton • Kolay",
+                    q: "9.000 kilogram kaç tondur?",
+                    left: "9.000 kg",
+                    right: "? t",
+                    opts: ["90 t", "0,9 t", "9 t", "900 t"],
+                    ans: 2,
+                    tilt: -6,
+                    tip: "1.000 kg = 1 t → 9.000 ÷ 1.000 = 9 t."
+                },
+                {
+                    category: "Toplama • Kolay",
+                    q: "2 kilogram ile 700 gramın toplamı kaç gramdır?",
+                    left: "2 kg + 700 g",
+                    right: "? g",
+                    opts: ["2.070 g", "2.700 g", "900 g", "27.000 g"],
+                    ans: 1,
+                    tilt: 5,
+                    tip: "2 kg = 2.000 g → 2.000 + 700 = 2.700 g."
+                },
+                {
+                    category: "Karşılaştırma • Kolay",
+                    q: "Hangisi 2 kilograma eşittir?",
+                    left: "2 kg",
+                    right: "Eşit olan",
+                    opts: ["200 g", "2.000 mg", "2.000 g", "20.000 g"],
+                    ans: 2,
+                    tilt: 0,
+                    tip: "2 kg = 2 × 1.000 g = 2.000 g."
+                },
+                {
+                    category: "Çıkarma • Kolay",
+                    q: "5 kilogram elmanın 2 kilogramı yenirse kaç gram elma kalır?",
+                    left: "5 kg - 2 kg",
+                    right: "? g",
+                    opts: ["3.000 g", "300 g", "7.000 g", "30.000 g"],
+                    ans: 0,
+                    tilt: -4,
+                    tip: "5 kg - 2 kg = 3 kg = 3.000 g."
+                },
+                {
+                    category: "Birim Tanıma • Kolay",
+                    q: "Aşağıdaki kütle birimlerinden hangisi en küçüktür?",
+                    left: "t • kg • g • mg",
+                    right: "En küçük",
+                    opts: ["Ton (t)", "Kilogram (kg)", "Gram (g)", "Miligram (mg)"],
+                    ans: 3,
+                    tilt: -6,
+                    tip: "Büyükten küçüğe sıralama: Ton > Kilogram > Gram > Miligram."
+                }
             ],
             medium: [
-                { category: "Karma Birim • Orta", q: "4 kilogram 250 gram kaç gramdır?", left: "4 kg 250 g", right: "? g", opts: ["4.250 g", "42.500 g", "4.025 g", "650 g"], ans: 0, tilt: 6, hint: "4.000 gramın üzerine 250 gram ekle.", tip: "4 kg = 4.000 g → 4.000 + 250 = 4.250 g." },
-                { category: "Ton & Kilogram • Orta", q: "2 ton 600 kilogram kaç kilogramdır?", left: "2 t 600 kg", right: "? kg", opts: ["2.060 kg", "2.600 kg", "26.000 kg", "800 kg"], ans: 1, tilt: 6, hint: "2 ton = 2.000 kg'dır.", tip: "2 t = 2.000 kg → 2.000 + 600 = 2.600 kg." },
-                { category: "Gram & Miligram • Orta", q: "3 gram 400 miligram kaç miligramdır?", left: "3 g 400 mg", right: "? mg", opts: ["340 mg", "3.040 mg", "3.400 mg", "34.000 mg"], ans: 2, tilt: 5, hint: "3 gram = 3.000 mg'dır.", tip: "3 g = 3.000 mg → 3.000 + 400 = 3.400 mg." },
-                { category: "Geri Dönüşüm • Orta", q: "6.500 gram kaç kilogram ve kaç gram eder?", left: "6.500 g", right: "kg + g", opts: ["6 kg 50 g", "6 kg 500 g", "65 kg", "0,65 kg"], ans: 1, tilt: -5, hint: "6.000 gramın kaç kilogram ettiğini bul.", tip: "6.500 g = 6.000 g + 500 g = 6 kg 500 g." },
-                { category: "Problem • Orta", q: "Bir kasa çileğin kütlesi 7 kg, boş kasanın kütlesi 800 g'dır. Çileklerin kütlesi kaç gramdır?", left: "7 kg - 800 g", right: "? g", opts: ["6.200 g", "6.800 g", "7.800 g", "620 g"], ans: 0, tilt: 6, hint: "7 kilogramı 7.000 grama çevirip 800 çıkar.", tip: "7 kg = 7.000 g → 7.000 - 800 = 6.200 g." },
-                { category: "Çarpma • Orta", q: "Her biri 500 gram olan 6 paket pirinç toplam kaç kilogram eder?", left: "6 × 500 g", right: "? kg", opts: ["30 kg", "3 kg", "0,3 kg", "3.000 kg"], ans: 1, tilt: 6, hint: "6 × 500 = 3.000 gram eder.", tip: "6 × 500 g = 3.000 g = 3 kg." },
-                { category: "Karşılaştırma • Orta", q: "3.200 gram ile 3 kilogram 500 gram karşılaştırıldığında hangisi doğrudur?", left: "3.200 g ? 3 kg 500 g", right: "Karşılaştır", opts: ["3.200 g > 3 kg 500 g", "3.200 g = 3 kg 500 g", "3.200 g < 3 kg 500 g", "Karşılaştırılamaz"], ans: 2, tilt: -5, hint: "3 kg 500 g = 3.500 gramdır.", tip: "3 kg 500 g = 3.500 g; 3.200 g < 3.500 g'dır." },
-                { category: "Denge • Orta", q: "Sol kefede 1 kg 250 g un vardır. Sağ kefede 750 g ağırlık varsa denge için kaç gram daha eklenmeli?", left: "1.250 g = 750 g + ?", right: "? g", opts: ["500 g", "1.500 g", "400 g", "50 g"], ans: 0, tilt: 5, hint: "1.250 ile 750 arasındaki farkı bul.", tip: "1.250 - 750 = 500 g eklenmelidir." },
-                { category: "Bölme • Orta", q: "4 kilogram şeker 250 gramlık poşetlere paylaştırılırsa kaç poşet çıkar?", left: "4 kg ÷ 250 g", right: "? poşet", opts: ["8 poşet", "16 poşet", "12 poşet", "40 poşet"], ans: 1, tilt: 6, hint: "1 kilogramda 4 tane 250 gramlık poşet vardır.", tip: "4 kg = 4.000 g → 4.000 ÷ 250 = 16 poşet." },
-                { category: "Miligram • Orta", q: "15.000 miligram kaç gramdır?", left: "15.000 mg", right: "? g", opts: ["150 g", "1,5 g", "15 g", "1.500 g"], ans: 2, tilt: -6, hint: "15.000 sayısını 1.000'e böl.", tip: "15.000 ÷ 1.000 = 15 g." }
+                {
+                    category: "Karma Birim • Orta",
+                    q: "4 kilogram 250 gram kaç gramdır?",
+                    left: "4 kg 250 g",
+                    right: "? g",
+                    opts: ["4.250 g", "42.500 g", "4.025 g", "650 g"],
+                    ans: 0,
+                    tilt: 6,
+                    tip: "4 kg = 4.000 g → 4.000 + 250 = 4.250 g."
+                },
+                {
+                    category: "Ton & Kilogram • Orta",
+                    q: "2 ton 600 kilogram kaç kilogramdır?",
+                    left: "2 t 600 kg",
+                    right: "? kg",
+                    opts: ["2.060 kg", "2.600 kg", "26.000 kg", "800 kg"],
+                    ans: 1,
+                    tilt: 6,
+                    tip: "2 t = 2.000 kg → 2.000 + 600 = 2.600 kg."
+                },
+                {
+                    category: "Gram & Miligram • Orta",
+                    q: "3 gram 400 miligram kaç miligramdır?",
+                    left: "3 g 400 mg",
+                    right: "? mg",
+                    opts: ["340 mg", "3.040 mg", "3.400 mg", "34.000 mg"],
+                    ans: 2,
+                    tilt: 5,
+                    tip: "3 g = 3.000 mg → 3.000 + 400 = 3.400 mg."
+                },
+                {
+                    category: "Geri Dönüşüm • Orta",
+                    q: "6.500 gram kaç kilogram ve kaç gram eder?",
+                    left: "6.500 g",
+                    right: "kg + g",
+                    opts: ["6 kg 50 g", "6 kg 500 g", "65 kg", "0,65 kg"],
+                    ans: 1,
+                    tilt: -5,
+                    tip: "6.500 g = 6.000 g + 500 g = 6 kg 500 g."
+                },
+                {
+                    category: "Problem • Orta",
+                    q: "Bir kasa çileğin kütlesi 7 kg, boş kasanın kütlesi 800 g'dır. Çileklerin kütlesi kaç gramdır?",
+                    left: "7 kg - 800 g",
+                    right: "? g",
+                    opts: ["6.200 g", "6.800 g", "7.800 g", "620 g"],
+                    ans: 0,
+                    tilt: 6,
+                    tip: "7 kg = 7.000 g → 7.000 - 800 = 6.200 g."
+                },
+                {
+                    category: "Çarpma • Orta",
+                    q: "Her biri 500 gram olan 6 paket pirinç toplam kaç kilogram eder?",
+                    left: "6 × 500 g",
+                    right: "? kg",
+                    opts: ["30 kg", "3 kg", "0,3 kg", "3.000 kg"],
+                    ans: 1,
+                    tilt: 6,
+                    tip: "6 × 500 g = 3.000 g = 3 kg."
+                },
+                {
+                    category: "Karşılaştırma • Orta",
+                    q: "3.200 gram ile 3 kilogram 500 gram karşılaştırıldığında hangisi doğrudur?",
+                    left: "3.200 g ? 3 kg 500 g",
+                    right: "Karşılaştır",
+                    opts: ["3.200 g > 3 kg 500 g", "3.200 g = 3 kg 500 g", "3.200 g < 3 kg 500 g", "Karşılaştırılamaz"],
+                    ans: 2,
+                    tilt: -5,
+                    tip: "3 kg 500 g = 3.500 g; 3.200 g < 3.500 g'dır."
+                },
+                {
+                    category: "Denge • Orta",
+                    q: "Sol kefede 1 kg 250 g un vardır. Sağ kefede 750 g ağırlık varsa denge için kaç gram daha eklenmeli?",
+                    left: "1.250 g = 750 g + ?",
+                    right: "? g",
+                    opts: ["500 g", "1.500 g", "400 g", "50 g"],
+                    ans: 0,
+                    tilt: 5,
+                    tip: "1.250 - 750 = 500 g eklenmelidir."
+                },
+                {
+                    category: "Bölme • Orta",
+                    q: "4 kilogram şeker 250 gramlık poşetlere paylaştırılırsa kaç poşet çıkar?",
+                    left: "4 kg ÷ 250 g",
+                    right: "? poşet",
+                    opts: ["8 poşet", "16 poşet", "12 poşet", "40 poşet"],
+                    ans: 1,
+                    tilt: 6,
+                    tip: "4 kg = 4.000 g → 4.000 ÷ 250 = 16 poşet."
+                },
+                {
+                    category: "Miligram • Orta",
+                    q: "15.000 miligram kaç gramdır?",
+                    left: "15.000 mg",
+                    right: "? g",
+                    opts: ["150 g", "1,5 g", "15 g", "1.500 g"],
+                    ans: 2,
+                    tilt: -6,
+                    tip: "15.000 ÷ 1.000 = 15 g."
+                }
             ],
             hard: [
-                { category: "Çoklu Dönüşüm • Zor", q: "0,75 ton kütleli bir yük kaç gramdır?", left: "0,75 t", right: "? g", opts: ["75.000 g", "750.000 g", "7.500 g", "7.500.000 g"], ans: 1, tilt: 8, hint: "0,75 ton = 750 kg; bunu bir kez daha 1.000 ile çarp.", tip: "0,75 t = 750 kg; 750 kg × 1.000 = 750.000 g." },
-                { category: "Problem • Zor", q: "Her biri 450 gram olan 6 paket un ile 2,3 kilogram şekerin toplam kütlesi kaç gramdır?", left: "6×450g + 2,3kg", right: "? g", opts: ["4.550 g", "5.000 g", "2.750 g", "5.200 g"], ans: 1, tilt: 7, hint: "6 × 450 = 2.700 g ve 2,3 kg = 2.300 g.", tip: "6 × 450 g = 2.700 g ve 2,3 kg = 2.300 g → 2.700 + 2.300 = 5.000 g." },
-                { category: "Miligram Dönüşümü • Zor", q: "12.500 miligram kütle kaç gramdır?", left: "12.500 mg", right: "? g", opts: ["125 g", "1,25 g", "12,5 g", "1.250 g"], ans: 2, tilt: -7, hint: "Virgülü sola doğru üç basamak kaydır.", tip: "12.500 ÷ 1.000 = 12,5 g." },
-                { category: "Sıralama / Karşılaştırma • Zor", q: "Hangisi en ağırdır?", left: "0,04 t / 38 kg", right: "En ağır", opts: ["0,04 ton", "38 kilogram", "39.500 gram", "42.000.000 mg"], ans: 3, tilt: 8, hint: "Tüm seçenekleri kilograma çevirerek kıyasla.", tip: "42.000.000 mg = 42 kg; diğerleri 40 kg, 38 kg ve 39,5 kg'dır." },
-                { category: "Artık / Kalan • Zor", q: "3 tonluk bir kamyona 1.850 kg kum yüklendi. Taşıma sınırına ulaşması için en fazla kaç kilogram daha kum yüklenebilir?", left: "3 t - 1.850 kg", right: "? kg", opts: ["1.250 kg", "1.150 kg", "2.150 kg", "850 kg"], ans: 1, tilt: -6, hint: "3 ton = 3.000 kg'dan 1.850 kg çıkar.", tip: "3 t = 3.000 kg → 3.000 - 1.850 = 1.150 kg." },
-                { category: "Paylaştırma Problemi • Zor", q: "4,8 kilogram zeytinyağı 600 gramlık şişelere doldurulursa kaç şişe gerekir?", left: "4,8 kg ÷ 600 g", right: "? şişe", opts: ["6 şişe", "80 şişe", "8 şişe", "12 şişe"], ans: 2, tilt: 6, hint: "4,8 kg = 4.800 gramdır; 4.800 ÷ 600 işlemini yap.", tip: "4,8 kg = 4.800 g → 4.800 ÷ 600 = 8 şişe." },
-                { category: "İki Adımlı Dönüşüm • Zor", q: "250.000 miligram kaç kilogramdır?", left: "250.000 mg", right: "? kg", opts: ["2,5 kg", "0,25 kg", "25 kg", "0,025 kg"], ans: 1, tilt: -8, hint: "Önce grama (250 g), sonra kilograma çevir.", tip: "250.000 mg = 250 g → 250 ÷ 1.000 = 0,25 kg." },
-                { category: "Denge / Eşitlik • Zor", q: "Terazinin sol kefesinde 1,4 kg ağırlık vardır. Sağ kefede 900 g ağırlık varsa denge için sağ kefeye kaç gram daha eklenmelidir?", left: "1,4 kg = 900g + ?", right: "? g", opts: ["50 g", "500 g", "1.500 g", "400 g"], ans: 1, tilt: 5, hint: "1,4 kg = 1.400 gramdır.", tip: "1,4 kg = 1.400 g → 1.400 - 900 = 500 g." },
-                { category: "Ton & Kilogram • Zor", q: "1,25 ton buğdayın 3/5'i satılırsa geriye kaç kilogram buğday kalır?", left: "1,25 t (2/5 kalan)", right: "? kg", opts: ["750 kg", "500 kg", "250 kg", "625 kg"], ans: 1, tilt: -7, hint: "1,25 ton = 1.250 kg; 1/5'i 250 kg eder.", tip: "1,25 t = 1.250 kg; kalan 2/5 kısmı 500 kg'dır." },
-                { category: "Analitik Düşünme • Zor", q: "Bir kutunun boş kütlesi 350 g, içi dolu haldeyse 2,15 kg gelmektedir. Kutudaki ürünün kütlesi kaç gramdır?", left: "2,15 kg - 350 g", right: "? g", opts: ["1.800 g", "1.750 g", "2.500 g", "1.900 g"], ans: 0, tilt: 6, hint: "2,15 kg = 2.150 gramdan 350 gramı çıkar.", tip: "2,15 kg = 2.150 g → 2.150 - 350 = 1.800 g." }
+                {
+                    category: "Çoklu Dönüşüm • Zor",
+                    q: "0,75 ton kütleli bir yük kaç gramdır?",
+                    left: "0,75 t",
+                    right: "? g",
+                    opts: ["75.000 g", "750.000 g", "7.500 g", "7.500.000 g"],
+                    ans: 1,
+                    tilt: 8,
+                    tip: "0,75 t = 750 kg; 750 kg × 1.000 = 750.000 g."
+                },
+                {
+                    category: "Problem • Zor",
+                    q: "Her biri 450 gram olan 6 paket un ile 2,3 kilogram şekerin toplam kütlesi kaç gramdır?",
+                    left: "6×450g + 2,3kg",
+                    right: "? g",
+                    opts: ["4.550 g", "5.000 g", "2.750 g", "5.200 g"],
+                    ans: 1,
+                    tilt: 7,
+                    tip: "6 × 450 g = 2.700 g ve 2,3 kg = 2.300 g → 2.700 + 2.300 = 5.000 g."
+                },
+                {
+                    category: "Miligram Dönüşümü • Zor",
+                    q: "12.500 miligram kütle kaç gramdır?",
+                    left: "12.500 mg",
+                    right: "? g",
+                    opts: ["125 g", "1,25 g", "12,5 g", "1.250 g"],
+                    ans: 2,
+                    tilt: -7,
+                    tip: "12.500 ÷ 1.000 = 12,5 g."
+                },
+                {
+                    category: "Sıralama / Karşılaştırma • Zor",
+                    q: "Hangisi en ağırdır?",
+                    left: "0,04 t / 38 kg",
+                    right: "En ağır",
+                    opts: ["0,04 ton", "38 kilogram", "39.500 gram", "42.000.000 mg"],
+                    ans: 3,
+                    tilt: 8,
+                    tip: "42.000.000 mg = 42.000 g = 42 kg; diğerleri 40 kg, 38 kg ve 39,5 kg'dır."
+                },
+                {
+                    category: "Artık / Kalan • Zor",
+                    q: "3 tonluk bir kamyona 1.850 kg kum yüklendi. Kamyonun taşıma sınırına ulaşması için en fazla kaç kilogram daha kum yüklenebilir?",
+                    left: "3 t - 1.850 kg",
+                    right: "? kg",
+                    opts: ["1.250 kg", "1.150 kg", "2.150 kg", "850 kg"],
+                    ans: 1,
+                    tilt: -6,
+                    tip: "3 t = 3.000 kg → 3.000 - 1.850 = 1.150 kg."
+                },
+                {
+                    category: "Paylaştırma Problemi • Zor",
+                    q: "4,8 kilogram zeytinyağı 600 gramlık şişelere doldurulursa kaç şişe gerekir?",
+                    left: "4,8 kg ÷ 600 g",
+                    right: "? şişe",
+                    opts: ["6 şişe", "80 şişe", "8 şişe", "12 şişe"],
+                    ans: 2,
+                    tilt: 6,
+                    tip: "4,8 kg = 4.800 g → 4.800 ÷ 600 = 8 şişe."
+                },
+                {
+                    category: "İki Adımlı Dönüşüm • Zor",
+                    q: "250.000 miligram kaç kilogramdır?",
+                    left: "250.000 mg",
+                    right: "? kg",
+                    opts: ["2,5 kg", "0,25 kg", "25 kg", "0,025 kg"],
+                    ans: 1,
+                    tilt: -8,
+                    tip: "250.000 mg = 250 g → 250 ÷ 1.000 = 0,25 kg."
+                },
+                {
+                    category: "Denge / Eşitlik • Zor",
+                    q: "Terazinin sol kefesinde 1,4 kg ağırlık vardır. Sağ kefede 900 g ağırlık varsa denge için sağ kefeye kaç gram daha eklenmelidir?",
+                    left: "1,4 kg = 900g + ?",
+                    right: "? g",
+                    opts: ["50 g", "500 g", "1.500 g", "400 g"],
+                    ans: 1,
+                    tilt: 5,
+                    tip: "1,4 kg = 1.400 g → 1.400 - 900 = 500 g."
+                },
+                {
+                    category: "Ton & Kilogram • Zor",
+                    q: "1,25 ton buğdayın 3/5'i satılırsa geriye kaç kilogram buğday kalır?",
+                    left: "1,25 t (2/5 kalan)",
+                    right: "? kg",
+                    opts: ["750 kg", "500 kg", "250 kg", "625 kg"],
+                    ans: 1,
+                    tilt: -7,
+                    tip: "1,25 t = 1.250 kg; 3/5'i (750 kg) satılırsa 2/5'i olan 500 kg kalır."
+                },
+                {
+                    category: "Analitik Düşünme • Zor",
+                    q: "Bir kutunun boş kütlesi 350 g, içi dolu haldeyse 2,15 kg gelmektedir. Kutudaki ürünün kütlesi kaç gramdır?",
+                    left: "2,15 kg - 350 g",
+                    right: "? g",
+                    opts: ["1.800 g", "1.750 g", "2.500 g", "1.900 g"],
+                    ans: 0,
+                    tilt: 6,
+                    tip: "2,15 kg = 2.150 g → 2.150 - 350 = 1.800 g."
+                }
             ]
         };
 
-        let gameMode = "group";
-        let currentDifficulty = "medium";
-        let targetQuestionCount = 40;
+        let gameMode = "group"; // "solo" | "group"
+        let currentDifficulty = "medium"; // "easy" | "medium" | "hard"
+        let targetQuestionCount = 10;
         let timerEnabled = false;
-        let timerSeconds = 45;
-        let remainingSeconds = 45;
+        let timerSeconds = 30; // 1..60
+        let remainingSeconds = 30;
         let timerIntervalId = null;
-
-        let marathonElapsedSec = 0;
-        let marathonClockId = null;
         let activeDeck = [];
 
         let soloScore = 0;
@@ -592,40 +835,6 @@
         let questionIndex = 0;
         let answered = false;
         let fiftyUsed = false;
-        let hintUsed = false;
-        let shieldActive = false;
-
-        function formatClock(sec) {
-            const m = Math.floor(sec / 60);
-            const s = sec % 60;
-            return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-        }
-
-        function startMarathonClock() {
-            if (marathonClockId !== null) return;
-            marathonClockId = setInterval(() => {
-                marathonElapsedSec += 1;
-                const el = document.getElementById("marathon-clock");
-                if (el) {
-                    el.textContent = `🕰️ Geçen Süre: ${formatClock(marathonElapsedSec)}`;
-                }
-            }, 1000);
-        }
-
-        function getCurrentStageInfo() {
-            const total = Math.max(1, activeDeck.length || targetQuestionCount);
-            const ratio = ((questionIndex % total) + 1) / total;
-            if (ratio <= 0.25) {
-                return { stageNum: 1, title: "1. Aşama: Birim Çarşısı", mult: 1 };
-            }
-            if (ratio <= 0.5) {
-                return { stageNum: 2, title: "2. Aşama: Denge Ustalığı", mult: 1.25 };
-            }
-            if (ratio <= 0.75) {
-                return { stageNum: 3, title: "3. Aşama: Kargo Merkezi", mult: 1.5 };
-            }
-            return { stageNum: 4, title: "4. Aşama: Büyük Final 🔥", mult: 2 };
-        }
 
         function clearQuestionTimer() {
             if (timerIntervalId !== null) {
@@ -655,7 +864,7 @@
                 updateTimerBadgeUI();
                 return;
             }
-            remainingSeconds = Math.max(1, Math.min(60, Number(timerSeconds) || 45));
+            remainingSeconds = Math.max(1, Math.min(60, Number(timerSeconds) || 30));
             updateTimerBadgeUI();
 
             timerIntervalId = setInterval(() => {
@@ -685,11 +894,7 @@
                 rightBtn.className = "option-btn min-h-[66px] px-4 py-3.5 rounded-2xl bg-emerald-500 border-2 border-emerald-600 text-white font-bold text-lg sm:text-xl shadow";
             }
 
-            if (gameMode === "group") {
-                const activeGroup = groups[turnIndex];
-                if (activeGroup) activeGroup.streak = 0;
-                renderGroupsStack();
-            } else {
+            if (gameMode === "solo") {
                 soloStreak = 0;
                 renderSoloStats();
             }
@@ -701,7 +906,7 @@
 
             const isLastInSet = ((questionIndex + 1) % activeDeck.length) === 0;
             const nextBtn = document.getElementById("next-btn");
-            nextBtn.textContent = isLastInSet ? "Yeni Karışık Maraton Başlat 🔀" : "Sonraki Soru →";
+            nextBtn.textContent = isLastInSet ? "Yeni Karışık Tur Başlat 🔀" : "Sonraki Soru →";
             nextBtn.classList.remove("hidden");
         }
 
@@ -723,6 +928,7 @@
             if (controls) {
                 controls.classList.toggle("opacity-50", !timerEnabled);
             }
+
             if (inputEl) {
                 inputEl.value = String(timerSeconds);
             }
@@ -736,10 +942,14 @@
             });
 
             const playModeSel = document.getElementById("play-timer-mode-select");
-            if (playModeSel) playModeSel.value = timerEnabled ? "on" : "off";
+            if (playModeSel) {
+                playModeSel.value = timerEnabled ? "on" : "off";
+            }
             const playSecSel = document.getElementById("play-timer-sec-select");
-            if (playSecSel && [15, 30, 45, 60].includes(timerSeconds)) {
-                playSecSel.value = String(timerSeconds);
+            if (playSecSel) {
+                if ([15, 30, 45, 60].includes(timerSeconds)) {
+                    playSecSel.value = String(timerSeconds);
+                }
             }
             updateTimerBadgeUI();
         }
@@ -750,30 +960,37 @@
         }
 
         function setTimerSeconds(sec) {
-            timerSeconds = Math.max(1, Math.min(60, Number(sec) || 45));
+            timerSeconds = Math.max(1, Math.min(60, Number(sec) || 30));
             timerEnabled = true;
             syncTimerUI();
         }
 
         function onCustomTimerSecondsChange() {
             const val = Number(document.getElementById("timer-seconds-input").value);
-            timerSeconds = Math.max(1, Math.min(60, val || 45));
+            timerSeconds = Math.max(1, Math.min(60, val || 30));
             syncTimerUI();
         }
 
         function onPlayTimerChanged() {
             const modeVal = document.getElementById("play-timer-mode-select").value;
-            const secVal = Math.max(1, Math.min(60, Number(document.getElementById("play-timer-sec-select").value) || 45));
+            const secVal = Math.max(1, Math.min(60, Number(document.getElementById("play-timer-sec-select").value) || 30));
             timerEnabled = modeVal === "on";
             timerSeconds = secVal;
             syncTimerUI();
-            if (!answered) startQuestionTimer();
+            if (!answered) {
+                startQuestionTimer();
+            }
         }
 
         function getGroupMembersList(group) {
             if (group.membersNote) {
-                const parsed = group.membersNote.split(/[,/]+/).map((s) => s.trim()).filter(Boolean);
-                if (parsed.length > 0) return parsed;
+                const parsed = group.membersNote
+                    .split(/[,/]+/)
+                    .map((s) => s.trim())
+                    .filter(Boolean);
+                if (parsed.length > 0) {
+                    return parsed;
+                }
             }
             const count = Math.max(1, Number(group.peopleCount) || 1);
             return Array.from({ length: count }, (_, idx) => `${idx + 1}. Oyuncu`);
@@ -824,10 +1041,17 @@
             }
 
             activeDeck = deck.map((item) => {
-                const indexedOpts = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+                const indexedOpts = item.opts.map((text, idx) => ({
+                    text,
+                    isCorrect: idx === item.ans
+                }));
                 const shuffledOpts = shuffleArray(indexedOpts);
                 const newAns = shuffledOpts.findIndex((o) => o.isCorrect);
-                return { ...item, opts: shuffledOpts.map((o) => o.text), ans: newAns };
+                return {
+                    ...item,
+                    opts: shuffledOpts.map((o) => o.text),
+                    ans: newAns
+                };
             });
             questionIndex = 0;
         }
@@ -839,16 +1063,23 @@
                     ? "diff-choice min-h-[48px] px-3 py-2 rounded-2xl font-bold text-sm border-2 border-indigo-600 bg-indigo-600 text-white shadow transition active:scale-95"
                     : "diff-choice min-h-[48px] px-3 py-2 rounded-2xl font-bold text-sm border-2 border-indigo-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-800 transition active:scale-95";
             });
+
             const playDiff = document.getElementById("play-diff-select");
-            if (playDiff) playDiff.value = currentDifficulty;
+            if (playDiff) {
+                playDiff.value = currentDifficulty;
+            }
         }
 
         function syncQuestionCountUI() {
             const inputEl = document.getElementById("question-count-input");
-            if (inputEl) inputEl.value = String(targetQuestionCount);
+            if (inputEl) {
+                inputEl.value = String(targetQuestionCount);
+            }
             const playCount = document.getElementById("play-count-select");
-            if (playCount && [20, 30, 40, 50].includes(targetQuestionCount)) {
-                playCount.value = String(targetQuestionCount);
+            if (playCount) {
+                if ([10, 20, 30, 40, 50].includes(targetQuestionCount)) {
+                    playCount.value = String(targetQuestionCount);
+                }
             }
             document.querySelectorAll(".qcount-preset").forEach((btn) => {
                 const val = Number(btn.textContent);
@@ -865,19 +1096,21 @@
         }
 
         function setQuestionCount(num) {
-            targetQuestionCount = Math.max(1, Math.min(50, Number(num) || 40));
+            targetQuestionCount = Math.max(1, Math.min(50, Number(num) || 10));
             syncQuestionCountUI();
         }
 
         function onCustomQuestionCountChange() {
             const val = Number(document.getElementById("question-count-input").value);
-            targetQuestionCount = Math.max(1, Math.min(50, val || 40));
+            targetQuestionCount = Math.max(1, Math.min(50, val || 10));
             syncQuestionCountUI();
         }
 
         function onPlaySettingsChanged() {
-            currentDifficulty = document.getElementById("play-diff-select").value;
-            targetQuestionCount = Math.max(1, Math.min(50, Number(document.getElementById("play-count-select").value) || 40));
+            const newDiff = document.getElementById("play-diff-select").value;
+            const newCount = Math.max(1, Math.min(50, Number(document.getElementById("play-count-select").value) || 10));
+            currentDifficulty = newDiff;
+            targetQuestionCount = newCount;
             syncDifficultyUI();
             syncQuestionCountUI();
             buildShuffledDeck();
@@ -893,8 +1126,6 @@
             onCustomQuestionCountChange();
             onCustomTimerSecondsChange();
             gameMode = mode;
-            marathonElapsedSec = 0;
-            startMarathonClock();
             buildShuffledDeck();
 
             document.getElementById("mode-select-screen").classList.add("hidden");
@@ -905,10 +1136,12 @@
             document.getElementById("group-sidebar").classList.toggle("hidden", !isGroup);
             document.getElementById("solo-sidebar").classList.toggle("hidden", isGroup);
             document.getElementById("mode-helper-note").innerHTML = isGroup
-                ? "💡 Üst üste doğru cevaplarda <strong>seri bonusu</strong> ve 4. aşamada <strong>2x final puanı</strong> kazanırsın. Sıra yeni gruba geçince o gruptaki oyuncu ilerler."
-                : "💡 Maratonda doğru serini koru, aşama çarpanlarıyla puanını katla ve takılırsan <strong>50/50</strong>, <strong>İpucu</strong> veya <strong>Kalkan</strong> kullan.";
+                ? "💡 Her doğru cevap <strong>+20 puan</strong> kazandırır. Sıra yeni gruba geçtiğinde o gruptaki oyuncu bir adım ilerler."
+                : "💡 Tek kişi modunda doğru cevaplar puanını ve serini artırır; takılırsan <strong>Dönüşüm Merdiveni</strong> veya <strong>50/50 Joker</strong> kullanabilirsin.";
 
-            if (!isGroup) document.getElementById("editor-panel").classList.add("hidden");
+            if (!isGroup) {
+                document.getElementById("editor-panel").classList.add("hidden");
+            }
             syncDifficultyUI();
             syncQuestionCountUI();
             syncTimerUI();
@@ -939,7 +1172,9 @@
         function toggleLadder() {
             const panel = document.getElementById("ladder-panel");
             panel.classList.toggle("hidden");
-            if (!panel.classList.contains("hidden")) calculateLadderConversion();
+            if (!panel.classList.contains("hidden")) {
+                calculateLadderConversion();
+            }
         }
 
         function calculateLadderConversion() {
@@ -947,13 +1182,19 @@
             const fromUnit = document.getElementById("ladder-from-unit").value;
             const toUnit = document.getElementById("ladder-to-unit").value;
             const outEl = document.getElementById("ladder-result-box");
+
             if (Number.isNaN(rawVal)) {
                 outEl.textContent = "Geçerli bir sayı gir";
                 return;
             }
+
             const order = ["t", "kg", "g", "mg"];
-            const stepDiff = order.indexOf(toUnit) - order.indexOf(fromUnit);
-            const result = rawVal * Math.pow(1000, stepDiff);
+            const fromIdx = order.indexOf(fromUnit);
+            const toIdx = order.indexOf(toUnit);
+            const stepDiff = toIdx - fromIdx;
+            const factor = Math.pow(1000, stepDiff);
+            const result = rawVal * factor;
+
             const fmtNum = (n) => Number(n.toPrecision(10)).toLocaleString("tr-TR", { maximumFractionDigits: 6 });
             outEl.textContent = `${fmtNum(rawVal)} ${fromUnit} = ${fmtNum(result)} ${toUnit}`;
         }
@@ -971,39 +1212,59 @@
             const rows = Array.from(document.querySelectorAll("[data-group-editor-card]"));
             let totalPeople = 0;
             let activeGroups = 0;
-            rows.forEach((_, i) => {
-                if (document.getElementById(`edit-active-${i}`).checked) {
+            rows.forEach((row, i) => {
+                const isActive = document.getElementById(`edit-active-${i}`).checked;
+                const count = Math.max(1, Math.min(9, Number(document.getElementById(`edit-people-${i}`).value) || 1));
+                if (isActive) {
                     activeGroups += 1;
-                    totalPeople += Math.max(1, Math.min(9, Number(document.getElementById(`edit-people-${i}`).value) || 1));
+                    totalPeople += count;
                 }
             });
-            document.getElementById("total-people-summary").textContent = `Aktif: ${activeGroups} grup • Toplam: ${totalPeople} kişi`;
+            document.getElementById("total-people-summary").textContent =
+                `Aktif: ${activeGroups} grup • Toplam: ${totalPeople} kişi`;
         }
 
         function randomizePlayersIntoGroups() {
             const rawText = document.getElementById("roster-names-input").value || "";
-            let players = rawText.split(/[\n,]+/).map((s) => s.trim()).filter(Boolean);
+            let players = rawText
+                .split(/[\n,]+/)
+                .map((s) => s.trim())
+                .filter(Boolean);
+
             const rows = Array.from(document.querySelectorAll("[data-group-editor-card]"));
             const activeIndices = [];
             rows.forEach((_, i) => {
-                if (document.getElementById(`edit-active-${i}`).checked) activeIndices.push(i);
+                if (document.getElementById(`edit-active-${i}`).checked) {
+                    activeIndices.push(i);
+                }
             });
+
             if (!activeIndices.length) {
-                document.getElementById("random-assign-status").textContent = "Önce en az bir grubu 'Bugün Katılıyor' olarak işaretle.";
+                document.getElementById("random-assign-status").textContent =
+                    "Önce en az bir grubu 'Bugün Katılıyor' olarak işaretle.";
                 return;
             }
+
             if (!players.length) {
-                const targetTotal = activeIndices.reduce((sum, idx) => sum + Math.max(1, Math.min(9, Number(document.getElementById(`edit-people-${idx}`).value) || 1)), 0);
+                const targetTotal = activeIndices.reduce((sum, idx) => {
+                    const val = Math.max(1, Math.min(9, Number(document.getElementById(`edit-people-${idx}`).value) || 1));
+                    return sum + val;
+                }, 0);
                 players = Array.from({ length: targetTotal }, (_, n) => `Oyuncu ${n + 1}`);
             }
+
             const shuffled = shuffleArray(players);
             const buckets = activeIndices.map(() => []);
-            shuffled.forEach((player, idx) => buckets[idx % activeIndices.length].push(player));
+            shuffled.forEach((player, idx) => {
+                buckets[idx % activeIndices.length].push(player);
+            });
+
             activeIndices.forEach((groupIdx, bucketIdx) => {
                 const assigned = buckets[bucketIdx];
                 document.getElementById(`edit-people-${groupIdx}`).value = String(Math.max(1, Math.min(9, assigned.length)));
                 document.getElementById(`edit-note-${groupIdx}`).value = assigned.join(", ");
             });
+
             updateTotalPeopleSummary();
             document.getElementById("random-assign-status").textContent =
                 `✓ ${shuffled.length} oyuncu ${activeIndices.length} aktif gruba rastgele dağıtıldı. Kaydetmek için "Değişiklikleri Kaydet"e bas.`;
@@ -1013,8 +1274,16 @@
             const desiredCount = Math.max(1, Math.min(6, Number(document.getElementById("group-count-select").value) || 3));
             const wrap = document.getElementById("group-editor-rows");
             wrap.innerHTML = "";
+
             for (let i = 0; i < desiredCount; i++) {
-                const existing = groups[i] || { name: `${i + 1}. Grup`, peopleCount: 2, membersNote: "", playerTurns: 0, score: 0, streak: 0, active: true };
+                const existing = groups[i] || {
+                    name: `${i + 1}. Grup`,
+                    peopleCount: 2,
+                    membersNote: "",
+                    playerTurns: 0,
+                    score: 0,
+                    active: true
+                };
                 const box = document.createElement("div");
                 box.setAttribute("data-group-editor-card", "1");
                 box.className = "p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 space-y-2.5";
@@ -1029,7 +1298,9 @@
                     <input type="text" id="edit-name-${i}" value="${escapeHtml(existing.name)}" maxlength="24" placeholder="Grup adı"
                         class="w-full min-h-[42px] px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-bold text-sm" />
                     <div class="flex items-center justify-between gap-2">
-                        <label for="edit-people-${i}" class="text-xs font-bold text-slate-700 dark:text-slate-200">Kişi Sayısı (1–9):</label>
+                        <label for="edit-people-${i}" class="text-xs font-bold text-slate-700 dark:text-slate-200">
+                            Kişi Sayısı (1–9):
+                        </label>
                         <input type="number" id="edit-people-${i}" value="${existing.peopleCount || 1}" min="1" max="9" oninput="updateTotalPeopleSummary()"
                             class="w-20 min-h-[38px] px-2.5 py-1 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-bold text-sm text-center" />
                     </div>
@@ -1044,21 +1315,32 @@
         function saveGroupSettings() {
             const desiredCount = Math.max(1, Math.min(6, Number(document.getElementById("group-count-select").value) || 3));
             const updated = [];
+
             for (let i = 0; i < desiredCount; i++) {
-                const prev = groups[i] || { score: 0, streak: 0, playerTurns: 0 };
+                const prev = groups[i] || { score: 0, playerTurns: 0 };
+                const nameVal = document.getElementById(`edit-name-${i}`).value.trim();
+                const peopleVal = Math.max(1, Math.min(9, Number(document.getElementById(`edit-people-${i}`).value) || 1));
+                const noteVal = document.getElementById(`edit-note-${i}`).value.trim();
+                const activeVal = document.getElementById(`edit-active-${i}`).checked;
+
                 updated.push({
-                    name: document.getElementById(`edit-name-${i}`).value.trim() || `${i + 1}. Grup`,
-                    peopleCount: Math.max(1, Math.min(9, Number(document.getElementById(`edit-people-${i}`).value) || 1)),
-                    membersNote: document.getElementById(`edit-note-${i}`).value.trim(),
+                    name: nameVal || `${i + 1}. Grup`,
+                    peopleCount: peopleVal,
+                    membersNote: noteVal,
                     playerTurns: Number(prev.playerTurns) || 0,
                     score: prev.score || 0,
-                    streak: prev.streak || 0,
-                    active: document.getElementById(`edit-active-${i}`).checked
+                    active: activeVal
                 });
             }
+
             groups = updated;
-            if (!groups.some((g) => g.active)) groups[0].active = true;
-            if (!groups[turnIndex] || !groups[turnIndex].active) turnIndex = groups.findIndex((g) => g.active);
+            if (!groups.some((g) => g.active)) {
+                groups[0].active = true;
+            }
+            if (!groups[turnIndex] || !groups[turnIndex].active) {
+                turnIndex = groups.findIndex((g) => g.active);
+            }
+
             document.getElementById("editor-panel").classList.add("hidden");
             renderQuestion();
         }
@@ -1076,7 +1358,9 @@
             const total = groups.length;
             for (let step = 1; step <= total; step++) {
                 const candidate = (fromIdx + step) % total;
-                if (groups[candidate] && groups[candidate].active) return candidate;
+                if (groups[candidate] && groups[candidate].active) {
+                    return candidate;
+                }
             }
             return 0;
         }
@@ -1096,7 +1380,8 @@
             const totalPeople = activeGroupsList.reduce((acc, g) => acc + (g.peopleCount || 1), 0);
 
             document.getElementById("groups-panel-title").textContent = `🏆 Gruplar (${groups.length} Grup)`;
-            document.getElementById("active-groups-badge").textContent = `${activeGroupsList.length} Aktif • ${totalPeople} Kişi`;
+            document.getElementById("active-groups-badge").textContent =
+                `${activeGroupsList.length} Aktif • ${totalPeople} Kişi`;
 
             const colors = [
                 "from-indigo-500 to-blue-600",
@@ -1112,7 +1397,9 @@
                 const isTurn = g.active && idx === turnIndex;
                 const members = getGroupMembersList(g);
                 const nextPlayer = getCurrentPlayerName(g);
-                const rosterText = g.membersNote ? `Kadrosundakiler: ${g.membersNote}` : `${g.peopleCount} kişilik grup`;
+                const rosterText = g.membersNote
+                    ? `Kadrosundakiler: ${g.membersNote}`
+                    : `${g.peopleCount} kişilik grup`;
 
                 const card = document.createElement("div");
                 card.className = `rounded-2xl p-4 border-2 transition-all flex flex-col gap-2.5 ${
@@ -1123,16 +1410,18 @@
                             : "bg-slate-50 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700"
                 }`;
 
-                const memberChips = members.map((m, mIdx) => {
-                    const isNextMember = g.active && m === nextPlayer;
-                    return `<span class="px-2 py-0.5 rounded-lg text-[11px] font-bold ${
-                        isNextMember && isTurn
-                            ? "bg-indigo-600 text-white shadow-sm"
-                            : isNextMember
-                                ? "bg-amber-200 dark:bg-amber-800/80 text-amber-950 dark:text-amber-100"
-                                : "bg-slate-200/80 dark:bg-slate-700/80 text-slate-700 dark:text-slate-200"
-                    }">${mIdx + 1}. ${escapeHtml(m)}</span>`;
-                }).join("");
+                const memberChips = members
+                    .map((m, mIdx) => {
+                        const isNextMember = g.active && m === nextPlayer;
+                        return `<span class="px-2 py-0.5 rounded-lg text-[11px] font-bold ${
+                            isNextMember && isTurn
+                                ? "bg-indigo-600 text-white shadow-sm"
+                                : isNextMember
+                                    ? "bg-amber-200 dark:bg-amber-800/80 text-amber-950 dark:text-amber-100"
+                                    : "bg-slate-200/80 dark:bg-slate-700/80 text-slate-700 dark:text-slate-200"
+                        }">${mIdx + 1}. ${escapeHtml(m)}</span>`;
+                    })
+                    .join("");
 
                 card.innerHTML = `
                     <div class="flex items-center justify-between gap-3">
@@ -1151,9 +1440,7 @@
                         </div>
                         <div class="text-right shrink-0">
                             <div class="text-xl sm:text-2xl font-bold text-emerald-600 dark:text-emerald-400">${g.score}</div>
-                            <div class="text-xs font-bold text-slate-500 dark:text-slate-400">
-                                PUAN${(g.streak || 0) >= 2 ? ` • 🔥${g.streak}` : ""}
-                            </div>
+                            <div class="text-xs font-bold text-slate-500 dark:text-slate-400">PUAN</div>
                         </div>
                     </div>
 
@@ -1161,7 +1448,9 @@
                         <div class="pt-2 border-t border-slate-200/90 dark:border-slate-700/90 flex flex-col gap-1.5">
                             <div class="flex items-center justify-between gap-2 text-xs">
                                 <span class="font-bold ${
-                                    isTurn ? "text-indigo-700 dark:text-cyan-300" : "text-slate-600 dark:text-slate-300"
+                                    isTurn
+                                        ? "text-indigo-700 dark:text-cyan-300"
+                                        : "text-slate-600 dark:text-slate-300"
                                 }">
                                     ${isTurn ? "🎯 Şu An Sıra:" : "⏳ Gruptaki Sıra:"} <strong>${escapeHtml(nextPlayer)}</strong>
                                 </span>
@@ -1186,19 +1475,13 @@
         }
 
         function renderQuestion() {
-            if (!activeDeck.length) buildShuffledDeck();
+            if (!activeDeck.length) {
+                buildShuffledDeck();
+            }
 
             answered = false;
             fiftyUsed = false;
-            hintUsed = false;
-            shieldActive = false;
-
             document.getElementById("fifty-btn").disabled = false;
-            document.getElementById("hint-btn").disabled = false;
-            document.getElementById("shield-btn").disabled = false;
-            document.getElementById("shield-btn").textContent = "🛡️ Kalkan";
-            document.getElementById("hint-box").classList.add("hidden");
-            document.getElementById("hint-box").textContent = "";
             document.getElementById("next-btn").classList.add("hidden");
 
             const fb = document.getElementById("feedback-banner");
@@ -1214,16 +1497,10 @@
             const currentPlayer = getCurrentPlayerName(activeGroup);
             const item = activeDeck[questionIndex % activeDeck.length];
             const displayNum = (questionIndex % activeDeck.length) + 1;
-            const stage = getCurrentStageInfo();
-            const pct = Math.max(5, Math.round((displayNum / activeDeck.length) * 100));
-
-            document.getElementById("stage-label").textContent = `🚀 ${stage.title} (${stage.mult}x Puan)`;
-            document.getElementById("stage-progress-bar").style.width = `${pct}%`;
-            document.getElementById("marathon-clock").textContent = `🕰️ Geçen Süre: ${formatClock(marathonElapsedSec)}`;
 
             document.getElementById("current-turn-banner").textContent = gameMode === "group"
                 ? `Sıra: ${activeGroup.name} • ${currentPlayer}`
-                : "Mod: Tek Kişi Maraton";
+                : "Mod: Tek Kişi";
             document.getElementById("question-category").textContent = item.category;
             document.getElementById("question-counter").textContent = `Soru ${displayNum} / ${activeDeck.length}`;
             document.getElementById("question-text").textContent = item.q;
@@ -1243,8 +1520,11 @@
                 optsBox.appendChild(btn);
             });
 
-            if (gameMode === "group") renderGroupsStack();
-            else renderSoloStats();
+            if (gameMode === "group") {
+                renderGroupsStack();
+            } else {
+                renderSoloStats();
+            }
 
             startQuestionTimer();
         }
@@ -1260,40 +1540,26 @@
             const fb = document.getElementById("feedback-banner");
             fb.classList.remove("hidden");
 
-            const stage = getCurrentStageInfo();
             const isLastInSet = ((questionIndex + 1) % activeDeck.length) === 0;
 
             if (selectedIdx === item.ans) {
-                let streakNow = 0;
                 if (gameMode === "group") {
-                    activeGroup.streak = (activeGroup.streak || 0) + 1;
-                    streakNow = activeGroup.streak;
+                    activeGroup.score += 20;
                 } else {
+                    soloScore += 20;
                     soloStreak += 1;
                     if (soloStreak > soloBestStreak) soloBestStreak = soloStreak;
-                    streakNow = soloStreak;
                 }
-
-                const comboBonus = Math.min(20, (streakNow - 1) * 5);
-                const earned = Math.round((20 + comboBonus) * stage.mult);
-
-                if (gameMode === "group") activeGroup.score += earned;
-                else soloScore += earned;
-
                 btn.className = "option-btn min-h-[66px] px-4 py-3.5 rounded-2xl bg-emerald-500 border-2 border-emerald-600 text-white font-bold text-lg sm:text-xl shadow";
                 setScaleAngle(0);
                 fb.className = "mt-4 p-4 rounded-2xl font-bold text-base sm:text-lg bg-emerald-100 dark:bg-emerald-950/80 text-emerald-900 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-700 animate-pop";
                 fb.textContent = gameMode === "group"
-                    ? `✓ Doğru! ${currentPlayer} (${activeGroup.name}) +${earned} puan kazandı (🔥${streakNow} seri) — ${item.tip}`
-                    : `✓ Doğru! +${earned} puan ve 🔥${streakNow}. seri — ${item.tip}`;
+                    ? `✓ Doğru! ${currentPlayer} (${activeGroup.name}) +20 puan kazandı — ${item.tip}`
+                    : `✓ Doğru! +20 puan ve ${soloStreak}. seri — ${item.tip}`;
             } else {
-                const shieldedText = shieldActive ? " (🛡️ Kalkan serini korudu!)" : "";
-                if (!shieldActive) {
-                    if (gameMode === "group") activeGroup.streak = 0;
-                    else soloStreak = 0;
+                if (gameMode === "solo") {
+                    soloStreak = 0;
                 }
-                shieldActive = false;
-
                 btn.className = "option-btn min-h-[66px] px-4 py-3.5 rounded-2xl bg-rose-500 border-2 border-rose-600 text-white font-bold text-lg sm:text-xl shadow";
                 const rightBtn = allBtns.find((b) => Number(b.dataset.idx) === item.ans);
                 if (rightBtn) {
@@ -1301,21 +1567,25 @@
                 }
                 setScaleAngle(item.tilt);
                 fb.className = "mt-4 p-4 rounded-2xl font-bold text-base sm:text-lg bg-rose-100 dark:bg-rose-950/80 text-rose-900 dark:text-rose-200 border border-rose-300 dark:border-rose-700 animate-pop";
-                fb.textContent = `✕ Yanlış oldu.${shieldedText} Doğru cevap: ${item.opts[item.ans]} — ${item.tip}`;
+                fb.textContent = `✕ Yanlış oldu. Doğru cevap: ${item.opts[item.ans]} — ${item.tip}`;
             }
 
             const nextBtn = document.getElementById("next-btn");
-            nextBtn.textContent = isLastInSet ? "Yeni Karışık Maraton Başlat 🔀" : "Sonraki Soru →";
+            nextBtn.textContent = isLastInSet ? "Yeni Karışık Tur Başlat 🔀" : "Sonraki Soru →";
             nextBtn.classList.remove("hidden");
 
-            if (gameMode === "group") renderGroupsStack();
-            else renderSoloStats();
+            if (gameMode === "group") {
+                renderGroupsStack();
+            } else {
+                renderSoloStats();
+            }
         }
 
         function applyFiftyJoker() {
             if (answered || fiftyUsed) return;
             fiftyUsed = true;
             document.getElementById("fifty-btn").disabled = true;
+
             const item = activeDeck[questionIndex % activeDeck.length];
             const wrongBtns = Array.from(document.querySelectorAll(".option-btn")).filter((b) => Number(b.dataset.idx) !== item.ans);
             wrongBtns.slice(0, 2).forEach((b) => {
@@ -1324,29 +1594,13 @@
             });
         }
 
-        function applyHintJoker() {
-            if (answered || hintUsed) return;
-            hintUsed = true;
-            document.getElementById("hint-btn").disabled = true;
-            const item = activeDeck[questionIndex % activeDeck.length];
-            const box = document.getElementById("hint-box");
-            box.textContent = `💡 İpucu: ${item.hint}`;
-            box.classList.remove("hidden");
-        }
-
-        function toggleShieldJoker() {
-            if (answered || shieldActive) return;
-            shieldActive = true;
-            const btn = document.getElementById("shield-btn");
-            btn.disabled = true;
-            btn.textContent = "🛡️ Kalkan Aktif";
-        }
-
         function goNextQuestion() {
             const wasLast = ((questionIndex + 1) % activeDeck.length) === 0;
-            if (wasLast) buildShuffledDeck();
-            else questionIndex++;
-
+            if (wasLast) {
+                buildShuffledDeck();
+            } else {
+                questionIndex++;
+            }
             if (gameMode === "group") {
                 const nextIdx = getNextActiveIndex(turnIndex);
                 if (nextIdx !== turnIndex && groups[nextIdx]) {
@@ -1359,8 +1613,6 @@
 
         function passTurn() {
             if (gameMode === "group") {
-                const activeGroup = groups[turnIndex];
-                if (activeGroup) activeGroup.streak = 0;
                 const nextIdx = getNextActiveIndex(turnIndex);
                 if (nextIdx !== turnIndex && groups[nextIdx]) {
                     advanceGroupPlayerTurn(groups[nextIdx]);
@@ -1376,13 +1628,11 @@
         function resetAllScores() {
             groups.forEach((g) => {
                 g.score = 0;
-                g.streak = 0;
                 g.playerTurns = 0;
             });
             soloScore = 0;
             soloStreak = 0;
             soloBestStreak = 0;
-            marathonElapsedSec = 0;
             turnIndex = groups.findIndex((g) => g.active);
             if (turnIndex === -1) turnIndex = 0;
             buildShuffledDeck();
