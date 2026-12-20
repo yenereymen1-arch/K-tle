@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kütle Ustası - 30+ Dakika Maraton &amp; Grup Tahta Oyunu</title>
+    <title>Kütle Ustası - Grup &amp; Bireysel Tahta Oyunu</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <script>
@@ -75,12 +75,9 @@
                     <h1 class="text-xl sm:text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 dark:from-cyan-400 dark:via-purple-400 dark:to-pink-400">
                         Kütle Ustası
                     </h1>
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-300/90 text-slate-950">
-                        30+ DK MARATON
-                    </span>
                 </div>
                 <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium">
-                    5. Sınıf Matematik • Ton (t), Kilogram (kg), Gram (g), Miligram (mg) • 4 Aşamalı Uzun Macera
+                    5. Sınıf Matematik • Ton (t), Kilogram (kg), Gram (g), Miligram (mg)
                 </p>
             </div>
 
@@ -100,19 +97,19 @@
             </div>
         </header>
 
-        <!-- ANA EKRAN: UZUN MARATON, SORU SAYISI, SÜRE VE MOD SEÇİMİ -->
+        <!-- ANA EKRAN: ZORLUK, SORU SAYISI, SÜRE VE MOD SEÇİMİ -->
         <section id="mode-select-screen" class="glass-card rounded-3xl shadow-xl p-6 sm:p-10 text-center animate-pop">
             <h2 class="text-2xl sm:text-4xl font-bold text-indigo-700 dark:text-cyan-400 mb-2">
-                30+ Dakikalık Kütle Macerasına Hazır Mısın?
+                Kütle Ustası'na Hoş Geldin!
             </h2>
             <p class="text-sm sm:text-lg text-slate-600 dark:text-slate-300 max-w-3xl mx-auto mb-6">
-                4 aşamalı <strong>Büyük Maraton</strong> varsayılan olarak <strong>40 karışık soru</strong> (~30–40 dakika) sunar; istersen soru sayısını (1–50), zorluğu ve soru başı süreyi (1–60 sn veya Süresiz) dilediğin gibi ayarla!
+                Zorluğu, soru sayısını (1–50 arası istediğin sayı) ve soru başı süreyi (1–60 sn veya Süresiz) ayarla, hemen başla!
             </p>
 
             <div class="max-w-5xl mx-auto mb-7 p-4 sm:p-5 rounded-3xl bg-indigo-50/90 dark:bg-slate-800/80 border-2 border-indigo-200 dark:border-slate-700 grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
                 <div>
                     <div class="text-xs sm:text-sm font-bold uppercase tracking-wide text-indigo-700 dark:text-cyan-300 mb-2">
-                        🎯 Başlangıç Zorluğu
+                        🎯 Zorluk Seviyesi
                     </div>
                     <div class="grid grid-cols-3 gap-2">
                         <button type="button" data-diff="easy" onclick="selectDifficulty('easy')" class="diff-choice min-h-[48px] px-3 py-2 rounded-2xl font-bold text-sm border-2 transition active:scale-95">
@@ -129,21 +126,21 @@
 
                 <div>
                     <label for="question-count-input" class="block text-xs sm:text-sm font-bold uppercase tracking-wide text-indigo-700 dark:text-cyan-300 mb-2">
-                        🔢 Maraton Soru Sayısı (1–50)
+                        🔢 Soru Sayısı (1–50)
                     </label>
                     <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" onclick="setQuestionCount(10)" class="qcount-preset min-h-[44px] px-2.5 py-1.5 rounded-2xl font-bold text-xs sm:text-sm border-2 transition active:scale-95">10</button>
                         <button type="button" onclick="setQuestionCount(20)" class="qcount-preset min-h-[44px] px-2.5 py-1.5 rounded-2xl font-bold text-xs sm:text-sm border-2 transition active:scale-95">20</button>
                         <button type="button" onclick="setQuestionCount(30)" class="qcount-preset min-h-[44px] px-2.5 py-1.5 rounded-2xl font-bold text-xs sm:text-sm border-2 transition active:scale-95">30</button>
-                        <button type="button" onclick="setQuestionCount(40)" class="qcount-preset min-h-[44px] px-2.5 py-1.5 rounded-2xl font-bold text-xs sm:text-sm border-2 transition active:scale-95">40</button>
                         <button type="button" onclick="setQuestionCount(50)" class="qcount-preset min-h-[44px] px-2.5 py-1.5 rounded-2xl font-bold text-xs sm:text-sm border-2 transition active:scale-95">50</button>
-                        <input id="question-count-input" type="number" min="1" max="50" value="40" onchange="onCustomQuestionCountChange()"
+                        <input id="question-count-input" type="number" min="1" max="50" value="30" oninput="onCustomQuestionCountChange()"
                             class="w-16 min-h-[44px] px-2 py-1.5 rounded-2xl border-2 border-indigo-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-bold text-center text-sm" />
                     </div>
                 </div>
 
                 <div>
                     <div class="text-xs sm:text-sm font-bold uppercase tracking-wide text-indigo-700 dark:text-cyan-300 mb-2">
-                        ⏱️ Soru Başı Süre (En Fazla 60 sn)
+                        ⏱️ Soru Başı Süre (1–60 sn)
                     </div>
                     <div class="grid grid-cols-2 gap-2 mb-2">
                         <button type="button" id="timer-off-btn" onclick="setTimerEnabled(false)" class="min-h-[40px] px-3 py-1.5 rounded-2xl font-bold text-xs sm:text-sm border-2 transition active:scale-95">
@@ -158,7 +155,7 @@
                         <button type="button" onclick="setTimerSeconds(30)" class="tsec-preset min-h-[38px] px-2 py-1 rounded-xl font-bold text-xs border-2 transition active:scale-95">30 sn</button>
                         <button type="button" onclick="setTimerSeconds(45)" class="tsec-preset min-h-[38px] px-2 py-1 rounded-xl font-bold text-xs border-2 transition active:scale-95">45 sn</button>
                         <button type="button" onclick="setTimerSeconds(60)" class="tsec-preset min-h-[38px] px-2 py-1 rounded-xl font-bold text-xs border-2 transition active:scale-95">60 sn</button>
-                        <input id="timer-seconds-input" type="number" min="1" max="60" value="45" onchange="onCustomTimerSecondsChange()" aria-label="Süre Saniye (1-60)"
+                        <input id="timer-seconds-input" type="number" min="1" max="60" value="45" oninput="onCustomTimerSecondsChange()" aria-label="Süre Saniye (1-60)"
                             class="w-16 min-h-[38px] px-2 py-1 rounded-xl border-2 border-indigo-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-bold text-center text-xs" />
                     </div>
                 </div>
@@ -167,17 +164,17 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
                 <button type="button" onclick="startGameMode('solo')" class="group min-h-[160px] p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white shadow-xl transition transform hover:-translate-y-0.5 active:scale-95 flex flex-col items-center justify-center gap-2 text-center">
                     <span class="text-4xl sm:text-5xl">🧑‍🎓</span>
-                    <span class="text-2xl sm:text-3xl font-bold">Tek Kişi Maraton</span>
+                    <span class="text-2xl sm:text-3xl font-bold">Tek Kişi Oyna</span>
                     <span class="text-xs sm:text-sm font-medium text-emerald-50">
-                        Kombo serisi, aşama ödülleri ve 4 aşamalı uzun soru yolculuğu
+                        Bireysel puan, doğru serisi ve istediğin sayıda soru
                     </span>
                 </button>
 
                 <button type="button" onclick="startGameMode('group')" class="group min-h-[160px] p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-700 hover:via-purple-700 hover:to-pink-700 text-white shadow-xl transition transform hover:-translate-y-0.5 active:scale-95 flex flex-col items-center justify-center gap-2 text-center">
                     <span class="text-4xl sm:text-5xl">👥</span>
-                    <span class="text-2xl sm:text-3xl font-bold">Grup Maratonu Başlat</span>
+                    <span class="text-2xl sm:text-3xl font-bold">Gruplu Oyna</span>
                     <span class="text-xs sm:text-sm font-medium text-indigo-50">
-                        Gruplar arası geçişte sıradaki oyuncu ilerler, finalde çifte puan heyecanı!
+                        Önce tüm grupların 1. oyuncuları, sonra 2. oyuncuları sırayla yarışır
                     </span>
                 </button>
             </div>
@@ -349,21 +346,6 @@
             <!-- SOL / ANA SORU PANELİ -->
             <main class="lg:col-span-2 glass-card rounded-3xl shadow-xl p-4 sm:p-6 flex flex-col justify-between">
                 <div>
-                    <!-- Aşama & Maraton Süresi Çubuğu -->
-                    <div class="mb-4 p-3 rounded-2xl bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 dark:from-slate-800/90 dark:via-indigo-950/70 dark:to-purple-950/70 border border-indigo-200/80 dark:border-slate-700">
-                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold mb-1.5">
-                            <span id="stage-label" class="text-indigo-800 dark:text-cyan-300">
-                                🚀 1. Aşama: Birim Çarşısı (1x Puan)
-                            </span>
-                            <span id="marathon-clock" class="px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
-                                🕰️ Geçen Süre: 00:00
-                            </span>
-                        </div>
-                        <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
-                            <div id="stage-progress-bar" class="h-full rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 transition-all duration-300" style="width: 5%;"></div>
-                        </div>
-                    </div>
-
                     <!-- Sıra, Zorluk, Süre ve Soru Bilgisi -->
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200 dark:border-slate-700">
                         <div id="current-turn-banner" class="px-4 py-2 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-base sm:text-xl shadow">
@@ -378,31 +360,21 @@
                                 <option value="off">♾️ Süresiz</option>
                                 <option value="on">⏳ Süreli</option>
                             </select>
-                            <select id="play-timer-sec-select" onchange="onPlayTimerChanged()" aria-label="Oyun İçi Süre Saniyesi"
-                                class="min-h-[38px] px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold text-xs sm:text-sm">
-                                <option value="15">15 sn</option>
-                                <option value="30">30 sn</option>
-                                <option value="45" selected>45 sn</option>
-                                <option value="60">60 sn</option>
-                            </select>
+                            <input id="play-timer-sec-input" type="number" min="1" max="60" value="45" oninput="onPlayTimerInputChanged()" aria-label="Oyun İçi Süre Saniyesi"
+                                class="w-16 min-h-[38px] px-2 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold text-center text-xs sm:text-sm" />
                             <select id="play-diff-select" onchange="onPlaySettingsChanged()" aria-label="Oyun İçi Zorluk"
                                 class="min-h-[38px] px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold text-xs sm:text-sm">
                                 <option value="easy">🌱 Kolay</option>
                                 <option value="medium">⚡ Orta</option>
                                 <option value="hard">🔥 Zor</option>
                             </select>
-                            <select id="play-count-select" onchange="onPlaySettingsChanged()" aria-label="Oyun İçi Soru Sayısı"
-                                class="min-h-[38px] px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold text-xs sm:text-sm">
-                                <option value="20">20 Soru</option>
-                                <option value="30">30 Soru</option>
-                                <option value="40" selected>40 Soru</option>
-                                <option value="50">50 Soru</option>
-                            </select>
+                            <input id="play-count-input" type="number" min="1" max="50" value="30" oninput="onPlayCountInputChanged()" aria-label="Oyun İçi Soru Sayısı"
+                                class="w-16 min-h-[38px] px-2 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold text-center text-xs sm:text-sm" />
                             <span id="question-category" class="px-3 py-1.5 rounded-xl bg-indigo-100 dark:bg-indigo-900/70 text-indigo-800 dark:text-indigo-200 font-bold text-xs sm:text-sm">
                                 Birim Dönüştürme
                             </span>
                             <span id="question-counter" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-xs sm:text-sm">
-                                Soru 1 / 40
+                                Soru 1 / 30
                             </span>
                         </div>
                     </div>
@@ -497,14 +469,14 @@
                             🏅 Bireysel Skor
                         </h2>
                         <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 dark:bg-indigo-900/60 text-indigo-800 dark:text-indigo-200">
-                            Maraton Modu
+                            Tek Kişi
                         </span>
                     </div>
 
                     <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border-2 border-emerald-400/70 flex items-center justify-between">
                         <div>
                             <div class="text-xs font-bold uppercase text-emerald-800 dark:text-emerald-300">Toplam Puan</div>
-                            <div class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Seri bonusu + Aşama çarpanı</div>
+                            <div class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">+20 puan ve seri bonusu</div>
                         </div>
                         <div id="solo-score-value" class="text-3xl font-bold text-emerald-600 dark:text-emerald-400">0</div>
                     </div>
@@ -519,7 +491,7 @@
                 </div>
 
                 <div id="mode-helper-note" class="mt-4 p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-xs sm:text-sm font-medium text-amber-950 dark:text-amber-200">
-                    💡 Her gruptan sırayla 1. oyuncular oynar; tüm aktif grupların 1. oyuncuları bitince 2. oyunculara geçilir.
+                    💡 Önce tüm grupların <strong>1. oyuncuları</strong> sırayla yarışır; tur bitince <strong>2. oyunculara</strong> geçilir.
                 </div>
             </aside>
         </div>
@@ -573,14 +545,12 @@
 
         let gameMode = "group";
         let currentDifficulty = "medium";
-        let targetQuestionCount = 40;
+        let targetQuestionCount = 30;
         let timerEnabled = false;
         let timerSeconds = 45;
         let remainingSeconds = 45;
         let timerIntervalId = null;
 
-        let marathonElapsedSec = 0;
-        let marathonClockId = null;
         let activeDeck = [];
 
         let soloScore = 0;
@@ -595,36 +565,16 @@
         let hintUsed = false;
         let shieldActive = false;
 
-        function formatClock(sec) {
-            const m = Math.floor(sec / 60);
-            const s = sec % 60;
-            return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+        function clampQuestionCount(val) {
+            const n = Number(val);
+            if (!Number.isFinite(n) || n < 1) return 1;
+            return Math.min(50, Math.round(n));
         }
 
-        function startMarathonClock() {
-            if (marathonClockId !== null) return;
-            marathonClockId = setInterval(() => {
-                marathonElapsedSec += 1;
-                const el = document.getElementById("marathon-clock");
-                if (el) {
-                    el.textContent = `🕰️ Geçen Süre: ${formatClock(marathonElapsedSec)}`;
-                }
-            }, 1000);
-        }
-
-        function getCurrentStageInfo() {
-            const total = Math.max(1, activeDeck.length || targetQuestionCount);
-            const ratio = ((questionIndex % total) + 1) / total;
-            if (ratio <= 0.25) {
-                return { stageNum: 1, title: "1. Aşama: Birim Çarşısı", mult: 1 };
-            }
-            if (ratio <= 0.5) {
-                return { stageNum: 2, title: "2. Aşama: Denge Ustalığı", mult: 1.25 };
-            }
-            if (ratio <= 0.75) {
-                return { stageNum: 3, title: "3. Aşama: Kargo Merkezi", mult: 1.5 };
-            }
-            return { stageNum: 4, title: "4. Aşama: Büyük Final 🔥", mult: 2 };
+        function clampTimerSeconds(val) {
+            const n = Number(val);
+            if (!Number.isFinite(n) || n < 1) return 1;
+            return Math.min(60, Math.round(n));
         }
 
         function clearQuestionTimer() {
@@ -655,7 +605,7 @@
                 updateTimerBadgeUI();
                 return;
             }
-            remainingSeconds = Math.max(1, Math.min(60, Number(timerSeconds) || 45));
+            remainingSeconds = clampTimerSeconds(timerSeconds);
             updateTimerBadgeUI();
 
             timerIntervalId = setInterval(() => {
@@ -701,7 +651,7 @@
 
             const isLastInSet = ((questionIndex + 1) % activeDeck.length) === 0;
             const nextBtn = document.getElementById("next-btn");
-            nextBtn.textContent = isLastInSet ? "Yeni Karışık Maraton Başlat 🔀" : "Sonraki Soru →";
+            nextBtn.textContent = isLastInSet ? "Yeni Karışık Sorularla Başla 🔀" : "Sonraki Soru →";
             nextBtn.classList.remove("hidden");
         }
 
@@ -710,6 +660,7 @@
             const onBtn = document.getElementById("timer-on-btn");
             const controls = document.getElementById("start-timer-controls");
             const inputEl = document.getElementById("timer-seconds-input");
+            const playSecInput = document.getElementById("play-timer-sec-input");
 
             if (offBtn && onBtn) {
                 offBtn.className = !timerEnabled
@@ -720,12 +671,9 @@
                     : "min-h-[40px] px-3 py-1.5 rounded-2xl font-bold text-xs sm:text-sm border-2 border-indigo-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 transition active:scale-95";
             }
 
-            if (controls) {
-                controls.classList.toggle("opacity-50", !timerEnabled);
-            }
-            if (inputEl) {
-                inputEl.value = String(timerSeconds);
-            }
+            if (controls) controls.classList.toggle("opacity-50", !timerEnabled);
+            if (inputEl && document.activeElement !== inputEl) inputEl.value = String(timerSeconds);
+            if (playSecInput && document.activeElement !== playSecInput) playSecInput.value = String(timerSeconds);
 
             document.querySelectorAll(".tsec-preset").forEach((btn) => {
                 const val = Number(btn.textContent.replace(/\D/g, ""));
@@ -737,10 +685,6 @@
 
             const playModeSel = document.getElementById("play-timer-mode-select");
             if (playModeSel) playModeSel.value = timerEnabled ? "on" : "off";
-            const playSecSel = document.getElementById("play-timer-sec-select");
-            if (playSecSel && [15, 30, 45, 60].includes(timerSeconds)) {
-                playSecSel.value = String(timerSeconds);
-            }
             updateTimerBadgeUI();
         }
 
@@ -750,22 +694,30 @@
         }
 
         function setTimerSeconds(sec) {
-            timerSeconds = Math.max(1, Math.min(60, Number(sec) || 45));
+            timerSeconds = clampTimerSeconds(sec);
             timerEnabled = true;
             syncTimerUI();
         }
 
         function onCustomTimerSecondsChange() {
-            const val = Number(document.getElementById("timer-seconds-input").value);
-            timerSeconds = Math.max(1, Math.min(60, val || 45));
+            const raw = document.getElementById("timer-seconds-input").value;
+            if (raw === "") return;
+            timerSeconds = clampTimerSeconds(raw);
             syncTimerUI();
         }
 
         function onPlayTimerChanged() {
             const modeVal = document.getElementById("play-timer-mode-select").value;
-            const secVal = Math.max(1, Math.min(60, Number(document.getElementById("play-timer-sec-select").value) || 45));
             timerEnabled = modeVal === "on";
-            timerSeconds = secVal;
+            syncTimerUI();
+            if (!answered) startQuestionTimer();
+        }
+
+        function onPlayTimerInputChanged() {
+            const raw = document.getElementById("play-timer-sec-input").value;
+            if (raw === "") return;
+            timerSeconds = clampTimerSeconds(raw);
+            timerEnabled = true;
             syncTimerUI();
             if (!answered) startQuestionTimer();
         }
@@ -793,9 +745,6 @@
         function rotateGroupTurnOrder() {
             const currentGroup = groups[turnIndex];
             const nextIdx = getNextActiveIndex(turnIndex);
-
-            // Aktif gruptan sonraki gruba geçerken bir tur tamamlandığında,
-            // bir sonraki turda sıradaki oyuncuya geçmek için mevcut grubun sırasını bir adım ilerlet.
             if (currentGroup && currentGroup.active && nextIdx !== turnIndex) {
                 advanceGroupPlayerTurn(currentGroup);
             }
@@ -857,11 +806,10 @@
 
         function syncQuestionCountUI() {
             const inputEl = document.getElementById("question-count-input");
-            if (inputEl) inputEl.value = String(targetQuestionCount);
-            const playCount = document.getElementById("play-count-select");
-            if (playCount && [20, 30, 40, 50].includes(targetQuestionCount)) {
-                playCount.value = String(targetQuestionCount);
-            }
+            const playCountInput = document.getElementById("play-count-input");
+            if (inputEl && document.activeElement !== inputEl) inputEl.value = String(targetQuestionCount);
+            if (playCountInput && document.activeElement !== playCountInput) playCountInput.value = String(targetQuestionCount);
+
             document.querySelectorAll(".qcount-preset").forEach((btn) => {
                 const val = Number(btn.textContent);
                 const active = val === targetQuestionCount;
@@ -877,21 +825,29 @@
         }
 
         function setQuestionCount(num) {
-            targetQuestionCount = Math.max(1, Math.min(50, Number(num) || 40));
+            targetQuestionCount = clampQuestionCount(num);
             syncQuestionCountUI();
         }
 
         function onCustomQuestionCountChange() {
-            const val = Number(document.getElementById("question-count-input").value);
-            targetQuestionCount = Math.max(1, Math.min(50, val || 40));
+            const raw = document.getElementById("question-count-input").value;
+            if (raw === "") return;
+            targetQuestionCount = clampQuestionCount(raw);
             syncQuestionCountUI();
+        }
+
+        function onPlayCountInputChanged() {
+            const raw = document.getElementById("play-count-input").value;
+            if (raw === "") return;
+            targetQuestionCount = clampQuestionCount(raw);
+            syncQuestionCountUI();
+            buildShuffledDeck();
+            renderQuestion();
         }
 
         function onPlaySettingsChanged() {
             currentDifficulty = document.getElementById("play-diff-select").value;
-            targetQuestionCount = Math.max(1, Math.min(50, Number(document.getElementById("play-count-select").value) || 40));
             syncDifficultyUI();
-            syncQuestionCountUI();
             buildShuffledDeck();
             renderQuestion();
         }
@@ -902,11 +858,13 @@
         }
 
         function startGameMode(mode) {
-            onCustomQuestionCountChange();
-            onCustomTimerSecondsChange();
+            const qInputVal = document.getElementById("question-count-input").value;
+            if (qInputVal !== "") targetQuestionCount = clampQuestionCount(qInputVal);
+
+            const tInputVal = document.getElementById("timer-seconds-input").value;
+            if (tInputVal !== "") timerSeconds = clampTimerSeconds(tInputVal);
+
             gameMode = mode;
-            marathonElapsedSec = 0;
-            startMarathonClock();
             buildShuffledDeck();
 
             document.getElementById("mode-select-screen").classList.add("hidden");
@@ -917,8 +875,8 @@
             document.getElementById("group-sidebar").classList.toggle("hidden", !isGroup);
             document.getElementById("solo-sidebar").classList.toggle("hidden", isGroup);
             document.getElementById("mode-helper-note").innerHTML = isGroup
-                ? "💡 Önce tüm grupların <strong>1. oyuncuları</strong> sırayla yarışır; tur tamamlanınca <strong>2. oyunculara</strong> geçilir."
-                : "💡 Maratonda doğru serini koru, aşama çarpanlarıyla puanını katla ve takılırsan <strong>50/50</strong>, <strong>İpucu</strong> veya <strong>Kalkan</strong> kullan.";
+                ? "💡 Önce tüm grupların <strong>1. oyuncuları</strong> sırayla yarışır; tur bitince <strong>2. oyunculara</strong> geçilir."
+                : "💡 Her doğru cevap <strong>+20 puan</strong> ve seri bonusu kazandırır. Takılırsan <strong>50/50</strong>, <strong>İpucu</strong> veya <strong>Kalkan</strong> kullan.";
 
             if (!isGroup) document.getElementById("editor-panel").classList.add("hidden");
             syncDifficultyUI();
@@ -1226,16 +1184,10 @@
             const currentPlayer = getCurrentPlayerName(activeGroup);
             const item = activeDeck[questionIndex % activeDeck.length];
             const displayNum = (questionIndex % activeDeck.length) + 1;
-            const stage = getCurrentStageInfo();
-            const pct = Math.max(5, Math.round((displayNum / activeDeck.length) * 100));
-
-            document.getElementById("stage-label").textContent = `🚀 ${stage.title} (${stage.mult}x Puan)`;
-            document.getElementById("stage-progress-bar").style.width = `${pct}%`;
-            document.getElementById("marathon-clock").textContent = `🕰️ Geçen Süre: ${formatClock(marathonElapsedSec)}`;
 
             document.getElementById("current-turn-banner").textContent = gameMode === "group"
                 ? `Sıra: ${activeGroup.name} • ${currentPlayer}`
-                : "Mod: Tek Kişi Maraton";
+                : "Mod: Tek Kişi";
             document.getElementById("question-category").textContent = item.category;
             document.getElementById("question-counter").textContent = `Soru ${displayNum} / ${activeDeck.length}`;
             document.getElementById("question-text").textContent = item.q;
@@ -1272,7 +1224,6 @@
             const fb = document.getElementById("feedback-banner");
             fb.classList.remove("hidden");
 
-            const stage = getCurrentStageInfo();
             const isLastInSet = ((questionIndex + 1) % activeDeck.length) === 0;
 
             if (selectedIdx === item.ans) {
@@ -1287,7 +1238,7 @@
                 }
 
                 const comboBonus = Math.min(20, (streakNow - 1) * 5);
-                const earned = Math.round((20 + comboBonus) * stage.mult);
+                const earned = 20 + comboBonus;
 
                 if (gameMode === "group") activeGroup.score += earned;
                 else soloScore += earned;
@@ -1317,7 +1268,7 @@
             }
 
             const nextBtn = document.getElementById("next-btn");
-            nextBtn.textContent = isLastInSet ? "Yeni Karışık Maraton Başlat 🔀" : "Sonraki Soru →";
+            nextBtn.textContent = isLastInSet ? "Yeni Karışık Sorularla Başla 🔀" : "Sonraki Soru →";
             nextBtn.classList.remove("hidden");
 
             if (gameMode === "group") renderGroupsStack();
@@ -1386,7 +1337,6 @@
             soloScore = 0;
             soloStreak = 0;
             soloBestStreak = 0;
-            marathonElapsedSec = 0;
             turnIndex = groups.findIndex((g) => g.active);
             if (turnIndex === -1) turnIndex = 0;
             buildShuffledDeck();
