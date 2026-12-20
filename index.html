@@ -103,7 +103,7 @@
                 Nasıl Oynamak İstersin?
             </h2>
             <p class="text-sm sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-6">
-                <strong>Kolay</strong>, <strong>Orta</strong> veya <strong>Zor</strong> seviyeyi ve kaç soru sorulacağını seç; sorular her oyunda karışık gelsin!
+                <strong>Kolay</strong>, <strong>Orta</strong> veya <strong>Zor</strong> seviyeyi ve kaç soru sorulacağını (1–50) seç; sorular her oyunda karışık gelsin!
             </p>
 
             <!-- Zorluk ve Soru Sayısı Seçim Kutusu -->
@@ -127,14 +127,16 @@
 
                 <div>
                     <label for="question-count-input" class="block text-xs sm:text-sm font-bold uppercase tracking-wide text-indigo-700 dark:text-cyan-300 mb-2">
-                        🔢 Soru Sayısı (1–30)
+                        🔢 Soru Sayısı (1–50)
                     </label>
                     <div class="flex flex-wrap items-center gap-2">
-                        <button type="button" onclick="setQuestionCount(5)" class="qcount-preset min-h-[48px] px-3.5 py-2 rounded-2xl font-bold text-sm border-2 transition active:scale-95">5</button>
-                        <button type="button" onclick="setQuestionCount(10)" class="qcount-preset min-h-[48px] px-3.5 py-2 rounded-2xl font-bold text-sm border-2 transition active:scale-95">10</button>
-                        <button type="button" onclick="setQuestionCount(15)" class="qcount-preset min-h-[48px] px-3.5 py-2 rounded-2xl font-bold text-sm border-2 transition active:scale-95">15</button>
-                        <input id="question-count-input" type="number" min="1" max="30" value="10" onchange="onCustomQuestionCountChange()"
-                            class="w-24 min-h-[48px] px-3 py-2 rounded-2xl border-2 border-indigo-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-bold text-center text-base" />
+                        <button type="button" onclick="setQuestionCount(10)" class="qcount-preset min-h-[48px] px-3 py-2 rounded-2xl font-bold text-sm border-2 transition active:scale-95">10</button>
+                        <button type="button" onclick="setQuestionCount(20)" class="qcount-preset min-h-[48px] px-3 py-2 rounded-2xl font-bold text-sm border-2 transition active:scale-95">20</button>
+                        <button type="button" onclick="setQuestionCount(30)" class="qcount-preset min-h-[48px] px-3 py-2 rounded-2xl font-bold text-sm border-2 transition active:scale-95">30</button>
+                        <button type="button" onclick="setQuestionCount(40)" class="qcount-preset min-h-[48px] px-3 py-2 rounded-2xl font-bold text-sm border-2 transition active:scale-95">40</button>
+                        <button type="button" onclick="setQuestionCount(50)" class="qcount-preset min-h-[48px] px-3 py-2 rounded-2xl font-bold text-sm border-2 transition active:scale-95">50</button>
+                        <input id="question-count-input" type="number" min="1" max="50" value="10" onchange="onCustomQuestionCountChange()"
+                            class="w-20 min-h-[48px] px-2.5 py-2 rounded-2xl border-2 border-indigo-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-bold text-center text-base" />
                     </div>
                 </div>
             </div>
@@ -338,10 +340,11 @@
                             </select>
                             <select id="play-count-select" onchange="onPlaySettingsChanged()" aria-label="Oyun İçi Soru Sayısı"
                                 class="min-h-[38px] px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold text-xs sm:text-sm">
-                                <option value="5">5 Soru</option>
                                 <option value="10" selected>10 Soru</option>
-                                <option value="15">15 Soru</option>
                                 <option value="20">20 Soru</option>
+                                <option value="30">30 Soru</option>
+                                <option value="40">40 Soru</option>
+                                <option value="50">50 Soru</option>
                             </select>
                             <span id="question-category" class="px-3 py-1.5 rounded-xl bg-indigo-100 dark:bg-indigo-900/70 text-indigo-800 dark:text-indigo-200 font-bold text-xs sm:text-sm">
                                 Birim Dönüştürme
@@ -803,7 +806,6 @@
             return copy;
         }
 
-        // Seçilen zorluk ve soru sayısına göre her seferinde yeni karışık soru listesi üretir
         function buildShuffledDeck() {
             const diffPool = QUESTION_BANKS[currentDifficulty] || QUESTION_BANKS.medium;
             const otherPools = Object.entries(QUESTION_BANKS)
@@ -826,7 +828,6 @@
                 }
             }
 
-            // Her sorunun şıklarını da karıştırarak doğru cevabın indeksini günceller
             activeDeck = deck.map((item) => {
                 const indexedOpts = item.opts.map((text, idx) => ({
                     text,
@@ -864,7 +865,7 @@
             }
             const playCount = document.getElementById("play-count-select");
             if (playCount) {
-                if ([5, 10, 15, 20].includes(targetQuestionCount)) {
+                if ([10, 20, 30, 40, 50].includes(targetQuestionCount)) {
                     playCount.value = String(targetQuestionCount);
                 }
             }
@@ -872,8 +873,8 @@
                 const val = Number(btn.textContent);
                 const active = val === targetQuestionCount;
                 btn.className = active
-                    ? "qcount-preset min-h-[48px] px-3.5 py-2 rounded-2xl font-bold text-sm border-2 border-purple-600 bg-purple-600 text-white shadow transition active:scale-95"
-                    : "qcount-preset min-h-[48px] px-3.5 py-2 rounded-2xl font-bold text-sm border-2 border-indigo-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-800 transition active:scale-95";
+                    ? "qcount-preset min-h-[48px] px-3 py-2 rounded-2xl font-bold text-sm border-2 border-purple-600 bg-purple-600 text-white shadow transition active:scale-95"
+                    : "qcount-preset min-h-[48px] px-3 py-2 rounded-2xl font-bold text-sm border-2 border-indigo-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-800 transition active:scale-95";
             });
         }
 
@@ -883,19 +884,19 @@
         }
 
         function setQuestionCount(num) {
-            targetQuestionCount = Math.max(1, Math.min(30, Number(num) || 10));
+            targetQuestionCount = Math.max(1, Math.min(50, Number(num) || 10));
             syncQuestionCountUI();
         }
 
         function onCustomQuestionCountChange() {
             const val = Number(document.getElementById("question-count-input").value);
-            targetQuestionCount = Math.max(1, Math.min(30, val || 10));
+            targetQuestionCount = Math.max(1, Math.min(50, val || 10));
             syncQuestionCountUI();
         }
 
         function onPlaySettingsChanged() {
             const newDiff = document.getElementById("play-diff-select").value;
-            const newCount = Math.max(1, Math.min(30, Number(document.getElementById("play-count-select").value) || 10));
+            const newCount = Math.max(1, Math.min(50, Number(document.getElementById("play-count-select").value) || 10));
             currentDifficulty = newDiff;
             targetQuestionCount = newCount;
             syncDifficultyUI();
